@@ -65,7 +65,7 @@ INSERT INTO oficina (codigo,nombre,sigla,clasificacion,funcion,tramites,dependen
   'Orientación vocacional a postulantes y estudiantes.',
   'Test vocacional (en línea, con pago previo; resultados en persona); orientación sobre carreras',
   12,NULL,NULL,'68904037',40,'Estimado a partir del video público del departamento (2.ª entrada del campus, junto a las Cajas); reemplaza la dirección antigua de Av. Santa Cruz #162',
-  'https://www.uagrm.edu.bo/unidades-administrativas/orientacin-vocacional', ST_SetSRID(ST_MakePoint(-63.1902,-17.7757),4326)),
+  'https://www.uagrm.edu.bo/unidades-administrativas/orientacin-vocacional', ST_SetSRID(ST_MakePoint(-63.1909478,-17.7759935),4326)),
  ('VR1-003','Dirección General de Posgrado','DGP','DIRECCION',
   'Planifica, coordina, supervisa y evalúa el Sistema de Posgrado de la UAGRM (18 unidades de posgrado facultativas).',
   'Coordinación académica y científica de posgrado; reglamentos; revalidación de títulos de posgrado',
