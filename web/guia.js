@@ -69,12 +69,34 @@ async function abrir() {
       head = new TalkingHead(caja.querySelector('.guia-3d'), { lipsyncModules: ['pt_br'], lipsyncLang: 'pt_br', cameraView: 'upper',
         cameraRotateEnable: false, modelFPS: 30, modelPixelRatio: Math.min(2, devicePixelRatio), avatarMood: 'happy', ttsEndpoint: null });
       await head.showAvatar({ url: BASE + 'brunette.glb', body: 'F', avatarMood: 'happy', lipsyncLang: 'pt_br' });
+      await poleraUagrm();
     })();
     await cargando;
     caja.classList.remove('cargando');
     head.start?.();
     hablar(texto());
   } catch (e) { console.error(e); cargando = null; cerrar(); }
+}
+// Polera institucional: la textura original pasa a granate UAGRM (con sus pliegues), hombros y ribetes blancos, y "UAGRM" en el pecho
+async function poleraUagrm() {
+  const THREE = await import('three');
+  const malla = head.armature?.getObjectByName('Wolf3D_Outfit_Top'), mat = malla?.material, img = mat?.map?.image;
+  if (!img) return;
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+  const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+  for (let i = 0; i < p.length; i += 4) {
+    const r = p[i], g = p[i + 1], b = p[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 510, sat = mx ? (mx - mn) / mx : 0;
+    if (r > 180 && g > 120 && b < 110) { p[i] = p[i + 1] = p[i + 2] = 245; }                       // ribete dorado → blanco
+    else if (sat < .1 && l > .45) { const v = Math.min(255, l * 290); p[i] = p[i + 1] = p[i + 2] = v; } // hombros grises → blanco
+    else { const k = Math.min(.62, .3 + l * 1.3); p[i] = 136 * k; p[i + 1] = 4 * k; p[i + 2] = 10 * k; }   // azul → granate
+  }
+  x.putImageData(d, 0, 0);
+  const s = c.width / 1024;
+  x.fillStyle = '#fff'; x.font = `700 ${Math.round(46 * s)}px Arial, Helvetica, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillText('UAGRM', 790 * s, 330 * s);
+  const t = new THREE.CanvasTexture(c); t.flipY = mat.map.flipY; t.colorSpace = mat.map.colorSpace; t.wrapS = mat.map.wrapS; t.wrapT = mat.map.wrapT;
+  mat.map = t; mat.needsUpdate = true;
 }
 function cerrar() { speechSynthesis.cancel(); head?.stopSpeaking?.(); head?.stop?.(); cancelAnimationFrame(seguir); if (caja) caja.hidden = true; }
 
