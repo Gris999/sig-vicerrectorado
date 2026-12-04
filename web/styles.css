@@ -1408,3 +1408,10 @@ html.oscuro .barra i{background:#27272a!important}
 #tabla-oficinas td:nth-child(4){white-space:nowrap;color:var(--sc-muted-fg);font-variant-numeric:tabular-nums}
 /* ficha · lo más cercano: los recuadros llenan el ancho */
 .cerca{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(0,1fr))!important}
+/* Cerca de mí · selectores y botón claros en modo claro */
+html:not(.oscuro) .hoja select{background-color:#fff!important;color:var(--sc-fg)!important;border:1px solid var(--sc-border)!important}
+#btn-dist{background:#880000!important;color:#fff!important;border:0!important;opacity:1!important}
+html.oscuro #btn-dist{background:#b91c1c!important}
+.pastilla[aria-pressed=true],.pastilla.activa,.pastilla.on{background:#880000!important;color:#fff!important;border-color:#880000!important}
+html.oscuro .pastilla[aria-pressed=true],html.oscuro .pastilla.activa,html.oscuro .pastilla.on{background:#b91c1c!important;border-color:#b91c1c!important}
+html.oscuro .pastilla:focus,html.oscuro .pastilla:hover{background:#27272a;color:#fafafa}
