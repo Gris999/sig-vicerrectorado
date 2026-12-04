@@ -1429,3 +1429,9 @@ html:not(.oscuro) .leaflet-bar a{background:transparent!important;color:#171717!
 html.oscuro .leaflet-bar,html.oscuro .leaflet-control-layers,html.oscuro .btn-ubic,html.oscuro .btn-tema,html.oscuro .norte,html.oscuro .leyenda{background:rgba(24,24,27,.94)!important;border:1px solid rgba(255,255,255,.12)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.oscuro .leaflet-bar a,html.oscuro .btn-ubic,html.oscuro .btn-tema,html.oscuro .norte{color:#fafafa!important;background-color:transparent}
 html.oscuro .leaflet-control-layers-toggle{filter:invert(1) brightness(1.2)}
+/* un solo acento: lo que quedaba en azul marino pasa a granate (claro) */
+html:not(.oscuro) .hoja .datos svg,html:not(.oscuro) .hoja .datos .ico,html:not(.oscuro) .hoja .dato svg{fill:#880000!important;color:#880000!important}
+html:not(.oscuro) .hoja a:not(.accion):not(.primario),html:not(.oscuro) .hoja .accion:not(.principal){color:#880000!important}
+html:not(.oscuro) .hoja .accion:not(.principal) svg{fill:#880000!important}
+html.oscuro .hoja .datos svg,html.oscuro .hoja .dato svg{fill:#f87171!important}
+html.oscuro .hoja a:not(.accion):not(.primario){color:#fca5a5!important}
