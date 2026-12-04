@@ -193,6 +193,13 @@ function tarjeta(p) {
     <span class="txt"><b>${esc(p.nombre)}</b><small>${esc(sub)}</small></span>
     ${p.distancia_m != null ? `<span class="dist">${mts(p.distancia_m)}</span>` : svg('chev', 'chev')}</button>`;
 }
+// Una o varias fotos (separadas por ';'): carrusel deslizable con indicador "1/3"
+function galeria(fotos, nombre) {
+  const fs = (fotos || '').split(';').map(x => x.trim()).filter(Boolean);
+  if (!fs.length) return '';
+  return `<figure class="galeria">${fs.length > 1 ? `<span class="cuenta">${fs.length} fotos · desliza</span>` : ''}<div class="pista">${fs.map((f, i) =>
+    `<img src="${esc(f)}" alt="Foto ${i + 1} de ${esc(nombre)}" loading="lazy">`).join('')}</div></figure>`;
+}
 function ficha(p, cercanos = '') {
   const dato = (ic, k, v) => `<li>${svg(ic)}<span><span class="k">${k}</span><span class="v">${v || '<span class="falta">Sin dato aún</span>'}</span></span></li>`;
   const lista = p.tramites ? p.tramites.split(/;(?![^(]*\))/).map(t => t.trim()).filter(Boolean) : [];
@@ -211,7 +218,7 @@ function ficha(p, cercanos = '') {
     ${p.nombre_alterno ? `<p class="alias">También figura como: ${esc(p.nombre_alterno)}</p>` : ''}
     <div class="etiquetas"><span class="etq"><i style="background:${tipoC}"></i>${esc(SIM.oficina[p.clasificacion]?.[1] || p.clasificacion_nombre)}</span>
 </div>
-    ${p.foto ? `<figure class="foto"><img src="${esc(p.foto)}" alt="Fachada de ${esc(p.nombre)}" loading="lazy"></figure>` : ''}
+    ${galeria(p.foto, p.nombre)}
     <div class="acciones">
       <a class="accion principal" href="${ruta}" target="_blank" rel="noopener">${svg('caminar')}Cómo llegar</a>
       <a class="accion" ${p.telefono ? `href="tel:${esc(p.telefono.replace(/\s/g, ''))}"` : 'aria-disabled="true"'}>${svg('tel')}Llamar</a>

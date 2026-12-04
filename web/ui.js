@@ -117,11 +117,12 @@ function verPunto(f) {
   mostrar(`<article class="ficha">
     <h2>${esc(p.nombre || p.subtipo || p.tipo)}</h2><p class="ruta">${tipo}</p>
     <div class="etiquetas">${p.subtipo && p.subtipo !== p.nombre ? `<span class="etq">${esc(p.subtipo)}</span>` : ''}</div>
+    ${galeria(p.foto, p.nombre || p.subtipo)}
     <div class="acciones"><a class="accion principal" target="_blank" rel="noopener"
       href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}&travelmode=walking">${svg('caminar')}Cómo llegar</a></div>
     <ul class="datos">
       ${p.edificio ? `<li>${svg('edificio')}<span><span class="k">Edificio</span><span class="v">${esc(p.edificio)}</span></span></li>` : ''}
-      ${p.descripcion ? `<li>${svg('reloj')}<span><span class="k">Horario</span><span class="v">${esc(p.descripcion)}</span></span></li>` : ''}
+      ${p.descripcion ? `<li>${svg('reloj')}<span><span class="k">${/\d{1,2}:\d{2}|lunes|viernes|horario/i.test(p.descripcion) ? 'Horario' : 'Detalle'}</span><span class="v">${esc(p.descripcion)}</span></span></li>` : ''}
     </ul>
     <div class="seccion-f"><details class="tec"><summary>Datos técnicos (SIG)</summary><dl>
       <dt>Tipo</dt><dd>${esc(p.tipo)}</dd><dt>Coordenadas</dt><dd>${lat.toFixed(6)}, ${lon.toFixed(6)} (WGS 84)</dd>

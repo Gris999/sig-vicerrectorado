@@ -18,3 +18,5 @@ UPDATE punto SET geom=ST_SetSRID(ST_MakePoint(-63.1905272,-17.7775576),4326) WHE
 UPDATE punto SET geom=ST_SetSRID(ST_MakePoint(-63.1905620,-17.7775153),4326) WHERE id=2;
 UPDATE punto SET geom=ST_SetSRID(ST_MakePoint(-63.1905485,-17.7775576),4326) WHERE id=4;
 UPDATE punto SET geom=ST_SetSRID(ST_MakePoint(-63.1906927,-17.7777065),4326), nombre='Caseta de Informaciones · Registro y Trámites' WHERE id=3;
+UPDATE punto SET foto='static/img/fotos/caseta-informaciones.jpg' WHERE id=3;
+UPDATE punto SET edificio_id=NULL WHERE id=3;

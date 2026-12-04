@@ -181,7 +181,7 @@ def vias(tipo: Literal["sendero", "via_interna", "escalera"] | None = None):
 
 @app.get("/api/puntos", tags=["Capas"], summary="Entradas, extintores y servicios (puntos)")
 def puntos(tipo: Literal["entrada", "extintor", "servicio"] | None = None):
-    return fc(q(f"""SELECT p.id, p.tipo, p.subtipo, p.nombre, p.descripcion, p.fuente, p.fecha::text, e.nombre AS edificio,
+    return fc(q(f"""SELECT p.id, p.tipo, p.subtipo, p.nombre, p.descripcion, p.foto, p.fuente, p.fecha::text, e.nombre AS edificio,
         ST_AsGeoJSON(p.geom)::json AS geometry FROM punto p LEFT JOIN edificio e ON e.id=p.edificio_id
         {'WHERE p.tipo=%s' if tipo else ''} ORDER BY p.tipo, p.id""", (tipo,) if tipo else ()))
 

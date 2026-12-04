@@ -93,6 +93,7 @@ CREATE TABLE punto (                         -- entradas, extintores y servicios
   descripcion TEXT,
   edificio_id INT REFERENCES edificio(id),
   fuente      TEXT NOT NULL,
+  foto        TEXT,                          -- ruta(s) de foto, separadas por ';'
   fecha       DATE NOT NULL DEFAULT CURRENT_DATE,
   geom        geometry(Point, 4326) NOT NULL
 );

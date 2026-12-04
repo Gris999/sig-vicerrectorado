@@ -943,3 +943,10 @@ html.estatico #link-equipo,html.estatico a[href$='/docs']{display:none}
 .marca-interior i{display:block;width:16px;height:16px;border-radius:50%;background:#ff5c7c;box-shadow:0 0 0 3px #fff,0 0 0 9px rgba(255,92,124,.35)}
 .marca-interior span{position:absolute;left:8px;top:26px;transform:translateX(-50%);white-space:nowrap;padding:4px 8px;border-radius:8px;background:#0c1226;color:#fff;font:600 12px/1.2 var(--texto,system-ui);box-shadow:0 2px 8px rgba(0,0,0,.5)}
 @media (prefers-reduced-motion:reduce){.vent,.hito{transition:none}}
+
+/* Galería de fotos de la ficha (deslizable) */
+.galeria{position:relative;margin:12px 0;border-radius:14px;overflow:hidden}
+.galeria .pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:6px}
+.galeria .pista::-webkit-scrollbar{display:none}
+.galeria img{flex:0 0 100%;width:100%;aspect-ratio:16/10;object-fit:cover;scroll-snap-align:center;border-radius:14px;background:#111a30}
+.galeria .cuenta{position:absolute;right:10px;bottom:10px;z-index:1;padding:4px 9px;border-radius:12px;background:rgba(8,12,26,.75);color:#fff;font:600 11.5px/1 var(--texto,system-ui);pointer-events:none}

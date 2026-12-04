@@ -103,7 +103,7 @@ UPDATE oficina SET
   funcion = 'Registro universitario de estudiantes, trámites académicos y emisión de certificados.',
   tramites = 'Certificado de alumno regular (Bs 10); Duplicado de boleta de inscripción (Bs 10); Certificado de avance académico para trámites (Bs 15); Certificado de notas (Bs 17 por período); Certificado de no deudor (Bs 30); Histórico académico / kardex (Bs 40); Avance académico para modalidad de graduación (Bs 50); Certificado de funcionamiento (Bs 150); Vencimiento del plan de estudio (Bs 220; técnico: gratis la primera vez); Cambio de carrera interfacultad (Bs 300); Readmisión (Bs 150 o 300); Retiro temporal (Bs 25 por semestre); Retiro indefinido (Bs 100); Cambio de residencia entre facultades integrales (Bs 100 o 300); Traspaso de universidades del CEUB (Bs 1000 o 1300); Exención de prueba para profesionales (Bs 1500 o 300); Consolidación de registro de admitidos y bachilleres destacados; Levantamiento de número de registro',
   indicaciones = 'Primero pide ficha en la Caseta de Informaciones y luego entrega los requisitos en la ventanilla que corresponda. Todo trámite es personal. El certificado de no deudor se atiende en la ventanilla 2. Estas ventanillas no son caja: los pagos se hacen en la caja del pabellón de al lado, en UPagos Web, Luka, Multired, MisCuentas, Farmacorp, Jesús Nazareno o Mercantil Santa Cruz.',
-  foto = 'static/img/fotos/registro-tramites.webp',
+  foto = 'static/img/fotos/registro-tramites-fachada.jpg;static/img/fotos/registro-tramites-fila.jpg;static/img/fotos/registro-tramites.webp',
   precision_m = 3, metodo_captura = 'GPS de celular · levantamiento de campo del grupo', fecha_captura = DATE '2026-12-03',
   verificado = true, verificacion = 'campo'
 WHERE codigo = 'VR1-009';
