@@ -195,7 +195,12 @@ function tarjeta(p) {
 }
 function ficha(p, cercanos = '') {
   const dato = (ic, k, v) => `<li>${svg(ic)}<span><span class="k">${k}</span><span class="v">${v || '<span class="falta">Sin dato aún</span>'}</span></span></li>`;
-  const tramites = p.tramites ? `<div class="seccion-f"><h3>¿Qué trámites hago aquí?</h3><div class="tramites">${p.tramites.split(/;(?![^(]*\))/).map(t => `<span class="tramite">${esc(t.trim())}</span>`).join('')}</div></div>` : '';
+  const lista = p.tramites ? p.tramites.split(/;(?![^(]*\))/).map(t => t.trim()).filter(Boolean) : [];
+  const fila = t => { const m = t.match(/^(.*?)\s*\((Bs [^)]*)\)$/); return `<li><span>${esc(m ? m[1] : t)}</span>${m ? `<b>${esc(m[2])}</b>` : ''}</li>`; };
+  const VISIBLES = 6;
+  const tramites = lista.length ? `<div class="seccion-f"><h3>¿Qué trámites hago aquí?${lista.length > 1 ? ` <small>${lista.length}</small>` : ''}</h3>
+    <ul class="precios">${lista.slice(0, VISIBLES).map(fila).join('')}</ul>
+    ${lista.length > VISIBLES ? `<details class="mas"><summary>Ver los ${lista.length} trámites</summary><ul class="precios">${lista.slice(VISIBLES).map(fila).join('')}</ul></details>` : ''}</div>` : '';
   const dir = p.metodo_captura?.match(/\((.*)\)/)?.[1];
   const donde = [p.edificio || (dir ? dir.replace(/,? ?\d+\.º piso$/, '') : ''), p.piso].filter(Boolean).map(esc).join(' · ');
   const ruta = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&travelmode=walking`;
@@ -240,7 +245,7 @@ async function verOficina(id) {
     return `<li${x ? ` data-accion="punto:${x.properties.id}" title="Ver en el mapa"` : ' class="sin"'}><span class="e">${e}</span><b>${x ? mts(x.properties.distancia_m) : '—'}</b>${n}${x ? '' : ' · sin dato'}</li>`;
   }).join('');
   const ps = puntosDe(f);
-  mostrar(ficha(f.properties, (ps.length ? `<div class="seccion-f"><h3>Dentro de esta oficina</h3><div class="tramites">${resumenDentro(ps)}</div></div>` : '') + `<div class="seccion-f"><h3>Lo más cercano a esta oficina</h3><ul class="cerca">${items}</ul></div>`));
+  mostrar(ficha(f.properties, (ps.length ? `<div class="seccion-f"><h3>Dentro de esta oficina</h3>${planoDentro(ps, f.properties.indicaciones)}</div>` : '') + `<div class="seccion-f"><h3>Lo más cercano a esta oficina</h3><ul class="cerca">${items}</ul></div>`));
   seleccionar(id);
   $('btn-compartir').onclick = async () => {
     const url = `${location.origin}${location.pathname}?oficina=${id}`;
@@ -499,14 +504,36 @@ mapa.on('zoomend', dibujar3D);
 // marcadores sueltos (se tapaban entre sí); se listan en la ficha de la oficina.
 const DENTRO_M = 12;
 const puntosDe = of => PUNTOS.filter(x => L.latLng(ll(x)).distanceTo(ll(of)) <= DENTRO_M);
-function resumenDentro(ps) {
-  const vent = ps.filter(x => x.properties.subtipo === 'Ventanilla').map(x => x.properties.nombre.match(/\d+/)?.[0]).filter(Boolean).sort();
-  const otros = ps.filter(x => x.properties.subtipo !== 'Ventanilla').map(x => {
-    const p = x.properties, n = (p.nombre || p.subtipo || p.tipo).split(' · ')[0];
-    return `${emojiPunto(p)} ${esc(/^Departamento/.test(n) ? 'Puerta principal' : n)}`;
-  });
-  const v = vent.length ? [`🪟 ${vent.length} ventanilla${vent.length > 1 ? 's' : ''}${vent.length > 1 ? ` (${vent[0]}–${vent.at(-1)})` : ''}`] : [];
-  return [...v, ...otros].map(t => `<span class="tramite">${t}</span>`).join('');
+// Plano esquemático de lo que hay dentro (como los mapas de interiores: puestos numerados y tocables)
+function planoDentro(ps, indicaciones = '') {
+  const num = x => +(x.properties.nombre.match(/\d+/)?.[0] || 0);
+  const vent = ps.filter(x => x.properties.subtipo === 'Ventanilla').sort((a, b) => num(a) - num(b));
+  const nota = {};   // "El certificado de no deudor se atiende en la ventanilla 2" → { 2: 'Certificado de no deudor' }
+  (indicaciones || '').split(/\.\s*/).forEach(o => { const m = o.match(/^(?:El |La )?(.+?) se atiende en la ventanilla (\d+)/i); if (m) nota[+m[2]] = m[1][0].toUpperCase() + m[1].slice(1); });
+  const otros = ps.filter(x => x.properties.subtipo !== 'Ventanilla');
+  const nombre = x => { const n = (x.properties.nombre || x.properties.subtipo || x.properties.tipo).split(' · ')[0]; return /^Departamento/.test(n) ? 'Puerta principal' : n; };
+  return `<div class="plano" aria-label="Plano de la oficina">
+    ${vent.length ? `<div class="pasillo">${vent.map(x => `<button type="button" class="vent${nota[num(x)] ? ' con-nota' : ''}" data-accion="interior:${x.properties.id}" title="${esc(nota[num(x)] || 'Ventanilla ' + num(x))}"><b>${String(num(x)).padStart(2, '0')}</b>${nota[num(x)] ? '<i></i>' : ''}</button>`).join('')}</div>
+    <p class="leyenda-plano">Ventanillas · toca una para verla en el mapa${Object.keys(nota).length ? ' · <i></i> atención especial' : ''}</p>` : ''}
+    ${Object.entries(nota).map(([n, t]) => `<p class="nota-vent"><b>${String(n).padStart(2, '0')}</b> ${esc(t)}</p>`).join('')}
+    ${otros.length ? `<div class="hitos">${otros.map(x => `<button type="button" class="hito" data-accion="interior:${x.properties.id}"><span>${emojiPunto(x.properties)}</span>${esc(nombre(x))}</button>`).join('')}</div>` : ''}
+  </div>`;
+}
+// Muestra un punto del interior en el mapa, bien de cerca y con su nombre
+function verInterior(id) {
+  const f = PUNTOS.find(x => x.properties.id === id); if (!f) return;
+  resaltado.eachLayer(l => l.options.interior && resaltado.removeLayer(l));
+  const n = (f.properties.nombre || '').split(' · ')[0];
+  L.marker(ll(f), { interior: true, interactive: false, icon: L.divIcon({ className: '', iconSize: [0, 0],
+    html: `<div class="marca-interior"><i></i><span>${esc(n)}</span></div>` }) }).addTo(resaltado);
+  // Centrar el punto en la parte del mapa que queda visible sobre la hoja
+  let centro = L.latLng(ll(f));
+  if (MOVIL()) {
+    altoHoja(PARADAS()[1]);
+    const visible = innerHeight - PARADAS()[1], arriba = 70;
+    centro = mapa.unproject(mapa.project(centro, 20).add([0, innerHeight / 2 - (arriba + (visible - arriba) / 2)]), 20);
+  }
+  mapa.flyTo(centro, 20, { duration: SIN_MOV ? 0 : .5 });
 }
 
 // ---------------------------------------------------------------- carga inicial

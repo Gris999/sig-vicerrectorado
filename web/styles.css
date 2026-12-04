@@ -908,3 +908,38 @@ html.estatico #link-equipo,html.estatico a[href$='/docs']{display:none}
 .kpi[data-accion]{position:relative}
 .kpi[data-accion]::after{content:'›';position:absolute;right:10px;top:8px;opacity:.4;font-size:16px}
 @media (prefers-reduced-motion:reduce){[data-accion]{transition:none}[data-accion]:active{transform:none}}
+
+/* ---------- Trámites como lista de precios (estilo ficha de lugar) ---------- */
+.seccion-f h3 small{font:600 11px/1 var(--texto,system-ui);color:var(--tinta-2,#9aa7c2);background:rgba(255,255,255,.07);padding:3px 7px;border-radius:10px;margin-left:6px;vertical-align:2px}
+.precios{list-style:none;margin:4px 0 0;padding:0}
+.precios li{display:flex;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px;line-height:1.35}
+.precios li:last-child{border-bottom:0}
+.precios li span{flex:1;color:var(--tinta,#e8edf7)}
+.precios li b{flex:none;font-weight:600;font-variant-numeric:tabular-nums;color:#f2b84b;white-space:nowrap;font-size:13px}
+.mas summary{list-style:none;cursor:pointer;margin-top:6px;padding:10px 0;font-weight:600;font-size:14px;color:#ff8aa0}
+.mas summary::-webkit-details-marker{display:none}
+.mas summary::after{content:' ▾'}.mas[open] summary{display:none}
+
+/* ---------- Plano de la oficina (mapa de interiores esquemático) ---------- */
+.plano{border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px;background:rgba(255,255,255,.025)}
+.pasillo{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.vent{position:relative;aspect-ratio:1;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--tinta,#e8edf7);font:600 13px/1 var(--titulos,system-ui);font-variant-numeric:tabular-nums;cursor:pointer;
+  transition:background-color .15s,border-color .15s,transform .15s cubic-bezier(.2,.8,.2,1)}
+.vent:active{transform:scale(.94)}
+.vent.con-nota{border-color:#f2b84b}
+.vent i{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:#f2b84b}
+@media (hover:hover){.vent:hover{background:rgba(255,92,124,.18);border-color:#ff5c7c}}
+.leyenda-plano{margin:8px 0 0;font-size:12px;color:var(--tinta-2,#9aa7c2)}
+.leyenda-plano i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#f2b84b;vertical-align:1px}
+.nota-vent{margin:6px 0 0;font-size:13px;color:var(--tinta,#e8edf7)}
+.nota-vent b{display:inline-block;min-width:24px;padding:2px 5px;margin-right:6px;border-radius:5px;background:#f2b84b;color:#1a1306;font-size:11px;text-align:center}
+.hitos{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.1)}
+.hito{display:flex;align-items:center;gap:8px;text-align:left;padding:9px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:none;color:var(--tinta,#e8edf7);font:500 13px/1.25 var(--texto,system-ui);cursor:pointer;transition:background-color .15s,transform .15s}
+.hito span{font-size:16px;flex:none}
+.hito:active{transform:scale(.97)}
+@media (hover:hover){.hito:hover{background:rgba(255,255,255,.06)}}
+/* Marca en el mapa del punto interior elegido */
+.marca-interior{position:relative;transform:translate(-8px,-8px)}
+.marca-interior i{display:block;width:16px;height:16px;border-radius:50%;background:#ff5c7c;box-shadow:0 0 0 3px #fff,0 0 0 9px rgba(255,92,124,.35)}
+.marca-interior span{position:absolute;left:8px;top:26px;transform:translateX(-50%);white-space:nowrap;padding:4px 8px;border-radius:8px;background:#0c1226;color:#fff;font:600 12px/1.2 var(--texto,system-ui);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:reduce){.vent,.hito{transition:none}}

@@ -194,6 +194,7 @@ function accion(a) {
     case 'directorio': return enMapa(() => { inicio(); mostrarTab('inicio'); abrirHoja(2); setTimeout(() => $('directorio').scrollIntoView({ behavior: SIN_MOV ? 'auto' : 'smooth' }), 200); });
     case 'foco-buscar': { const t = enPortada() ? $('l-texto') : $('texto'); t.focus(); t.select(); return; }
     case 'capa': return enMapa(() => verCapa(v));
+    case 'interior': return verInterior(+v);
     case 'punto': { const f = PUNTOS.find(x => x.properties.id === +v); return f && verPunto(f); }
   }
 }
