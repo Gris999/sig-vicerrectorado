@@ -1095,7 +1095,7 @@ body,#mapa,.leaflet-container{background:#eef0f3!important}
 .hoja .acceso,.hoja .tarjeta,.hoja .accion,.hoja .precios,.hoja .cerca li{background:rgba(255,255,255,.9)!important}
 
 /* marca de agua: el escudo, tenue y monocromo, como en las páginas de la UAGRM */
-.hoja::after,.l-hero::before{content:'';position:absolute;pointer-events:none;background:url(/static/img/escudo-uagrm.jpg) center/cover no-repeat;
+.hoja::after,.l-hero::before{content:'';position:absolute;pointer-events:none;background:url(img/escudo-uagrm.jpg) center/cover no-repeat;
   border-radius:50%;filter:grayscale(1) contrast(1.4);mix-blend-mode:multiply;opacity:.06}
 .hoja::after{width:190px;height:266px;right:-30px;bottom:-24px;z-index:0}
 .hoja>*{position:relative;z-index:1}
