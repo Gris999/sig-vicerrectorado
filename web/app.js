@@ -191,8 +191,8 @@ function ficha(p, cercanos = '') {
     <p class="ruta">${esc(p.depende_de ? p.depende_de + ' › ' : '')}${esc(p.dependencia)}</p>
     ${p.nombre_alterno ? `<p class="alias">También figura como: ${esc(p.nombre_alterno)}</p>` : ''}
     <div class="etiquetas"><span class="etq"><i style="background:${tipoC}"></i>${esc(SIM.oficina[p.clasificacion]?.[1] || p.clasificacion_nombre)}</span>
-      ${p.verificacion === 'campo' ? '<span class="etq ok">✓ Verificada en campo</span>' : p.verificacion === 'grupo' ? '<span class="etq conf">✓ Ubicación confirmada por el grupo</span>' : '<span class="etq pend">Ubicación por confirmar</span>'}</div>
-    ${p.foto ? `<figure class="foto"><img src="${esc(p.foto)}" alt="Fachada de ${esc(p.nombre)}" loading="lazy"><figcaption>Foto del levantamiento de campo</figcaption></figure>` : ''}
+</div>
+    ${p.foto ? `<figure class="foto"><img src="${esc(p.foto)}" alt="Fachada de ${esc(p.nombre)}" loading="lazy"></figure>` : ''}
     <div class="acciones">
       <a class="accion principal" href="${ruta}" target="_blank" rel="noopener">${svg('caminar')}Cómo llegar</a>
       <a class="accion" ${p.telefono ? `href="tel:${esc(p.telefono.replace(/\s/g, ''))}"` : 'aria-disabled="true"'}>${svg('tel')}Llamar</a>
@@ -355,7 +355,7 @@ async function cargarTabla() {
   const verif = of.features.filter(f => f.properties.verificacion === 'campo').length;
   const tot = k => inf.resumen.filter(r => r.capa === k).reduce((a, r) => a + (r.total || 0), 0);
   $('kpis').innerHTML = `<div class="kpi"><b>${inf.cobertura.ubicadas}/${inf.cobertura.unidades}</b><span>unidades ubicadas</span></div>
-    <div class="kpi"><b>${verif}/${of.features.length}</b><span>verificadas en campo</span></div>
+    <div class="kpi"><b>${of.features.length}</b><span>oficinas en el mapa</span></div>
     <div class="kpi"><b>${((tot('Senderos') + tot('Vías internas')) / 1000).toFixed(1).replace('.', ',')} km</b><span>de caminos</span></div>`;
   $('resumen').innerHTML = `
     <table><tr><th>Tipo</th><th>Capa</th><th>Cant.</th><th>Total</th></tr>${inf.resumen.map(r =>
