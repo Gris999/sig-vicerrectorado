@@ -1524,3 +1524,6 @@ body:has(#landing:not([hidden])) .leaflet-control-container,body:has(#landing:no
 html.oscuro .fin-ruta{border-color:#0a0c10}
 .con-ruta .leaflet-marker-pane{opacity:.35;transition:opacity .2s}
 body:has(#mapa.con-ruta) #tablero{display:none!important}
+/* v2.8.28 · sin tablero flotante sobre el mapa: las cifras viven en la pestaña Datos */
+#tablero{display:none!important}
+html.oscuro .tarjeta-ruta{border:1px solid rgba(255,255,255,.12)}
