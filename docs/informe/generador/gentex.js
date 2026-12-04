@@ -65,22 +65,23 @@ const contenido = []; const add = (...x) => x.flat(Infinity).forEach(e => conten
 eval(datos + cuerpo);
 
 const caratula = String.raw`\begin{titlepage}\centering
-{\fontspec{Times New Roman}\bfseries\large “UNIVERSIDAD AUTÓNOMA GABRIEL RENÉ MORENO”\\[4pt]
+{\fontspec{Times New Roman}\bfseries\large “UNIVERSIDAD AUTÓNOMA GABRIEL RENÉ MORENO”\\[2pt]
 FACULTAD DE INGENIERÍA DE CIENCIAS DE LA COMPUTACIÓN Y\\ TELECOMUNICACIONES\par}
-\vspace{1cm}\includegraphics[width=4.5cm]{${copia(path.join(W, 'logo-000.png'))}}\par\vspace{0.8cm}
-{\bfseries\LARGE GRUPO 16\par}\vspace{0.6cm}
-{\bfseries\Large “Propuesta de Desarrollo SIG: Mapa de las Oficinas Administrativas del Vicerrectorado (1) de la UAGRM”\par}
-\vspace{1.2cm}\raggedright
+\vspace{0.8cm}\includegraphics[width=6.2cm]{${copia(path.join(W, 'escudo-ficct.png'))}}\par\vspace{0.7cm}
+{\bfseries\Large GRUPO 16\par}\vspace{0.5cm}
+{\bfseries\Large “Propuesta de Desarrollo SIG de una aplicación\\ para ubicar las oficinas del Vicerrectorado”\par}
+\vspace{1.3cm}\raggedright
 \textbf{MATERIA:} Sistemas de Información Geográfica - INF442-SA\\[4pt]
 \textbf{DOCENTE:} Ing. Franklin Calderón Flores\\[4pt]
-\textbf{TEMA:} 4 · Oficinas Administrativas del Vicerrectorado (1)\\[4pt]
-\textbf{ESTUDIANTES:}\par\vspace{6pt}\centering
-\begin{tabular}{|p{8cm}|p{4cm}|}\hline
-\rowcolor[HTML]{D6E4EA}\textbf{NOMBRE COMPLETO} & \centering\arraybackslash\textbf{REGISTRO} \\\hline
+\textbf{ESTUDIANTES:}\par\vspace{14pt}\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{8.2cm}|>{\centering\arraybackslash}p{4cm}|}\hline
+\rowcolor[HTML]{D6E4EA}\textbf{NOMBRE COMPLETO} & \textbf{REGISTRO} \\\hline
 Alaca Pedro & \\\hline Corrales Ferrel Brad Alexander & \\\hline Fernandez Jose Alberto & \\\hline
 Otsubo Alurralde Carlos Diego & \\\hline Quenta Callejas Yohan Sebastian & \\\hline
 \end{tabular}\vfill
-{\fontspec{Times New Roman}\bfseries\large SANTA CRUZ – BOLIVIA\\2026\par}
+{\fontspec{Times New Roman}\bfseries\large SANTA CRUZ – BOLIVIA\par}
+\vspace{1cm}
 \end{titlepage}
 `;
 
