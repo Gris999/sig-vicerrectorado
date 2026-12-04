@@ -542,14 +542,14 @@ For j = 0 To UBound(L2): Elem "k2_" & j, P & "|Capa general de la aplicación", 
 For j = 0 To UBound(L3): Elem "k3_" & j, P & "|Capa intermedia", "Package", L3(j), "middleware", "", "": Next
 For j = 0 To UBound(L4): Elem "k4_" & j, P & "|Capa de software del sistema", "Package", L4(j), "system software", "", "": Next
 Set d = Dia(P, "Paquetes en 4 capas", "Package")
-Obj d, "k1", 20, 20, 1300, 170
-Obj d, "k2", 20, 250, 1300, 170
-Obj d, "k3", 20, 480, 1300, 170
-Obj d, "k4", 20, 710, 1300, 170
-For j = 0 To UBound(L1): Obj d, "k1_" & j, 40 + j * 212, 70, 195, 100: Next
-For j = 0 To UBound(L2): Obj d, "k2_" & j, 40 + j * 255, 300, 235, 100: Next
-For j = 0 To UBound(L3): Obj d, "k3_" & j, 40 + j * 212, 530, 195, 100: Next
-For j = 0 To UBound(L4): Obj d, "k4_" & j, 40 + j * 212, 760, 195, 100: Next
+Obj d, "k1", 20, 20, 1300, 300
+Obj d, "k2", 20, 380, 1300, 170
+Obj d, "k3", 20, 610, 1300, 170
+Obj d, "k4", 20, 840, 1300, 170
+For j = 0 To UBound(L1): Obj d, "k1_" & j, 60 + (j Mod 3) * 420, 65 + (j \ 3) * 125, 360, 100: Next
+For j = 0 To UBound(L2): Obj d, "k2_" & j, 40 + j * 255, 430, 235, 100: Next
+For j = 0 To UBound(L3): Obj d, "k3_" & j, 40 + j * 212, 660, 195, 100: Next
+For j = 0 To UBound(L4): Obj d, "k4_" & j, 40 + j * 212, 890, 195, 100: Next
 ConE "k1", "k2", "Dependency", "", "use", "", "", 0
 ConE "k2", "k3", "Dependency", "", "use", "", "", 0
 ConE "k3", "k4", "Dependency", "", "use", "", "", 0
