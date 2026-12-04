@@ -1459,3 +1459,31 @@ html.oscuro .hoja .accion:not(.principal) svg{fill:#fca5a5!important}
 /* v2.8.16 · ventanilla o ambiente elegido queda marcado */
 .vent.activa,.hito.activa{background:#880000;border-color:#880000;color:#fff}
 .vent.activa i{background:#fff}
+/* v2.8.18 · portada en computadora: banda institucional granate con el escudo, contenido debajo */
+@media (min-width:900px){
+  .landing{display:flex!important;flex-direction:column;min-height:100vh}
+  .landing .l-top{order:0}
+  .landing .l-hero{order:1}
+  .landing .l-franja{order:2;height:4px!important}
+  .landing .l-dir{order:3}
+  .landing .l-pie{order:4;margin-top:auto!important;padding:32px 20px!important}
+  .l-hero,html.oscuro .l-hero{max-width:880px!important;width:100%;margin:0 auto!important;padding:56px 24px 52px!important;
+    background:#880000!important;box-shadow:0 0 0 100vmax #880000!important;clip-path:inset(0 -100vmax)!important;overflow:visible!important}
+  .l-hero::before,html.oscuro .l-hero::before{width:420px!important;height:588px!important;left:auto!important;right:-180px;top:50%!important;
+    transform:translateY(-50%)!important;filter:grayscale(1) brightness(3)!important;mix-blend-mode:soft-light!important;opacity:.16!important}
+  .l-hero h1,html.oscuro .l-hero h1{color:#fff!important;font-size:46px!important;font-weight:700!important;margin-bottom:8px!important}
+  .l-hero h1::after{content:'Dónde queda cada oficina, qué trámites atiende y cómo llegar';display:block;margin-top:12px;
+    font:400 17px/1.4 var(--fuente);letter-spacing:0;color:rgba(255,255,255,.78)}
+  .l-buscar,html.oscuro .l-buscar{margin-top:28px!important;background:#fff!important;border:0!important;box-shadow:0 10px 30px rgba(0,0,0,.25)!important}
+  .l-buscar input{color:#1a2232!important}
+  .l-buscar input::placeholder{color:#6b7280!important}
+  .l-buscar svg{fill:#6b7280!important}
+  .l-buscar button{background:#880000!important;color:#fff!important}
+  .l-chips button,html.oscuro .l-chips button{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important}
+  .l-chips button .ico{fill:#fff!important}
+  @media (hover:hover){.l-chips button:hover{background:rgba(255,255,255,.2)!important}}
+  .l-dir{max-width:880px!important;width:100%;margin:44px auto 0!important}
+}
+@media (min-width:900px){.landing .l-top{align-self:stretch;width:auto!important;max-width:none!important}}
+@media (min-width:900px){.landing .l-top{width:min(928px,100%)!important;box-sizing:border-box;margin-left:auto!important;margin-right:auto!important;align-self:auto}}
+@media (min-width:900px){.landing .l-top{margin-bottom:-1px!important;position:relative;z-index:2;border:0!important}}
