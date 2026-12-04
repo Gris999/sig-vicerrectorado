@@ -228,9 +228,9 @@ function galeria(fotos, nombre) {
     `<img src="${esc(f)}" alt="Foto ${i + 1} de ${esc(nombre)}" loading="lazy">`).join('')}</div></figure>`;
 }
 function ficha(p, cercanos = '') {
-  const dato = (ic, k, v) => `<li>${svg(ic)}<span><span class="k">${k}</span><span class="v">${v || '<span class="falta">Sin dato aún</span>'}</span></span></li>`;
+  const dato = (ic, k, v) => v ? `<li>${svg(ic)}<span><span class="k">${k}</span><span class="v">${v}</span></span></li>` : '';   // como Google Maps: un dato que no hay no se muestra
   const lista = p.tramites ? p.tramites.split(/;(?![^(]*\))/).map(t => t.trim()).filter(Boolean) : [];
-  const fila = t => { const m = t.match(/^(.*?)\s*\((Bs [^)]*)\)$/); return `<li><span>${esc(m ? m[1] : t)}</span>${m ? `<b>${esc(m[2])}</b>` : ''}</li>`; };
+  const fila = t => { const m = t.match(/^(.*?)\s*\((Bs [^)]*)\)$/); const n = m ? m[1] : t; return `<li><span>${esc(n.charAt(0).toUpperCase() + n.slice(1))}</span>${m ? `<b>${esc(m[2])}</b>` : ''}</li>`; };
   const VISIBLES = 6;
   const tramites = lista.length ? `<div class="seccion-f"><h3>¿Qué trámites hago aquí?${lista.length > 1 ? ` <small>${lista.length}</small>` : ''}</h3>
     <ul class="precios">${lista.slice(0, VISIBLES).map(fila).join('')}</ul>
@@ -248,7 +248,7 @@ function ficha(p, cercanos = '') {
     ${galeria(p.foto, p.nombre)}
     <div class="acciones">
       <a class="accion principal" href="${ruta}" target="_blank" rel="noopener">${svg('caminar')}Cómo llegar</a>
-      <a class="accion" ${p.telefono ? `href="tel:${esc(p.telefono.replace(/\s/g, ''))}"` : 'aria-disabled="true"'}>${svg('tel')}Llamar</a>
+      ${p.telefono ? `<a class="accion" href="tel:${esc(p.telefono.replace(/\s/g, ''))}">${svg('tel')}Llamar</a>` : ''}
       <button type="button" class="accion" id="btn-compartir">${svg('compartir')}Compartir</button>
     </div>
     ${p.funcion ? `<p class="desc">${esc(p.funcion)}</p>` : ''}
@@ -290,8 +290,7 @@ async function verOficina(id) {
   resaltado.clearLayers();
   if (!SIN_MOV) L.circleMarker(ll(f), { radius: 26, color: '#f2b84b', weight: 2, fillColor: '#f2b84b', fillOpacity: .15, className: 'halo', interactive: false }).addTo(resaltado);
   centrar(ll(f));
-  ['extintor', 'entrada', 'Baños'].map(primero).filter(x => x && x.properties.distancia_m <= 150).forEach(x =>
-    L.polyline([ll(f), ll(x)], { color: '#f2b84b', weight: 2.5, opacity: .9, dashArray: '2 6', lineCap: 'round', className: 'brillo' }).addTo(resaltado));
+  // Sin líneas a baños/extintores: cruzaban edificios; lo más cercano se lista en la ficha (como Google Maps)
 }
 
 function listaOficinas(feats, titulo, extra = '') {
