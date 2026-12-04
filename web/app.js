@@ -17,7 +17,7 @@ const MOVIL = () => innerWidth <= 640;
 const SIN_MOV = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Espacio que tapa la interfaz, para encuadrar el mapa en la parte visible
 function margenes() {
-  if (MOVIL()) return { tl: [16, 76], br: [16, $('panel').getBoundingClientRect().height + 16] };
+  if (MOVIL()) return { tl: [16, 120], br: [16, $('panel').getBoundingClientRect().height + 16] };
   const t = document.getElementById('tablero'), der = t && getComputedStyle(t).display !== 'none' ? innerWidth - t.getBoundingClientRect().left + 16 : 24;
   return { tl: [$('panel').getBoundingClientRect().right + 24, 24], br: [der, 24] };
 }

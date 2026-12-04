@@ -874,3 +874,8 @@ html.estatico #link-equipo,html.estatico a[href$='/docs']{display:none}
   .pin-of svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
   .t-card,.leyenda,.leaflet-bar,.leaflet-control-layers,.norte,.btn-ubic,.leaflet-tooltip.lbl{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(12,18,38,.9)!important}
 }
+
+@media (max-width:640px){
+  .l-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px 0;max-width:340px}
+  .l-stats div,.l-stats div+div{border-left:0;justify-content:center;padding:4px 8px}
+}
