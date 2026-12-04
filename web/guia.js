@@ -15,12 +15,17 @@ async function rutaA(o) {   // a la caseta si el trámite empieza ahí; si no, a
   return hablar(ok ? `Listo. Sigue la línea hasta ${d.nombre}.` : 'Activa tu ubicación para ver la ruta.');
 }
 
+const palabras = s => new Set((s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-zñ]{4,}/g) || []);
 function texto() {
   const p = window.OFICINA_ACTUAL, abierta = p && document.querySelector('.ficha h2')?.textContent === p.nombre;
   if (!abierta) return 'Hola. Pregúntame por un trámite y te digo dónde es.';
-  let donde = [p.edificio, p.piso].filter(Boolean).join(', ').replace(/ · /g, ', ');
-  if (donde && donde.toLowerCase().includes(p.nombre.toLowerCase())) donde = donde.replace(new RegExp('(edificio del )?' + p.nombre, 'i'), 'su propio edificio');
-  return `${p.nombre} queda en ${donde || 'el campus'}. ${consejo(p)}${preguntaRuta(p)}`;
+  // Si el lugar se llama casi igual que la oficina, no se repite: «Aquí está…» en vez de «X queda en X»
+
+  const n = palabras(p.nombre), ed = palabras(p.edificio), comunes = [...n].filter(w => ed.has(w)).length;
+  const igual = !p.edificio || comunes >= Math.max(1, Math.ceil(n.size * .6));
+  const piso = p.piso ? `, ${p.piso.toLowerCase()}` : '';
+  const lugar = igual ? `Aquí está ${p.nombre}${piso}.` : `${p.nombre} queda en ${p.edificio.replace(/ · /g, ', ')}${piso}.`;
+  return `${lugar} ${consejo(p)}${preguntaRuta(p)}`;
 }
 
 // Voces de mujer en español por nombre (macOS, Windows, Chrome); nunca las de hombre
@@ -160,6 +165,8 @@ async function preguntar(t) {
         await verOficina(ia.id); globo('');
         const o = window.OFICINA_ACTUAL, b = document.getElementById('btn-ruta');
         if (ia.ruta) return rutaA(o);
+        const nq = palabras(t), no = [...palabras(o.nombre)];
+        if (no.filter(w => nq.has(w)).length >= Math.min(2, Math.max(1, Math.ceil(no.length * .6)))) return hablar(texto());   // ya nombró la oficina: no repetirla
         return hablar(`Ve a ${o.nombre}. ${ia.frase ? ia.frase.replace(/\.?$/, '. ') : ''}${consejo(o)}${preguntaRuta(o)}`);
       }
     }
