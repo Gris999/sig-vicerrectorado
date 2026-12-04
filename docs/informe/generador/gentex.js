@@ -77,8 +77,8 @@ FACULTAD DE INGENIERÍA DE CIENCIAS DE LA COMPUTACIÓN Y\\ TELECOMUNICACIONES\pa
 \renewcommand{\arraystretch}{1.5}
 \begin{tabular}{|p{8.2cm}|>{\centering\arraybackslash}p{4cm}|}\hline
 \rowcolor[HTML]{D6E4EA}\textbf{NOMBRE COMPLETO} & \textbf{REGISTRO} \\\hline
-Alaca Pedro & \\\hline Corrales Ferrel Brad Alexander & \\\hline Fernandez Jose Alberto & \\\hline
-Otsubo Alurralde Carlos Diego & \\\hline Quenta Callejas Yohan Sebastian & \\\hline
+Alaca Pedro & 222007281 \\\hline Corrales Ferrel Brad Alexander & 222049251 \\\hline Fernandez Jose Alberto & 222008301 \\\hline
+Otsubo Alurralde Carlos Diego & 221086382 \\\hline Quenta Callejas Yohan Sebastian & 222009462 \\\hline
 \end{tabular}\vfill
 {\fontspec{Times New Roman}\bfseries\large SANTA CRUZ – BOLIVIA\par}
 \vspace{1cm}
