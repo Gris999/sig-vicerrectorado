@@ -487,23 +487,40 @@ const alto3D = p => p.nro_pisos ? p.nro_pisos * 3.5 : 6;
 let EDIF_3D = [];
 mapa.createPane('edif3d').style.zIndex = 396;
 const capa3D = L.layerGroup().addTo(mapa);
+// Técnica de OSM Buildings clásico (github.com/kekscom/osmbuildings, BSD-2): cámara en perspectiva al pie
+// de la pantalla, techo = base alejada de la cámara según la altura, solo paredes visibles (backface culling),
+// dos tonos de pared según su orientación y edificios ordenados de lejos a cerca.
+const CAM_Z = 450, C3D = { techo: '#b02a48', borde: '#ff8fa6', pared: '#5e1527', paredAlt: '#7d1d35' };
 function dibujar3D() {
   capa3D.clearLayers();
   if (mapa.getZoom() < 16) return;
-  EDIF_3D.forEach(f => {
-    const base = f.geometry.coordinates[0].map(([x, y]) => L.latLng(y, x));
-    const c = base[0], m = mapa.latLngToContainerPoint(c), m2 = mapa.latLngToContainerPoint(L.latLng(c.lat + 0.0001, c.lng));
-    const h = alto3D(f.properties) * (m.y - m2.y) / 11.1;   // metros → píxeles
-    const techo = base.map(ll => mapa.containerPointToLatLng(mapa.latLngToContainerPoint(ll).subtract([0, h])));
-    const paredes = [];
-    for (let i = 0; i < base.length - 1; i++) paredes.push([base[i], base[i + 1], techo[i + 1], techo[i]]);
-    paredes.sort((p, q) => Math.min(p[0].lat, p[1].lat) < Math.min(q[0].lat, q[1].lat) ? 1 : -1);   // primero las del fondo
-    paredes.forEach((w, i) => L.polygon(w, { pane: 'edif3d', color: '#ff5c7c', weight: .8, fillColor: i % 2 ? '#7a1a33' : '#5c1428', fillOpacity: .95, interactive: false }).addTo(capa3D));
-    L.polygon(techo, { pane: 'edif3d', color: '#ff8aa0', weight: 1.2, fillColor: '#a3243f', fillOpacity: .95 })
-      .bindTooltip(f.properties.nombre + ' (3D)').on('click', () => verContenido('edificio', f)).addTo(capa3D);
+  const tam = mapa.getSize(), cam = L.point(tam.x / 2, tam.y + 400);   // cámara por debajo de la pantalla: se ven las fachadas
+  const pxPorM = mapa.latLngToContainerPoint(mapa.getCenter()).distanceTo(mapa.latLngToContainerPoint(
+    L.latLng(mapa.getCenter().lat + 1 / 110540, mapa.getCenter().lng)));
+  const aLatLng = pt => mapa.containerPointToLatLng(pt);
+  EDIF_3D.map(f => {
+    const base = f.geometry.coordinates[0].map(([x, y]) => mapa.latLngToContainerPoint(L.latLng(y, x)));
+    const c = base.slice(0, -1).reduce((a, p) => a.add(p), L.point(0, 0)).divideBy(base.length - 1);
+    return { f, base, d: c.distanceTo(cam) };
+  }).sort((a, b) => b.d - a.d).forEach(({ f, base }) => {
+    const h = Math.min(alto3D(f.properties) * pxPorM, CAM_Z - 50), k = CAM_Z / (CAM_Z - h);
+    const techo = base.map(p => cam.add(p.subtract(cam).multiplyBy(k)));
+    // orden horario en pantalla para que el test de visibilidad funcione con cualquier sentido de digitalización
+    let area = 0; for (let i = 0; i < base.length - 1; i++) area += base[i].x * base[i + 1].y - base[i + 1].x * base[i].y;
+    const s = area > 0 ? 1 : -1;
+    for (let i = 0; i < base.length - 1; i++) {
+      const a = base[i], b = base[i + 1], ta = techo[i];
+      if (s * ((b.x - a.x) * (ta.y - a.y) - (ta.x - a.x) * (b.y - a.y)) <= 0) continue;   // pared de espaldas
+      const color = (a.x < b.x) === (a.y < b.y) ? C3D.paredAlt : C3D.pared;
+      L.polygon([a, b, techo[i + 1], ta].map(aLatLng), { pane: 'edif3d', stroke: true, color, weight: .6,
+        fillColor: color, fillOpacity: 1, interactive: false }).addTo(capa3D);
+    }
+    L.polygon(techo.map(aLatLng), { pane: 'edif3d', color: C3D.borde, weight: 1, opacity: .9, fillColor: C3D.techo, fillOpacity: 1 })
+      .bindTooltip(f.properties.nombre).on('click', () => verContenido('edificio', f)).addTo(capa3D);
   });
 }
-mapa.on('zoomend', dibujar3D);
+let pend3D = 0;
+mapa.on('zoomend moveend resize', dibujar3D).on('move', () => { cancelAnimationFrame(pend3D); pend3D = requestAnimationFrame(dibujar3D); });
 
 
 // ---------------------------------------------------------------- puntos dentro de una oficina
