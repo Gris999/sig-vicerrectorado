@@ -1308,3 +1308,5 @@ html.oscuro .pin-of[style*="#880000"] path{fill:#c0262d}
   .l-oficinas li+li button,html.oscuro .l-oficinas li+li button{box-shadow:none!important;position:relative}
   .l-oficinas li+li button::before{content:'';position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--sc-border)}
 }
+/* v2.5.4 · etiquetas completas: sin "…", hasta 2 líneas */
+.leaflet-tooltip.lbl{max-width:150px!important;width:max-content;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2}

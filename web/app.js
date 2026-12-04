@@ -10,7 +10,7 @@ const SIM = {
   edificio: { ADMINISTRATIVO: ['#880000', 'Edificio con oficinas del Vicerrectorado'], SERVICIO: ['#b8bfcc', 'Edificio de servicios'], ACADEMICO: ['#c9ced8', 'Otros edificios / módulos'] },
   zona:     { campus: ['#880000', 'Límite de la Ciudad Universitaria'], cancha: ['#bcd9c4', 'Cancha'], jardin: ['#d3e6d3', 'Jardín / área verde'], parqueo: ['#e2e4e9', 'Parqueo'] },
 };
-const etiqueta = p => p.nombre.replace(/^(Departamento|Dirección|Oficina)( General)? de /, '').replace(/ \(.*\)$/, '').split(',')[0].slice(0, 24);
+const etiqueta = p => p.nombre.replace(/^(Departamento|Dirección|Oficina)( General)? de /, '').replace(/ \(.*\)$/, '').split(',')[0];
 const color = (grupo, k) => (SIM[grupo][k] || ['#888'])[0];
 const corto = p => (p.sigla || p.nombre.replace(/\s*\(.*\)\s*/g, '').replace(/^(Departamento|Dirección|Oficina)( General)? de /, '').split(/[ ,]+/).filter(w => w.length > 2).map(w => w[0]).join('')).slice(0, 5).toUpperCase();
 const MARCAS = {};
@@ -148,6 +148,11 @@ mapa.on('zoomend', etiquetasSegunZoom);
 const PRIORIDAD = { DESPACHO: 0, ATENCION: 1, DIRECCION: 2 };   // el visitante busca sobre todo las de atención al público
 function despejar() {
   const cajas = [], choca = b => cajas.some(c => b.x1 < c.x2 && b.x2 > c.x1 && b.y1 < c.y2 && b.y2 > c.y1);
+  // los controles (zoom, capas, leyenda…) cuentan como obstáculos: ninguna etiqueta queda debajo de ellos
+  const m = mapa.getContainer().getBoundingClientRect(), tam = mapa.getSize();
+  mapa.getContainer().querySelectorAll('.leaflet-control').forEach(c => { const r = c.getBoundingClientRect();
+    if (r.width) cajas.push({ x1: r.left - m.left - 4, x2: r.right - m.left + 4, y1: r.top - m.top - 4, y2: r.bottom - m.top + 4 }); });
+  const fuera = b => b.x1 < 4 || b.y1 < 4 || b.x2 > tam.x - 4 || b.y2 > tam.y - 4;
   const ls = []; capas.oficinas.eachLayer(l => ls.push(l));
   const sel = l => l.getElement()?.querySelector('.pin-of.sel') ? -1 : 0;
   ls.sort((a, b) => sel(a) - sel(b) || (PRIORIDAD[a.feature.properties.clasificacion] ?? 3) - (PRIORIDAD[b.feature.properties.clasificacion] ?? 3));
@@ -166,7 +171,7 @@ function despejar() {
     te.classList.remove('oculta');
     const w = te.offsetWidth, h = te.offsetHeight || 22;
     const lbl = { x1: p.x + 16, x2: p.x + 18 + w, y1: p.y - 26 - h / 2, y2: p.y - 26 + h / 2 };
-    if (choca(lbl) || lbl.x2 > mapa.getSize().x - 64 || mapa.getContainer().classList.contains('sin-etiquetas')) te.classList.add('oculta'); else cajas.push(lbl);
+    if (choca(lbl) || fuera(lbl) || mapa.getContainer().classList.contains('sin-etiquetas')) te.classList.add('oculta'); else cajas.push(lbl);
   });
   // servicios (baños, biblioteca…): se ocultan si chocan con una oficina o con otro ícono
   if (mapa.hasLayer(capas.puntos)) capas.puntos.eachLayer(l => {
