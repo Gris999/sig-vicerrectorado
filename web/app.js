@@ -612,6 +612,8 @@ function verInterior(id) {
   const f = PUNTOS.find(x => x.properties.id === id); if (!f) return;
   resaltado.eachLayer(l => l.options.interior && resaltado.removeLayer(l));
   const n = (f.properties.nombre || '').split(' · ')[0];
+  document.querySelectorAll('.vent.activa,.hito.activa').forEach(b => b.classList.remove('activa'));
+  document.querySelector(`[data-accion="interior:${id}"]`)?.classList.add('activa');
   L.marker(ll(f), { interior: true, interactive: false, icon: L.divIcon({ className: '', iconSize: [0, 0],
     html: `<div class="marca-interior"><i></i><span>${esc(n)}</span></div>` }) }).addTo(resaltado);
   // Centrar el punto en la parte del mapa que queda visible sobre la hoja
@@ -619,9 +621,9 @@ function verInterior(id) {
   if (MOVIL()) {
     altoHoja(PARADAS()[1]);
     const visible = innerHeight - PARADAS()[1], arriba = 70;
-    centro = mapa.unproject(mapa.project(centro, 22).add([0, innerHeight / 2 - (arriba + (visible - arriba) / 2)]), 22);
+    centro = mapa.unproject(mapa.project(centro, 20).add([0, innerHeight / 2 - (arriba + (visible - arriba) / 2)]), 20);
   }
-  mapa.flyTo(centro, 22, { duration: SIN_MOV ? 0 : .5 });
+  mapa.flyTo(centro, 20, { duration: SIN_MOV ? 0 : .5 });
 }
 
 // ---------------------------------------------------------------- carga inicial

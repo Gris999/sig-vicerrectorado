@@ -1456,3 +1456,6 @@ html.oscuro .hoja .accion:not(.principal) svg{fill:#fca5a5!important}
 @media (max-width:640px){
   .hoja-alta .leaflet-top,.hoja-alta .leaflet-bottom{opacity:0;pointer-events:none;transition:opacity .15s}
 }
+/* v2.8.16 · ventanilla o ambiente elegido queda marcado */
+.vent.activa,.hito.activa{background:#880000;border-color:#880000;color:#fff}
+.vent.activa i{background:#fff}
