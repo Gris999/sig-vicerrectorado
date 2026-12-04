@@ -1435,3 +1435,24 @@ html:not(.oscuro) .hoja a:not(.accion):not(.primario),html:not(.oscuro) .hoja .a
 html:not(.oscuro) .hoja .accion:not(.principal) svg{fill:#880000!important}
 html.oscuro .hoja .datos svg,html.oscuro .hoja .dato svg{fill:#f87171!important}
 html.oscuro .hoja a:not(.accion):not(.primario){color:#fca5a5!important}
+
+/* v2.8.12 · sin solapamientos en celular */
+/* leyenda: opaca; cerrada ocupa solo lo justo */
+.leyenda,html.oscuro .leyenda{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:not(.oscuro) .leyenda{background:#fff!important}
+html.oscuro .leyenda{background:#18181b!important}
+.leyenda:not(:has(details[open])){width:auto!important;min-width:0!important}
+.leyenda details:not([open]) summary{gap:8px}
+@media (max-width:640px){
+  /* abierta: los botones de la derecha se esconden mientras tanto (no quedan tapados a medias) */
+  .leaflet-container:has(.leyenda details[open]) .leaflet-top.leaflet-right{opacity:0;pointer-events:none;transition:opacity .15s}
+  .leyenda details[open] .items{max-height:52vh;overflow:auto}
+  /* escala y créditos no se pisan */
+  .leaflet-bottom.leaflet-left .leaflet-control-scale{margin-bottom:26px!important}
+}
+/* botón Compartir y acciones secundarias en oscuro: sin azul */
+html.oscuro .hoja .accion:not(.principal){color:#fca5a5!important}
+html.oscuro .hoja .accion:not(.principal) svg{fill:#fca5a5!important}
+@media (max-width:640px){
+  .hoja-alta .leaflet-top,.hoja-alta .leaflet-bottom{opacity:0;pointer-events:none;transition:opacity .15s}
+}

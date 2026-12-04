@@ -9,6 +9,8 @@ const PARADAS = () => [150, Math.round(innerHeight * .45), Math.round(innerHeigh
 function altoHoja(px, animar = true) {
   hoja.classList.toggle('arrastrando', !animar);
   document.documentElement.style.setProperty('--alto-hoja', px + 'px');
+  // hoja alta: los botones del mapa quedarían tapados a medias por la hoja, así que se ocultan
+  document.body.classList.toggle('hoja-alta', px > innerHeight * .6);
   clearTimeout(altoHoja.t);
   altoHoja.t = setTimeout(() => mapa.invalidateSize(), animar ? 300 : 0);
 }

@@ -644,8 +644,9 @@ async function recargar() {
   const mg = margenes();
   const marco = campus.length ? L.featureGroup(campus).getBounds() : capas.edificios.getBounds();
   OFICINAS.forEach(f => { const p = L.latLng(ll(f)); if (marco.pad(.5).contains(p)) marco.extend(p); });
-  mapa.fitBounds(marco, { paddingTopLeft: mg.tl, paddingBottomRight: mg.br });
   const params = new URLSearchParams(location.search);
+  // con ?oficina= no encuadrar el campus: esa animación podía terminar después y sacar el mapa de la oficina
+  if (!params.get('oficina')) mapa.fitBounds(marco, { paddingTopLeft: mg.tl, paddingBottomRight: mg.br });
   if (params.get('oficina')) verOficina(+params.get('oficina'));
   if (params.has('equipo')) mostrarTab('equipo');
   if (TOKEN) entrar(TOKEN, true);
