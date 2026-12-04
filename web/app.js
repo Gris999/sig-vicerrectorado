@@ -239,7 +239,8 @@ async function verOficina(id) {
     const x = primero(t);
     return `<li><span class="e">${e}</span><b>${x ? mts(x.properties.distancia_m) : '—'}</b>${n}${x ? '' : ' · sin dato'}</li>`;
   }).join('');
-  mostrar(ficha(f.properties, `<div class="seccion-f"><h3>Lo más cercano a esta oficina</h3><ul class="cerca">${items}</ul></div>`));
+  const ps = puntosDe(f);
+  mostrar(ficha(f.properties, (ps.length ? `<div class="seccion-f"><h3>Dentro de esta oficina</h3><div class="tramites">${resumenDentro(ps)}</div></div>` : '') + `<div class="seccion-f"><h3>Lo más cercano a esta oficina</h3><ul class="cerca">${items}</ul></div>`));
   seleccionar(id);
   $('btn-compartir').onclick = async () => {
     const url = `${location.origin}${location.pathname}?oficina=${id}`;
@@ -493,43 +494,29 @@ function dibujar3D() {
 mapa.on('zoomend', dibujar3D);
 
 
-// ---------------------------------------------------------------- agrupar puntos que se tapan
-// Varios puntos a pocos metros (p. ej. las 12 ventanillas de Registro y Trámites) se muestran como un solo
-// círculo con el número; al tocarlo se listan en la hoja.
-const capaGrupos = L.layerGroup().addTo(mapa);
-function agruparPuntos() {
-  capaGrupos.clearLayers();
-  const enMapa = mapa.hasLayer(capas.puntos), libres = [];
-  capas.puntos.eachLayer(m => { if (m._icon) m._icon.style.display = ''; if (enMapa) libres.push(m); });
-  const R = 30;   // px: más cerca que esto, se tapan
-  while (libres.length) {
-    const m = libres.shift(), p = mapa.latLngToLayerPoint(m.getLatLng()), grupo = [m];
-    for (let i = libres.length - 1; i >= 0; i--)
-      if (mapa.latLngToLayerPoint(libres[i].getLatLng()).distanceTo(p) < R) grupo.push(libres.splice(i, 1)[0]);
-    if (grupo.length < 2) continue;
-    grupo.forEach(g => { if (g._icon) g._icon.style.display = 'none'; });
-    const c = L.latLngBounds(grupo.map(g => g.getLatLng())).getCenter();
-    L.marker(c, { icon: L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [-4, -4],
-      html: `<div class="ic-grupo">${grupo.length}</div>` }), title: grupo.length + ' lugares aquí' })
-      .on('click', () => verGrupo(grupo.map(g => g.feature))).addTo(capaGrupos);
-  }
+// ---------------------------------------------------------------- puntos dentro de una oficina
+// Ventanillas, información, puertas… a menos de 12 m de una oficina son parte de ella: no se dibujan como
+// marcadores sueltos (se tapaban entre sí); se listan en la ficha de la oficina.
+const DENTRO_M = 12;
+const puntosDe = of => PUNTOS.filter(x => L.latLng(ll(x)).distanceTo(ll(of)) <= DENTRO_M);
+function resumenDentro(ps) {
+  const vent = ps.filter(x => x.properties.subtipo === 'Ventanilla').map(x => x.properties.nombre.match(/\d+/)?.[0]).filter(Boolean).sort();
+  const otros = ps.filter(x => x.properties.subtipo !== 'Ventanilla').map(x => {
+    const p = x.properties, n = (p.nombre || p.subtipo || p.tipo).split(' · ')[0];
+    return `${emojiPunto(p)} ${esc(/^Departamento/.test(n) ? 'Puerta principal' : n)}`;
+  });
+  const v = vent.length ? [`🪟 ${vent.length} ventanilla${vent.length > 1 ? 's' : ''}${vent.length > 1 ? ` (${vent[0]}–${vent.at(-1)})` : ''}`] : [];
+  return [...v, ...otros].map(t => `<span class="tramite">${t}</span>`).join('');
 }
-function verGrupo(fs) {
-  fs = [...fs].sort((a, b) => nombrePunto(a.properties).localeCompare(nombrePunto(b.properties), 'es', { numeric: true }));
-  window.GRUPO = fs;
-  mostrar(`<article class="ficha"><h2>${fs.length} lugares aquí</h2><p class="ruta">Puntos del campus muy juntos</p>
-    <ul class="lista">${fs.map((f, i) => `<li><button type="button" class="item" onclick="verPunto(GRUPO[${i}])">${esc(nombrePunto(f.properties))}</button></li>`).join('')}</ul></article>`);
-  abrirHoja?.(2);
-}
-mapa.on('zoomend', () => setTimeout(agruparPuntos, 0));
+
 // ---------------------------------------------------------------- carga inicial
 async function recargar() {
   const [z, e, v, p, o] = await Promise.all(['zonas', 'edificios', 'vias', 'puntos', 'oficinas'].map(c => api('/api/' + c)));
   capas.zonas.clearLayers().addData(z); capas.edificios.clearLayers().addData(e); capas.vias.clearLayers().addData(v);
-  capas.puntos.clearLayers().addData(p); (MISMO_PUNTO = {}, capas.oficinas.clearLayers()).addData(o);
+  PUNTOS = p.features; const interior = new Set(o.features.flatMap(puntosDe));
+  capas.puntos.clearLayers().addData(p.features.filter(x => !interior.has(x))); (MISMO_PUNTO = {}, capas.oficinas.clearLayers()).addData(o);
   EDIF_3D = e.features.filter(f => o.features.some(of => cercaDe(of.geometry.coordinates, f.geometry.coordinates[0], 6))); dibujar3D();
   OFICINAS = o.features; PUNTOS = p.features;
-  agruparPuntos();
   const opts = '<option value="">Elige una oficina…</option>' + o.features.map(f => `<option value="${f.properties.id}">${esc(f.properties.sigla || f.properties.nombre)}</option>`).join('');
   $('dist-a').innerHTML = opts; $('dist-b').innerHTML = opts;
   if (DEPS.length) pintarDirectorio(DEPS);
