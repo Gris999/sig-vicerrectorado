@@ -76,17 +76,17 @@ function contar(el, fin) {
   requestAnimationFrame(paso);
 }
 
-// Directorio de oficinas en la portada (como los "lugares" de Google Maps/Citymapper): tocar una abre su ficha en el mapa
+// Portada al estilo shadcn/ui: cuadrícula compacta solo con las oficinas de atención al público (lo que el visitante busca);
+// el resto, a un toque en "Ver las N oficinas". Sin siglas ni insignias de colores: un solo acento (granate UAGRM).
 document.addEventListener('datos-listos', () => {
-  const orden = { DESPACHO: 0, ATENCION: 1, DIRECCION: 2 };
-  const vistos = new Set();
-  const fs = OFICINAS.slice().sort((a, b) => (orden[a.properties.clasificacion] ?? 3) - (orden[b.properties.clasificacion] ?? 3) || a.properties.nombre.localeCompare(b.properties.nombre));
-  $('l-oficinas').innerHTML = fs.map(f => {
-    const p = f.properties, c = color('oficina', p.clasificacion);
+  const vistas = OFICINAS.filter(f => f.properties.clasificacion === 'ATENCION')
+    .sort((a, b) => a.properties.nombre.localeCompare(b.properties.nombre));
+  $('l-oficinas').innerHTML = vistas.map(f => {
+    const p = f.properties;
     const dir = p.edificio ? '' : (p.metodo_captura?.match(/\((.*?)(,? ?\d+\.º piso)?\)/)?.[1] || '');
-    const donde = [p.edificio && !p.edificio.includes(p.nombre) ? p.edificio : (dir || 'Campus Universitario'), p.piso].filter(Boolean).join(' · ');
-    return `<li><button type="button" data-of="${p.id}"><span class="l-sig" style="--c:${c}" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
-      <span class="l-of"><b>${esc(p.nombre)}</b><small>${esc(donde)}</small></span><span class="l-ir" aria-hidden="true">›</span></button></li>`;
+    const donde = p.edificio && !p.edificio.includes(p.nombre) ? p.edificio : (dir || 'Campus Universitario');
+    return `<li><button type="button" data-of="${p.id}"><b>${esc(p.nombre)}</b><small>${esc(donde)}</small></button></li>`;
   }).join('');
+  $('l-ver-todas').textContent = `Ver las ${OFICINAS.length} oficinas en el mapa`;
   $('l-oficinas').querySelectorAll('[data-of]').forEach(b => b.onclick = () => { entrarAlMapa(); setTimeout(() => verOficina(+b.dataset.of), SIN_MOV ? 0 : 420); });
 });

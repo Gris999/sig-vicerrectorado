@@ -50,7 +50,7 @@ function iconoPunto(p, dest = false) {
 function iconoPin(p, sel = false) {
   const c = color('oficina', p.clasificacion);
   return L.divIcon({ className: '', iconSize: [34, 42], iconAnchor: [17, 41], tooltipAnchor: [14, -26],
-    html: `<div class="pin-of${sel ? ' sel' : ''}" style="--c:${c}"><i class="haz"></i><i class="base"></i><svg viewBox="0 0 34 42"><path d="M17 1.5C8.4 1.5 1.5 8.3 1.5 16.7 1.5 28 17 40.5 17 40.5s15.5-12.5 15.5-23.8C32.5 8.3 25.6 1.5 17 1.5z" fill="${c}" stroke="#fff" stroke-width="2"/></svg><span class="${corto(p).length > 4 ? 'xs ' : ''}">${esc(corto(p))}</span></div>` });
+    html: `<div class="pin-of${sel ? ' sel' : ''}" style="--c:${c}"><i class="haz"></i><i class="base"></i><svg viewBox="0 0 34 42"><path d="M17 1.5C8.4 1.5 1.5 8.3 1.5 16.7 1.5 28 17 40.5 17 40.5s15.5-12.5 15.5-23.8C32.5 8.3 25.6 1.5 17 1.5z" fill="${c}" stroke="#fff" stroke-width="2"/></svg><i class="pt"></i></div>` });
 }
 let SELECCION = null;
 function seleccionar(id) {
@@ -233,7 +233,7 @@ const ll = f => [f.geometry.coordinates[1], f.geometry.coordinates[0]];
 function tarjeta(p) {
   const sub = p.tramites ? p.tramites.split(';')[0] : (p.funcion || '');
   return `<button class="tarjeta" type="button" data-oficina="${p.id}">
-    <span class="pin" style="background:${color('oficina', p.clasificacion)};color:${p.clasificacion === 'DIRECCION' ? '#fff' : '#0a1022'}">${esc(corto(p))}</span>
+    <span class="pin" style="background:${color('oficina', p.clasificacion)};"></span>
     <span class="txt"><b>${esc(p.nombre)}</b><small>${esc(sub)}</small></span>
     ${p.distancia_m != null ? `<span class="dist">${mts(p.distancia_m)}</span>` : svg('chev', 'chev')}</button>`;
 }

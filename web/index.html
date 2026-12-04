@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather+Sans:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="/static/styles.css?v=2.4.0">
+<link rel="stylesheet" href="/static/styles.css?v=2.5.1">
 </head>
 <body>
 <!-- ============ PORTADA ============ -->
@@ -24,7 +24,7 @@
   <div class="l-franja" aria-hidden="true"></div>
   <main class="l-hero">
     <img src="/static/img/escudo-uagrm.jpg" alt="Escudo de la UAGRM" class="l-escudo" width="234" height="328">
-    <h1>Oficinas del <em>Vicerrectorado</em></h1>
+    <h1>Oficinas del Vicerrectorado</h1>
     <form id="l-buscar" class="l-buscar" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
       <input id="l-texto" type="search" autocomplete="off" placeholder="Busca un trámite u oficina" aria-label="Buscar trámite u oficina">
@@ -42,8 +42,9 @@
     </dl>
   </main>
   <section class="l-dir" aria-labelledby="l-dir-t">
-    <div class="l-dir-cab"><h2 id="l-dir-t">Oficinas</h2><button type="button" class="l-link" data-entrar>Ver todas en el mapa <span aria-hidden="true">→</span></button></div>
-    <ul id="l-oficinas" class="l-oficinas"><li class="l-cargando">Cargando oficinas…</li></ul>
+    <h2 id="l-dir-t">Atención al público</h2>
+    <ul id="l-oficinas" class="l-oficinas"></ul>
+    <button type="button" class="l-todas" id="l-ver-todas" data-entrar>Ver todas las oficinas en el mapa</button>
   </section>
   <footer class="l-pie">SIG INF442-SA · Grupo 4 · Datos en WGS 84 · Base © OpenStreetMap contributors</footer>
 </section>
@@ -210,8 +211,8 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="/static/app.js?v=2.4.0"></script>
-<script src="/static/portada.js?v=2.4.0"></script>
-<script src="/static/ui.js?v=2.4.0"></script>
+<script src="/static/app.js?v=2.5.1"></script>
+<script src="/static/portada.js?v=2.5.1"></script>
+<script src="/static/ui.js?v=2.5.1"></script>
 </body>
 </html>

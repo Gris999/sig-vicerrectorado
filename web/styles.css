@@ -1207,3 +1207,70 @@ html.oscuro .l-link{background:transparent!important;color:var(--o-granate)!impo
 html.oscuro .leaflet-control-layers-toggle{background-color:transparent!important;filter:invert(1) brightness(1.6)}
 html.oscuro .leaflet-control-layers{background:rgba(14,20,32,.55)!important}
 .l-sig{width:36px;height:36px;border-radius:50%}
+
+/* ============================================================
+   v2.5 · PORTADA con tokens de shadcn/ui (zinc neutro + un solo acento)
+   ============================================================ */
+:root{--sc-bg:#ffffff;--sc-fg:#09090b;--sc-muted:#f4f4f5;--sc-muted-fg:#71717a;--sc-border:#e4e4e7;--sc-card:#ffffff;--sc-primary:#880000;--sc-radius:10px}
+html.oscuro{--sc-bg:#09090b;--sc-fg:#fafafa;--sc-muted:#27272a;--sc-muted-fg:#a1a1aa;--sc-border:rgba(255,255,255,.10);--sc-card:#18181b;--sc-primary:#b91c1c}
+.landing,html.oscuro .landing{background:var(--sc-bg)!important;color:var(--sc-fg)}
+.l-hero,html.oscuro .l-hero{background:var(--sc-bg)!important;padding:40px 20px 8px!important;max-width:640px}
+.l-hero h1,html.oscuro .l-hero h1{font:700 clamp(26px,6vw,34px)/1.15 var(--fuente)!important;letter-spacing:-.025em;color:var(--sc-fg)!important;margin:0 0 20px}
+.l-buscar,html.oscuro .l-buscar{background:var(--sc-card)!important;border:1px solid var(--sc-border)!important;border-radius:var(--sc-radius)!important;box-shadow:0 1px 2px rgba(0,0,0,.05)!important}
+.l-buscar input,html.oscuro .l-buscar input{color:var(--sc-fg)!important}
+.l-buscar button,html.oscuro .l-buscar button{background:var(--sc-primary)!important;border-radius:calc(var(--sc-radius) - 2px)!important}
+.l-chips button,html.oscuro .l-chips button{background:var(--sc-muted)!important;color:var(--sc-fg)!important;border:0!important;border-radius:999px!important;font-weight:500}
+.l-chips .ico,html.oscuro .l-chips .ico{fill:var(--sc-muted-fg)!important}
+.l-chips button:hover{background:var(--sc-border)!important;color:var(--sc-fg)!important}
+.l-dir{max-width:640px!important;margin:28px auto 0!important;padding:0 20px!important}
+.l-dir h2{font:600 14px/1 var(--fuente);color:var(--sc-fg)!important;margin:0 0 12px;letter-spacing:0;text-transform:none}
+.l-oficinas,html.oscuro .l-oficinas{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;border:0!important;background:none!important;overflow:visible}
+.l-oficinas li+li{border:0!important}
+.l-oficinas button{display:flex!important;flex-direction:column;align-items:flex-start;gap:4px;height:100%;padding:14px!important;
+  background:var(--sc-card)!important;border:1px solid var(--sc-border)!important;border-radius:var(--sc-radius)!important;transition:border-color .15s,background .15s}
+.l-oficinas button:hover,html.oscuro .l-oficinas button:hover{background:var(--sc-muted)!important;border-color:var(--sc-border)!important}
+.l-oficinas b{font:600 14px/1.3 var(--fuente);color:var(--sc-fg)!important}
+.l-oficinas small{font-size:12.5px;color:var(--sc-muted-fg)!important;white-space:normal}
+.l-todas{all:unset;box-sizing:border-box;display:block;width:100%;margin-top:12px;padding:11px;text-align:center;cursor:pointer;
+  border:1px solid var(--sc-border);border-radius:var(--sc-radius);font:500 14px var(--fuente);color:var(--sc-fg);background:var(--sc-card)}
+.l-todas:hover{background:var(--sc-muted)}
+.l-pie{color:var(--sc-muted-fg)!important}
+.l-hero::before{opacity:.04!important}
+@media (max-width:380px){.l-oficinas{grid-template-columns:1fr}}
+
+/* ============================================================
+   v2.5 · PORTADA con tokens de shadcn/ui (neutros + un solo acento)
+   ============================================================ */
+.landing{--bg:#fff;--fg:#171717;--muted:#737373;--borde:#e5e5e5;--tarjeta:#fff;--hover:#f5f5f5;--acento:#880000;
+  background:var(--bg)!important;color:var(--fg)}
+html.oscuro .landing{--bg:#0a0a0a;--fg:#fafafa;--muted:#a3a3a3;--borde:rgba(255,255,255,.1);--tarjeta:#171717;--hover:#262626;--acento:#c2343f}
+.landing .l-franja{height:3px}
+.l-hero{background:none!important;padding:40px 20px 8px!important;max-width:640px}
+.l-hero h1{font:600 clamp(24px,5vw,34px)/1.15 var(--fuente)!important;letter-spacing:-.025em;color:var(--fg)!important;margin-bottom:20px}
+.l-buscar{background:var(--tarjeta)!important;border:1px solid var(--borde)!important;border-radius:12px!important;box-shadow:0 1px 2px rgba(0,0,0,.05)!important}
+.l-buscar input{color:var(--fg)!important}
+.l-buscar button{background:var(--acento)!important;border-radius:8px!important;font-weight:600}
+.l-chips{gap:8px!important;margin-top:14px}
+.l-chips button{background:transparent!important;color:var(--fg)!important;border:1px solid var(--borde)!important;border-radius:999px!important;font-weight:500;padding:6px 12px!important}
+.l-chips button:hover{background:var(--hover)!important;color:var(--fg)!important;border-color:var(--borde)!important}
+.l-chips .ico{fill:var(--muted)!important}
+.l-dir{max-width:640px;padding:0 20px}
+.l-dir-cab h2{color:var(--muted)!important;font:600 12px/1 var(--fuente)!important;letter-spacing:.06em}
+.l-link{background:transparent!important;border:0!important;color:var(--fg)!important;font-weight:500;padding:0!important;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--borde)}
+.l-top .l-link{color:#fff!important;text-decoration:none;border:1px solid rgba(255,255,255,.5)!important;padding:6px 12px!important;border-radius:999px}
+.l-oficinas{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;border:0!important;background:none!important;overflow:visible!important}
+.l-oficinas li+li{border:0!important}
+.l-oficinas button{flex-direction:column;align-items:flex-start!important;gap:4px!important;height:100%;padding:12px 14px!important;
+  background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;transition:background .15s,border-color .15s}
+.l-oficinas button:hover{background:var(--hover)!important}
+.l-oficinas button:active{transform:scale(.98)}
+.l-oficinas b{font:600 14px/1.3 var(--fuente);color:var(--fg);letter-spacing:-.01em}
+.l-oficinas small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.l-pie{color:var(--muted)!important;font-size:12px}
+/* pines sin siglas: punto blanco como Google Maps */
+.pin-of .pt{position:absolute;left:50%;top:11px;width:10px;height:10px;transform:translateX(-50%);border-radius:50%;background:#fff}
+.pin-of.sel .pt{top:8px}
+.pin-of .ojo{position:absolute;left:50%;top:11px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff}
+html.oscuro .pin-of[style*="#00843d"] path{fill:#22a75b}
+html.oscuro .pin-of[style*="#00338d"] path{fill:#3d6fd6}
+html.oscuro .pin-of[style*="#880000"] path{fill:#c0262d}
