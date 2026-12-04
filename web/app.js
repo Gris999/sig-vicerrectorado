@@ -734,7 +734,7 @@ function caminoMasCorto(G, desde, hasta) {
   const camino = []; for (let u = t; u !== -1; u = prev[u]) camino.unshift(pos[u]);
   return { camino, metros: dist[t] };
 }
-function miUbicacion() {
+function ubicacionRuta() {
   const q = DESDE_PRUEBA;
   if (q) { const [a, b] = q.split(',').map(Number); return Promise.resolve(L.latLng(a, b)); }
   return new Promise((ok, mal) => navigator.geolocation
@@ -745,7 +745,7 @@ function quitarRuta() { $('mapa').classList.remove('con-ruta'); if (capaRuta) { 
 async function trazarRuta(destino, nombre, gmaps) {
   const btn = $('btn-ruta'); btn?.classList.add('buscando');
   let origen;
-  try { origen = await miUbicacion(); } catch (_) { btn?.classList.remove('buscando'); toast('Activa la ubicación para ver la ruta'); return; }
+  try { origen = await ubicacionRuta(); } catch (_) { btn?.classList.remove('buscando'); toast('Activa la ubicación para ver la ruta'); return false; }
   btn?.classList.remove('buscando');
   GRAFO ||= armarGrafo();
   const eo = engancharEn(GRAFO, origen), ed = engancharEn(GRAFO, L.latLng(destino));
@@ -771,6 +771,8 @@ async function trazarRuta(destino, nombre, gmaps) {
   $('mapa').appendChild(t); L.DomEvent.disableClickPropagation(t);
   // Encuadre con aire para la tarjeta de arriba y los botones de los costados
   if (MOVIL() && typeof altoHoja === 'function') altoHoja(PARADAS()[1]);
-  requestAnimationFrame(() => { const m = margenes();
-    mapa.fitBounds(L.latLngBounds(linea), { paddingTopLeft: [m.tl[0] + 24, m.tl[1]], paddingBottomRight: [m.br[0] + 24, m.br[1]], maxZoom: 18 }); });
+  requestAnimationFrame(() => { const m = margenes(), g = document.querySelector('.guia:not([hidden])'), gw = g ? g.offsetWidth : 0;
+    const izq = MOVIL() ? gw : 0, der = MOVIL() ? 0 : gw;   // la guía, si está abierta, no tapa la ruta
+    mapa.fitBounds(L.latLngBounds(linea), { paddingTopLeft: [m.tl[0] + 24 + izq, m.tl[1]], paddingBottomRight: [m.br[0] + 24 + der, m.br[1]], maxZoom: 18 }); });
+  return true;
 }

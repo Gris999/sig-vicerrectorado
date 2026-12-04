@@ -16,8 +16,10 @@ const PREFERIDAS = ['paulina', 'mónica', 'monica', 'sabina', 'helena', 'laura',
 const HOMBRES = /jorge|diego|juan|carlos|pablo|eddy|reed|rocko|grandpa|raul|alvaro|google español$/i;
 const voces = () => new Promise(ok => { const v = speechSynthesis.getVoices(); if (v.length) return ok(v);
   speechSynthesis.addEventListener('voiceschanged', () => ok(speechSynthesis.getVoices()), { once: true }); setTimeout(() => ok(speechSynthesis.getVoices()), 1500); });
+const NATURAL = /premium|enhanced|mejorada|natural|neural|online/i;
 async function vozMujer() {
-  const es = (await voces()).filter(x => /^es/i.test(x.lang) && !HOMBRES.test(x.name));
+  const todas = (await voces()).filter(x => /^es/i.test(x.lang) && !HOMBRES.test(x.name));
+  const es = [...todas.filter(x => NATURAL.test(x.name)), ...todas.filter(x => !NATURAL.test(x.name))];   // primero las más humanas
   for (const n of PREFERIDAS) { const v = es.find(x => x.name.toLowerCase().startsWith(n) || x.name.toLowerCase().includes(' ' + n)); if (v) return v; }
   return es.find(x => /female|mujer|femenin/i.test(x.name)) || es[0] || null;
 }
@@ -29,7 +31,7 @@ async function hablar(t) {
   palabras.forEach(w => { const d = Math.max(160, w.replace(/[^\p{L}\d]/gu, '').length * 72); wtimes.push(ms); wdur.push(d); ms += d + (/[.,;:]$/.test(w) ? 260 : 40); });
   const ctx = head.audioCtx, audio = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * (ms + 300) / 1000), ctx.sampleRate);
   const u = new SpeechSynthesisUtterance(t), v = await vozMujer();
-  u.lang = v?.lang || 'es-MX'; if (v) u.voice = v; u.rate = 1; u.pitch = 1.05;
+  u.lang = v?.lang || 'es-MX'; if (v) u.voice = v; u.rate = .95; u.pitch = 1;
   let empezo = false;
   const labios = () => { if (empezo) return; empezo = true; ctx.resume?.(); head.speakAudio({ audio, words: palabras, wtimes, wdurations: wdur }, { lipsyncLang: 'pt_br' }); };
   u.onstart = labios; setTimeout(labios, 700);
@@ -48,11 +50,17 @@ async function abrir() {
   if (!caja) {
     caja = document.createElement('section'); caja.className = 'guia'; caja.setAttribute('aria-label', 'Guía');
     caja.innerHTML = `<div class="guia-3d"></div><p class="guia-sub visualmente-oculto" aria-live="polite"></p>
-      <button type="button" class="guia-x" aria-label="Cerrar la guía">✕</button>`;
+      <button type="button" class="guia-x" aria-label="Cerrar la guía">✕</button>
+      <p class="guia-globo" hidden></p>
+      <form class="guia-preg"><button type="button" class="guia-mic" aria-label="Pregúntame hablando">${MIC}</button>
+        <input type="text" placeholder="Pregúntame: ¿dónde saco mi kardex?" aria-label="Escribe tu pregunta" enterkeyhint="send"></form>`;
     document.getElementById('mapa').appendChild(caja);
     L.DomEvent.disableClickPropagation(caja); L.DomEvent.disableScrollPropagation(caja);
     caja.querySelector('.guia-x').onclick = cerrar;
     caja.querySelector('.guia-3d').onclick = () => head && hablar(texto());   // tocarla: repite
+    const f = caja.querySelector('.guia-preg');
+    f.onsubmit = e => { e.preventDefault(); const t = f.querySelector('input').value.trim(); if (t) { f.querySelector('input').value = ''; preguntar(t); } };
+    f.querySelector('.guia-mic').onclick = escuchar;
   }
   caja.hidden = false; caja.classList.add('cargando'); cancelAnimationFrame(seguir); ubicar();
   try {
@@ -69,6 +77,40 @@ async function abrir() {
   } catch (e) { console.error(e); cargando = null; cerrar(); }
 }
 function cerrar() { speechSynthesis.cancel(); head?.stopSpeaking?.(); head?.stop?.(); cancelAnimationFrame(seguir); if (caja) caja.hidden = true; }
+
+// ---------------------------------------------------------------- preguntas: por voz o escritas
+const MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 6-6.9h-2z"/></svg>';
+const RELLENO = /\b(d[oó]nde|queda|est[aá]|quiero|quisiera|necesito|puedo|sacar|hacer|tramitar|pedir|obtener|mi|mis|el|la|los|las|un|una|de|del|para|c[oó]mo|llego|llegar|voy|ir|ruta|a|al|en|tr[aá]mite|oficina|por|favor|hola|me|se|que|qu[eé]|hay)\b/gi;
+function globo(t) { const g = caja.querySelector('.guia-globo'); g.textContent = t; g.hidden = !t; }
+function escuchar() {
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!R) { caja.querySelector('.guia-preg input').focus(); globo('Escribe tu pregunta abajo'); return; }
+  const r = new R(); r.lang = 'es-BO'; r.interimResults = true; r.maxAlternatives = 1;
+  const b = caja.querySelector('.guia-mic'); b.classList.add('oyendo'); speechSynthesis.cancel(); globo('Te escucho…');
+  r.onresult = e => { const t = [...e.results].map(x => x[0].transcript).join(''); globo('“' + t + '”'); if (e.results[e.results.length - 1].isFinal) preguntar(t); };
+  r.onerror = () => globo('No te escuché bien. Puedes escribir abajo.');
+  r.onend = () => b.classList.remove('oyendo');
+  r.start();
+}
+async function preguntar(t) {
+  globo('“' + t + '”');
+  const quiereRuta = /llego|llegar|ruta|c[oó]mo voy|ir a|llevar/i.test(t);
+  const limpio = t.replace(/[¿?¡!.,]/g, ' ').replace(RELLENO, ' ').replace(/\s+/g, ' ').trim();
+  const intentos = [limpio, ...limpio.split(' ').filter(w => w.length > 3).sort((a, b) => b.length - a.length)];
+  let of = null;
+  for (const q of intentos) { if (!q) continue;
+    try { const r = await api('/api/oficinas?texto=' + encodeURIComponent(q)); if (r.features.length) { of = r.features[0]; break; } } catch (_) {} }
+  if (!of) { hablar(`No encontré eso. Prueba preguntando por un trámite, por ejemplo kardex, título, becas o admisión.`); return; }
+  if (!document.getElementById('landing').hidden) entrarAlMapa();
+  await verOficina(of.properties.id);
+  setTimeout(() => globo(''), 2500);
+  if (quiereRuta) {
+    const b = document.getElementById('btn-ruta'), ok = b && await trazarRuta(L.latLng([of.geometry.coordinates[1], of.geometry.coordinates[0]]), of.properties.nombre, b.dataset.gmaps);
+    hablar(ok ? `Te marqué la ruta a pie hasta ${of.properties.nombre}. Sigue la línea en el mapa.`
+              : `${of.properties.nombre} es la oficina que buscas. Activa tu ubicación y toca Cómo llegar para ver la ruta.`);
+  }
+  else hablar(texto());
+}
 
 const ctl = L.control({ position: 'topright' });
 ctl.onAdd = () => {
