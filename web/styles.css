@@ -1578,3 +1578,6 @@ html.oscuro .guia-preg input{color:#e8edf7}
 @media (max-width:600px){.leaflet-top.leaflet-right{gap:6px;padding-right:8px}}
 @media (min-width:601px){.tarjeta-ruta{top:66px}}
 @media (max-width:600px){.guia{height:270px}}
+/* v2.8.36 · guía: barra de preguntas dentro de la pantalla; avatar más pequeño en celular */
+@media (min-width:601px){.guia{bottom:30px!important}.guia-preg{left:auto;right:0;transform:none;width:280px}}
+@media (max-width:600px){.guia{width:112px!important;height:205px}.guia-x{left:88px;top:44px}.guia-globo{top:0}}
