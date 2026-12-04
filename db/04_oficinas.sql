@@ -64,8 +64,8 @@ INSERT INTO oficina (codigo,nombre,sigla,clasificacion,funcion,tramites,dependen
  ('VR1-012','Departamento de Orientación Vocacional',NULL,'ATENCION',
   'Orientación vocacional a postulantes y estudiantes.',
   'Test vocacional (en línea, con pago previo; resultados en persona); orientación sobre carreras',
-  12,NULL,NULL,'68904037',15,'Google Maps + dirección oficial (Av. Santa Cruz #162, entre Santiago y Charcas, 2.º piso)',
-  'https://www.uagrm.edu.bo/unidades-administrativas/orientacin-vocacional', ST_SetSRID(ST_MakePoint(-63.1654578,-17.7777863),4326)),
+  12,NULL,NULL,'68904037',40,'Estimado a partir del video público del departamento (2.ª entrada del campus, junto a las Cajas); reemplaza la dirección antigua de Av. Santa Cruz #162',
+  'https://www.uagrm.edu.bo/unidades-administrativas/orientacin-vocacional', ST_SetSRID(ST_MakePoint(-63.1902,-17.7757),4326)),
  ('VR1-003','Dirección General de Posgrado','DGP','DIRECCION',
   'Planifica, coordina, supervisa y evalúa el Sistema de Posgrado de la UAGRM (18 unidades de posgrado facultativas).',
   'Coordinación académica y científica de posgrado; reglamentos; revalidación de títulos de posgrado',
@@ -77,7 +77,7 @@ INSERT INTO oficina (codigo,nombre,sigla,clasificacion,funcion,tramites,dependen
   3,NULL,NULL,NULL,10,'Enlace de mapa oficial (Campus Universitario, Pabellón 126, Aula 4)',
   'https://www.uagrm.edu.bo/unidades-administrativas/dgp', ST_SetSRID(ST_MakePoint(-63.191062,-17.778009),4326));
 
-UPDATE oficina SET email='orientacion@uagrm.edu.bo', piso='2.º piso' WHERE codigo='VR1-012';
+UPDATE oficina SET email='orientacion@uagrm.edu.bo', piso='Planta baja', indicaciones='Entra por la 2.ª entrada del campus (bajando en la pasarela) y camina hasta las Cajas del Campus; Orientación Vocacional está al lado, edificio de una planta color salmón.' WHERE codigo='VR1-012';
 UPDATE oficina SET horario='Lunes a viernes, 8:30 a 15:30 (continuo)', piso='5.º piso' WHERE codigo='VR1-003';
 UPDATE oficina SET horario='Lunes a viernes, 8:30 a 15:30 (continuo)', piso='Aula 4' WHERE codigo='VR1-013';
 
