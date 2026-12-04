@@ -454,9 +454,10 @@ $('btn-digitalizar').onclick = () => {
   });
 };
 
-// ---------------------------------------------------------------- edificio en 3D (extrusión 2.5D)
+// ---------------------------------------------------------------- edificios en 3D (extrusión 2.5D)
 // Se levanta el polígono real del edificio: paredes y techo desplazado hacia arriba según la altura en metros
-const EN_3D = { 'Dpto. Admisiones y Registros': 6 };   // nombre del edificio → altura (m)
+// Edificios con oficinas del Vicerrectorado; altura = pisos × 3,5 m (6 m si no se conoce el número de pisos)
+const alto3D = p => p.nro_pisos ? p.nro_pisos * 3.5 : 6;
 let EDIF_3D = [];
 mapa.createPane('edif3d').style.zIndex = 396;
 const capa3D = L.layerGroup().addTo(mapa);
@@ -466,7 +467,7 @@ function dibujar3D() {
   EDIF_3D.forEach(f => {
     const base = f.geometry.coordinates[0].map(([x, y]) => L.latLng(y, x));
     const c = base[0], m = mapa.latLngToContainerPoint(c), m2 = mapa.latLngToContainerPoint(L.latLng(c.lat + 0.0001, c.lng));
-    const h = EN_3D[f.properties.nombre] * (m.y - m2.y) / 11.1;   // metros → píxeles
+    const h = alto3D(f.properties) * (m.y - m2.y) / 11.1;   // metros → píxeles
     const techo = base.map(ll => mapa.containerPointToLatLng(mapa.latLngToContainerPoint(ll).subtract([0, h])));
     const paredes = [];
     for (let i = 0; i < base.length - 1; i++) paredes.push([base[i], base[i + 1], techo[i + 1], techo[i]]);
@@ -483,7 +484,7 @@ async function recargar() {
   const [z, e, v, p, o] = await Promise.all(['zonas', 'edificios', 'vias', 'puntos', 'oficinas'].map(c => api('/api/' + c)));
   capas.zonas.clearLayers().addData(z); capas.edificios.clearLayers().addData(e); capas.vias.clearLayers().addData(v);
   capas.puntos.clearLayers().addData(p); (MISMO_PUNTO = {}, capas.oficinas.clearLayers()).addData(o);
-  EDIF_3D = e.features.filter(f => EN_3D[f.properties.nombre]); dibujar3D();
+  EDIF_3D = e.features.filter(f => f.properties.uso === 'ADMINISTRATIVO'); dibujar3D();
   OFICINAS = o.features; PUNTOS = p.features;
   const opts = '<option value="">Elige una oficina…</option>' + o.features.map(f => `<option value="${f.properties.id}">${esc(f.properties.sigla || f.properties.nombre)}</option>`).join('');
   $('dist-a').innerHTML = opts; $('dist-b').innerHTML = opts;
