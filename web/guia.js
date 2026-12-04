@@ -77,7 +77,7 @@ async function abrir() {
     hablar(texto());
   } catch (e) { console.error(e); cargando = null; cerrar(); }
 }
-// Polera institucional: blanca, con cuello y ribetes granate, y el escudo de la UAGRM al lado derecho del pecho
+// Polera institucional: blanca, manga corta, con el escudo de la UAGRM al lado derecho del pecho
 const cargarImg = src => new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = src; });
 async function poleraUagrm() {
   const THREE = await import('three');
@@ -85,22 +85,17 @@ async function poleraUagrm() {
   if (!img) return;
   const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
   const x = c.getContext('2d'); x.drawImage(img, 0, 0);
-  const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+  const d = x.getImageData(0, 0, c.width, c.height), p = d.data, s = c.width / 1024, W = c.width;
   for (let i = 0; i < p.length; i += 4) {
-    const r = p[i], g = p[i + 1], b = p[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 510;
-    if (r > 180 && g > 120 && b < 110) { p[i] = 120; p[i + 1] = 0; p[i + 2] = 6; }            // ribetes → granate
-    else { const v = Math.min(255, 150 + l * 160); p[i] = p[i + 1] = p[i + 2] = v; }             // tela → blanca, conserva los pliegues
+    const r = p[i], g = p[i + 1], b = p[i + 2], l = (Math.max(r, g, b) + Math.min(r, g, b)) / 510;
+    const px = (i / 4) % W, py = (i / 4 / W) | 0;
+    if (px >= 380 * s && py >= 650 * s) { const k = .82 + l * .3; p[i] = Math.min(255, 228 * k); p[i + 1] = 154 * k; p[i + 2] = 123 * k; } // antebrazo: piel (manga corta)
+    else { const v = Math.min(255, 165 + l * 140); p[i] = p[i + 1] = p[i + 2] = v; }                                                         // tela blanca, conserva los pliegues
   }
   x.putImageData(d, 0, 0);
-  const s = c.width / 1024;
-  // Cuello: banda granate en el escote, tapeta con dos botones
-  x.strokeStyle = '#780006'; x.lineCap = 'round'; x.lineJoin = 'round';
-  x.lineWidth = 24 * s; x.beginPath(); x.moveTo(722 * s, 150 * s); x.lineTo(760 * s, 145 * s); x.lineTo(790 * s, 200 * s); x.lineTo(820 * s, 145 * s); x.lineTo(858 * s, 150 * s); x.stroke();
-  x.lineWidth = 5 * s; x.beginPath(); x.moveTo(790 * s, 200 * s); x.lineTo(790 * s, 270 * s); x.stroke();
-  x.fillStyle = '#780006'; [225, 255].forEach(y => { x.beginPath(); x.arc(800 * s, y * s, 4 * s, 0, 7); x.fill(); });
-  // Escudo de la UAGRM, lado derecho de quien la viste
-  try { const e = await cargarImg(new URL('../../img/escudo-uagrm.jpg', BASE).href); const w = 58 * s, h = w * e.height / e.width, cx = 735 * s, cy = 300 * s;
-    x.save(); x.beginPath(); x.ellipse(cx, cy, w * .42, h * .44, 0, 0, 7); x.clip(); x.drawImage(e, cx - w / 2, cy - h / 2, w, h); x.restore(); } catch (_) {}
+  // Escudo: solo el óvalo, sin el fondo del recuadro
+  try { const e = await cargarImg(new URL('../../img/escudo-uagrm.jpg', BASE).href); const k = 46 * s / 234, cx = 735 * s, cy = 300 * s;
+    x.save(); x.beginPath(); x.ellipse(cx, cy, 96 * k, 140 * k, 0, 0, 7); x.clip(); x.drawImage(e, cx - 117 * k, cy - 170 * k, 234 * k, 328 * k); x.restore(); } catch (_) {}
   const t = new THREE.CanvasTexture(c); t.flipY = mat.map.flipY; t.colorSpace = mat.map.colorSpace; t.wrapS = mat.map.wrapS; t.wrapT = mat.map.wrapT;
   mat.map = t; mat.needsUpdate = true;
 }
