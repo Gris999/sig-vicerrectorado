@@ -135,13 +135,13 @@ FROM (VALUES (1,-63.190500,-17.777528),(2,-63.190500,-17.777528),(3,-63.190472,-
              (9,-63.190556,-17.777528),(10,-63.190556,-17.777500),(11,-63.190556,-17.777500),(12,-63.190556,-17.777500)) v(n, lon, lat);
 
 -- Corrección (2026-12-04): Admisión Estudiantil está en el Pabellón 145 (Google Maps: "Pabellon 145. Campus Universitario").
--- Orientación Vocacional funciona en el mismo pabellón (video público del departamento + confirmación del grupo).
+-- Orientación Vocacional está en el edificio OSM 314806596 (antes confundido con Admisión).
 UPDATE oficina SET geom=ST_SetSRID(ST_MakePoint(-63.1904200,-17.7787700),4326), precision_m=10,
   metodo_captura='Google Maps (Pabellón 145, Campus Universitario)', piso='Pabellón 145'
   WHERE codigo='VR1-006';
-UPDATE oficina SET geom=ST_SetSRID(ST_MakePoint(-63.1906000,-17.7787700),4326), precision_m=15,
-  metodo_captura='Mismo pabellón que Admisión Estudiantil (Pabellón 145), según video público del departamento y el grupo',
-  piso='Pabellón 145, planta baja',
-  indicaciones='Está en el Pabellón 145, el mismo de Admisión Estudiantil. Entra por la 2.ª entrada del campus (bajando en la pasarela) y pasa las Cajas del Campus.'
-  WHERE codigo='VR1-012';
-UPDATE oficina o SET edificio_id=e.id FROM edificio e WHERE e.id=33 AND o.codigo IN ('VR1-006','VR1-012');
+UPDATE oficina o SET geom=ST_PointOnSurface(e.geom), edificio_id=e.id, precision_m=10,
+  metodo_captura='Edificio OSM way 314806596, identificado con el video público del departamento y el grupo',
+  piso='Planta baja',
+  indicaciones='Entra por la 2.ª entrada del campus (bajando en la pasarela) y pasa las Cajas del Campus; es el edificio de una planta color salmón.'
+  FROM edificio e WHERE e.fuente='OSM way 314806596' AND o.codigo='VR1-012';
+UPDATE oficina o SET edificio_id=e.id FROM edificio e WHERE e.id=33 AND o.codigo='VR1-006';
