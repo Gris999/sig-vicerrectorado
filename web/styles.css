@@ -884,3 +884,8 @@ html.estatico #link-equipo,html.estatico a[href$='/docs']{display:none}
 .leaflet-top.leaflet-right:has(.leaflet-control-layers-expanded){z-index:1001}
 .leaflet-container:has(.leaflet-control-layers-expanded) .leyenda{visibility:hidden}
 .leaflet-control-layers-expanded{max-height:calc(100% - 20px);overflow-y:auto!important}
+
+/* Grupo de puntos que se tapan */
+.ic-grupo{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--titulos,system-ui);color:#fff;background:#1f6f8b;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.45);cursor:pointer}
+.lista{list-style:none;margin:8px 0 0;padding:0}
+.lista .item{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.08);color:inherit;font:inherit;padding:11px 4px;cursor:pointer}
