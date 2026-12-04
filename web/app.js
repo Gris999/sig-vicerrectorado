@@ -456,7 +456,20 @@ $('btn-digitalizar').onclick = () => {
 
 // ---------------------------------------------------------------- edificios en 3D (extrusión 2.5D)
 // Se levanta el polígono real del edificio: paredes y techo desplazado hacia arriba según la altura en metros
-// Edificios con oficinas del Vicerrectorado; altura = pisos × 3,5 m (6 m si no se conoce el número de pisos)
+// ¿El punto [x,y] está dentro del anillo o a menos de `m` metros de su borde? (aprox. plana, suficiente a escala de campus)
+function cercaDe([x, y], anillo, m) {
+  const kx = 111320 * Math.cos(y * Math.PI / 180), ky = 110540;
+  let dentro = false, dmin = Infinity;
+  for (let i = 0, j = anillo.length - 1; i < anillo.length; j = i++) {
+    const [xi, yi] = anillo[i], [xj, yj] = anillo[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) dentro = !dentro;
+    const ax = (xi - x) * kx, ay = (yi - y) * ky, bx = (xj - x) * kx, by = (yj - y) * ky, dx = bx - ax, dy = by - ay;
+    const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+    dmin = Math.min(dmin, Math.hypot(ax + t * dx, ay + t * dy));
+  }
+  return dentro || dmin <= m;
+}
+// Edificios donde hay oficinas del Vicerrectorado (punto dentro o a ≤ 6 m); altura = pisos × 3,5 m (6 m si no se conoce el número de pisos)
 const alto3D = p => p.nro_pisos ? p.nro_pisos * 3.5 : 6;
 let EDIF_3D = [];
 mapa.createPane('edif3d').style.zIndex = 396;
@@ -484,7 +497,7 @@ async function recargar() {
   const [z, e, v, p, o] = await Promise.all(['zonas', 'edificios', 'vias', 'puntos', 'oficinas'].map(c => api('/api/' + c)));
   capas.zonas.clearLayers().addData(z); capas.edificios.clearLayers().addData(e); capas.vias.clearLayers().addData(v);
   capas.puntos.clearLayers().addData(p); (MISMO_PUNTO = {}, capas.oficinas.clearLayers()).addData(o);
-  EDIF_3D = e.features.filter(f => f.properties.uso === 'ADMINISTRATIVO'); dibujar3D();
+  EDIF_3D = e.features.filter(f => o.features.some(of => cercaDe(of.geometry.coordinates, f.geometry.coordinates[0], 6))); dibujar3D();
   OFICINAS = o.features; PUNTOS = p.features;
   const opts = '<option value="">Elige una oficina…</option>' + o.features.map(f => `<option value="${f.properties.id}">${esc(f.properties.sigla || f.properties.nombre)}</option>`).join('');
   $('dist-a').innerHTML = opts; $('dist-b').innerHTML = opts;
