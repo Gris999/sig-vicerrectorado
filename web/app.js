@@ -643,6 +643,7 @@ async function recargar() {
   const [, deps, clas] = await Promise.all([recargar(), api('/api/dependencias'), api('/api/clasificaciones')]);
   DEPS = deps; CLAS = clas;
   pintarDirectorio(deps);
+  window.DATOS_LISTOS = { deps };
   document.dispatchEvent(new CustomEvent('datos-listos', { detail: { deps } }));
   deps.forEach(d => $('filtro-dep').add(new Option('  '.repeat(d.nivel) + d.nombre, d.id)));
   clas.filter(c => ['DESPACHO', 'DIRECCION', 'ATENCION'].includes(c.codigo)).forEach(c => $('filtro-clas').add(new Option(c.nombre, c.codigo)));

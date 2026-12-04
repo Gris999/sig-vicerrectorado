@@ -1,3 +1,5 @@
+// Si los datos llegaron antes que este archivo, igual se pinta la portada
+const alListo = fn => { document.addEventListener('datos-listos', fn); if (window.DATOS_LISTOS) fn({ detail: window.DATOS_LISTOS }); };
 // ¿Dónde queda? · Portada e indicadores del tablero
 'use strict';
 
@@ -30,7 +32,7 @@ landing.querySelectorAll('[data-entrar]').forEach(b => b.onclick = () => entrarA
 $('ir-portada').onclick = volverAPortada;
 
 // Indicadores reales desde la base de datos (portada y tablero)
-document.addEventListener('datos-listos', () => {
+alListo(() => {
   // Enlace directo al mapa (?mapa): encuadrar el campus una vez que todo está pintado
   if (saltarPortada && !new URLSearchParams(location.search).has('oficina')) setTimeout(() => {
     mapa.invalidateSize();
@@ -38,7 +40,7 @@ document.addEventListener('datos-listos', () => {
     if (campus.length) { const m = margenes(); mapa.fitBounds(L.featureGroup(campus).getBounds(), { paddingTopLeft: m.tl, paddingBottomRight: m.br }); }
   }, 150);
 });
-document.addEventListener('datos-listos', async e => {
+alListo(async e => {
   const inf = await api('/api/infraestructura');
   const tot = k => inf.resumen.filter(r => r.capa === k).reduce((a, r) => a + (r.total || 0), 0);
   const cnt = k => inf.resumen.filter(r => r.capa === k).reduce((a, r) => a + r.cantidad, 0);
@@ -78,7 +80,7 @@ function contar(el, fin) {
 
 // Portada al estilo shadcn/ui: cuadrícula compacta solo con las oficinas de atención al público (lo que el visitante busca);
 // el resto, a un toque en "Ver las N oficinas". Sin siglas ni insignias de colores: un solo acento (granate UAGRM).
-document.addEventListener('datos-listos', () => {
+alListo(() => {
   const vistas = OFICINAS.filter(f => f.properties.clasificacion === 'ATENCION')
     .sort((a, b) => a.properties.nombre.localeCompare(b.properties.nombre));
   $('l-oficinas').innerHTML = vistas.map(f => {
@@ -90,3 +92,13 @@ document.addEventListener('datos-listos', () => {
   $('l-ver-todas').textContent = `Ver las ${OFICINAS.length} oficinas en el mapa`;
   $('l-oficinas').querySelectorAll('[data-of]').forEach(b => b.onclick = () => { entrarAlMapa(); setTimeout(() => verOficina(+b.dataset.of), SIN_MOV ? 0 : 420); });
 });
+
+// Botón de tema en la portada: usa el mismo del mapa para que todo quede sincronizado
+(() => {
+  const b = document.getElementById('l-tema'); if (!b) return;
+  const SOL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5 1 3h-2l1-3zm0 20-1-3h2l-1 3zM2 12l3-1v2l-3-1zm20 0-3 1v-2l3 1zM4.9 4.9l2.8 1.4-1.4 1.4-1.4-2.8zm14.2 14.2-2.8-1.4 1.4-1.4 1.4 2.8zM4.9 19.1l1.4-2.8 1.4 1.4-2.8 1.4zM19.1 4.9l-1.4 2.8-1.4-1.4 2.8-1.4z"/></svg>';
+  const LUNA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.3 2a9 9 0 1 0 9.7 11.6A7 7 0 0 1 12.3 2z"/></svg>';
+  const pintar = () => { const osc = document.documentElement.classList.contains('oscuro'); b.innerHTML = osc ? SOL : LUNA; b.title = osc ? 'Modo claro' : 'Modo oscuro'; };
+  pintar();
+  b.onclick = () => { document.querySelector('.btn-tema')?.click(); pintar(); };
+})();

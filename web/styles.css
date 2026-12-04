@@ -1487,3 +1487,10 @@ html.oscuro .hoja .accion:not(.principal) svg{fill:#fca5a5!important}
 @media (min-width:900px){.landing .l-top{align-self:stretch;width:auto!important;max-width:none!important}}
 @media (min-width:900px){.landing .l-top{width:min(928px,100%)!important;box-sizing:border-box;margin-left:auto!important;margin-right:auto!important;align-self:auto}}
 @media (min-width:900px){.landing .l-top{margin-bottom:-1px!important;position:relative;z-index:2;border:0!important}}
+/* v2.8.21 · botón de tema en la portada */
+.l-top .l-tema{margin-left:auto;margin-right:10px;width:36px;height:36px;display:grid;place-items:center;border-radius:999px;
+  border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer;padding:0;flex:none}
+.l-top .l-tema svg{width:18px;height:18px;fill:currentColor}
+@media (hover:hover){.l-top .l-tema:hover{background:rgba(255,255,255,.12)}}
+.l-top .l-link{white-space:nowrap;flex:none}
+@media (max-width:420px){.l-top .l-tema{width:32px;height:32px;margin-right:8px}.l-top .l-link{padding:6px 10px!important;font-size:13px}.l-top .l-logo{min-width:0;flex:1 1 auto;max-width:calc(100% - 150px);height:auto}}
