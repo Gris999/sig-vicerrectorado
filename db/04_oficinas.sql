@@ -133,3 +133,15 @@ SELECT 'servicio','Ventanilla', 'Ventanilla ' || lpad(n::text,2,'0') || ' · Reg
 FROM (VALUES (1,-63.190500,-17.777528),(2,-63.190500,-17.777528),(3,-63.190472,-17.777528),(4,-63.190528,-17.777583),
              (5,-63.190528,-17.777556),(6,-63.190556,-17.777556),(7,-63.190556,-17.777556),(8,-63.190556,-17.777528),
              (9,-63.190556,-17.777528),(10,-63.190556,-17.777500),(11,-63.190556,-17.777500),(12,-63.190556,-17.777500)) v(n, lon, lat);
+
+-- Corrección (2026-12-04): Admisión Estudiantil está en el Pabellón 145 (Google Maps: "Pabellon 145. Campus Universitario").
+-- Orientación Vocacional funciona en el mismo pabellón (video público del departamento + confirmación del grupo).
+UPDATE oficina SET geom=ST_SetSRID(ST_MakePoint(-63.1904200,-17.7787700),4326), precision_m=10,
+  metodo_captura='Google Maps (Pabellón 145, Campus Universitario)', piso='Pabellón 145'
+  WHERE codigo='VR1-006';
+UPDATE oficina SET geom=ST_SetSRID(ST_MakePoint(-63.1906000,-17.7787700),4326), precision_m=15,
+  metodo_captura='Mismo pabellón que Admisión Estudiantil (Pabellón 145), según video público del departamento y el grupo',
+  piso='Pabellón 145, planta baja',
+  indicaciones='Está en el Pabellón 145, el mismo de Admisión Estudiantil. Entra por la 2.ª entrada del campus (bajando en la pasarela) y pasa las Cajas del Campus.'
+  WHERE codigo='VR1-012';
+UPDATE oficina o SET edificio_id=e.id FROM edificio e WHERE e.id=33 AND o.codigo IN ('VR1-006','VR1-012');
