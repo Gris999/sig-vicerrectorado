@@ -1142,3 +1142,68 @@ body,#mapa,.leaflet-container{background:#eef0f3!important}
 .hoja .ficha,.hoja #portada,.hoja .lista,.hoja .contenido>*{background:transparent}
 .hoja .datos,.hoja .desc,.hoja .precios,.hoja .seccion-f{background:rgba(255,255,255,.72)!important;border-radius:14px;padding:12px 14px!important}
 .hoja .desc{margin:0 0 10px!important}
+
+/* etiquetas más pequeñas */
+.leaflet-tooltip.lbl{font-size:11px!important;font-weight:650!important}
+
+/* ============================================================
+   v2.4 · MODO OSCURO (html.oscuro) — misma identidad UAGRM en tonos para fondo oscuro
+   Base: mapa invertido azul noche. Vidrio oscuro (como Apple Maps de noche): aquí sí se nota.
+   Colores institucionales aclarados para contraste AA sobre oscuro.
+   ============================================================ */
+html.oscuro{
+  --noche:#0b111c; --noche-2:#121a29; --blanco:#121a29; --fondo:#0b111c; --linea:rgba(255,255,255,.10);
+  --tinta:#e8edf6; --tinta-2:#b9c3d4; --suave:#8f9bb0; --tenue:#66728a;
+  --o-granate:#ff7a7a; --o-azul:#86aaff; --o-verde:#5fd394;
+}
+html.oscuro body,html.oscuro #mapa,html.oscuro .leaflet-container{background:#0b111c!important}
+html.oscuro .base-suave{filter:invert(1) hue-rotate(200deg) brightness(.62) contrast(1.15) saturate(.3)!important}
+html.oscuro .leaflet-zonas-pane,html.oscuro .leaflet-edificios-pane,html.oscuro .leaflet-vias-pane{filter:invert(.92) hue-rotate(180deg) brightness(.85) saturate(.7)}
+/* vidrio oscuro */
+html.oscuro .hoja::before{background:rgba(14,20,32,.55)!important}
+html.oscuro .hoja,html.oscuro .hoja *{color:var(--tinta)}
+html.oscuro .hoja .k,html.oscuro .hoja small,html.oscuro .hoja .desc,html.oscuro .hoja p{color:var(--tinta-2)!important}
+html.oscuro .hoja .segmentos{background:rgba(255,255,255,.06)!important}
+html.oscuro .hoja .tab{color:var(--tinta-2)!important}
+html.oscuro .hoja .tab.activo{color:var(--o-granate)!important;border-color:var(--o-granate)!important}
+html.oscuro .hoja .datos,html.oscuro .hoja .desc,html.oscuro .hoja .precios,html.oscuro .hoja .seccion-f,
+html.oscuro .hoja .acceso,html.oscuro .hoja .tarjeta,html.oscuro .hoja .cerca li,html.oscuro .hoja .of,html.oscuro .hoja .tarjeta-accion{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.08)!important}
+html.oscuro .hoja #texto,html.oscuro #texto{background:rgba(255,255,255,.08)!important;color:var(--tinta)!important;border-color:rgba(255,255,255,.12)!important}
+html.oscuro #texto::placeholder{color:var(--suave)!important}
+html.oscuro .hoja .accion{background:rgba(255,255,255,.07)!important;color:var(--o-azul)!important;border-color:rgba(255,255,255,.12)!important}
+html.oscuro .hoja .accion.principal{background:#a3111d!important;color:#fff!important;border-color:#a3111d!important}
+html.oscuro .ficha a:not(.accion),html.oscuro .datos a{color:var(--o-azul)!important}
+html.oscuro .hoja .ic svg,html.oscuro .datos svg{fill:var(--o-azul)}
+/* controles y leyenda */
+html.oscuro .leaflet-control-zoom,html.oscuro .norte,html.oscuro .btn-ubic,html.oscuro .leyenda,html.oscuro .leaflet-control-layers{
+  background:rgba(14,20,32,.55)!important;border-color:rgba(255,255,255,.12)!important;color:var(--tinta)!important;box-shadow:0 2px 12px rgba(0,0,0,.4)!important}
+html.oscuro .leaflet-control-zoom a,html.oscuro .leyenda *{color:var(--tinta)!important}
+html.oscuro .btn-ubic svg,html.oscuro .norte svg{fill:var(--tinta)}
+html.oscuro .leyenda summary,html.oscuro .leyenda h4{color:var(--o-granate)!important}
+html.oscuro .leaflet-control-scale-line,html.oscuro .leaflet-control-attribution{background:rgba(14,20,32,.6)!important;color:var(--tinta-2)!important}
+html.oscuro .leaflet-control-attribution a{color:var(--o-azul)!important}
+/* etiquetas con halo oscuro */
+html.oscuro .leaflet-tooltip.lbl{text-shadow:0 0 2px #0b111c,0 0 3px #0b111c,0 0 4px #0b111c,1px 1px 0 #0b111c,-1px -1px 0 #0b111c,1px -1px 0 #0b111c,-1px 1px 0 #0b111c!important;color:var(--tinta)!important}
+html.oscuro .leaflet-tooltip.lbl-DESPACHO{color:var(--o-granate)!important}
+html.oscuro .leaflet-tooltip.lbl-DIRECCION{color:var(--o-azul)!important}
+html.oscuro .leaflet-tooltip.lbl-ATENCION{color:var(--o-verde)!important}
+html.oscuro .ic-serv{box-shadow:0 0 0 1.5px #0b111c,0 1px 3px rgba(0,0,0,.6)!important}
+/* portada oscura */
+html.oscuro .landing{background:#0b111c!important;color:var(--tinta)}
+html.oscuro .l-hero{background:linear-gradient(180deg,#0e1522,#0b111c)}
+html.oscuro .l-hero h1{color:var(--tinta)}
+html.oscuro .l-hero h1 em{color:var(--o-granate)}
+html.oscuro .l-hero::before{filter:grayscale(1) invert(1);mix-blend-mode:screen;opacity:.06}
+html.oscuro .l-buscar{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.14)!important}
+html.oscuro .l-buscar input{color:var(--tinta)!important}
+html.oscuro .l-chips button{background:rgba(255,255,255,.05)!important;color:var(--tinta-2)!important;border-color:rgba(255,255,255,.12)!important}
+html.oscuro .l-chips .ico{fill:var(--o-granate)!important}
+html.oscuro .l-oficinas{background:rgba(255,255,255,.03)!important;border-color:rgba(255,255,255,.10)!important}
+html.oscuro .l-oficinas li+li{border-color:rgba(255,255,255,.08)}
+html.oscuro .l-of b{color:var(--tinta)} html.oscuro .l-of small{color:var(--suave)}
+html.oscuro .l-dir-cab h2{color:var(--o-granate)}
+html.oscuro .l-link{background:transparent!important;color:var(--o-granate)!important;border-color:var(--o-granate)!important}
+.btn-tema svg{width:20px;height:20px}
+html.oscuro .leaflet-control-layers-toggle{background-color:transparent!important;filter:invert(1) brightness(1.6)}
+html.oscuro .leaflet-control-layers{background:rgba(14,20,32,.55)!important}
+.l-sig{width:36px;height:36px;border-radius:50%}

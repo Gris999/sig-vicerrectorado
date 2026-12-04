@@ -214,3 +214,27 @@ document.addEventListener('keydown', e => {
 });
 new MutationObserver(() => prepararAcciones()).observe(document.body, { childList: true, subtree: true });
 prepararAcciones();
+
+// ---------------------------------------------------------------- modo claro / oscuro
+// Por defecto sigue al sistema (prefers-color-scheme); el botón lo fija y se recuerda.
+const ctlTema = L.control({ position: 'topright' });
+ctlTema.onAdd = () => {
+  const b = L.DomUtil.create('button', 'btn-ubic btn-tema');
+  b.type = 'button';
+  const pintar = () => {
+    const osc = document.documentElement.classList.contains('oscuro');
+    b.title = osc ? 'Modo claro' : 'Modo oscuro'; b.setAttribute('aria-label', b.title);
+    b.innerHTML = osc
+      ? '<svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5 1 3h-2l1-3zm0 20-1-3h2l-1 3zM2 12l3-1v2l-3-1zm20 0-3 1v-2l3 1zM4.9 4.9l2.8 1.4-1.4 1.4-1.4-2.8zm14.2 14.2-2.8-1.4 1.4-1.4 1.4 2.8zM4.9 19.1l1.4-2.8 1.4 1.4-2.8 1.4zM19.1 4.9l-1.4 2.8-1.4-1.4 2.8-1.4z"/></svg>'
+      : '<svg viewBox="0 0 24 24"><path d="M12.3 2a9 9 0 1 0 9.7 11.6A7 7 0 0 1 12.3 2z"/></svg>';
+  };
+  pintar();
+  L.DomEvent.disableClickPropagation(b);
+  b.onclick = () => {
+    const osc = document.documentElement.classList.toggle('oscuro');
+    try { localStorage.setItem('tema', osc ? 'oscuro' : 'claro'); } catch (_) {}
+    C3D = osc ? C3D_OSCURO : C3D_CLARO; dibujar3D(); pintar();
+  };
+  return b;
+};
+ctlTema.addTo(mapa);

@@ -85,7 +85,7 @@ document.addEventListener('datos-listos', () => {
     const p = f.properties, c = color('oficina', p.clasificacion);
     const dir = p.edificio ? '' : (p.metodo_captura?.match(/\((.*?)(,? ?\d+\.º piso)?\)/)?.[1] || '');
     const donde = [p.edificio && !p.edificio.includes(p.nombre) ? p.edificio : (dir || 'Campus Universitario'), p.piso].filter(Boolean).join(' · ');
-    return `<li><button type="button" data-of="${p.id}"><span class="l-sig" style="--c:${c}">${esc(corto(p))}</span>
+    return `<li><button type="button" data-of="${p.id}"><span class="l-sig" style="--c:${c}" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
       <span class="l-of"><b>${esc(p.nombre)}</b><small>${esc(donde)}</small></span><span class="l-ir" aria-hidden="true">›</span></button></li>`;
   }).join('');
   $('l-oficinas').querySelectorAll('[data-of]').forEach(b => b.onclick = () => { entrarAlMapa(); setTimeout(() => verOficina(+b.dataset.of), SIN_MOV ? 0 : 420); });

@@ -257,7 +257,7 @@ function ficha(p, cercanos = '') {
   const ruta = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&travelmode=walking`;
   const tipoC = color('oficina', p.clasificacion);
   return `<article class="ficha">
-    <h2>${esc(p.nombre)}${p.sigla ? ` <small>${esc(p.sigla)}</small>` : ''}</h2>
+    <h2>${esc(p.nombre)}</h2>
     ${galeria(p.foto, p.nombre)}
     <div class="acciones">
       <a class="accion principal" href="${ruta}" target="_blank" rel="noopener">${svg('caminar')}Cómo llegar</a>
@@ -529,7 +529,9 @@ const capa3D = L.layerGroup().addTo(mapa);
 // Técnica de OSM Buildings clásico (github.com/kekscom/osmbuildings, BSD-2): cámara en perspectiva al pie
 // de la pantalla, techo = base alejada de la cámara según la altura, solo paredes visibles (backface culling),
 // dos tonos de pared según su orientación y edificios ordenados de lejos a cerca.
-const CAM_Z = 450, C3D = { techo: '#f1e4e4', borde: '#c79a9a', pared: '#d6bcbc', paredAlt: '#e3cfcf' };   // claros y sutiles, como Apple/Google Maps
+const CAM_Z = 450, C3D_CLARO = { techo: '#f1e4e4', borde: '#c79a9a', pared: '#d6bcbc', paredAlt: '#e3cfcf' },
+  C3D_OSCURO = { techo: '#4a2530', borde: '#b0505f', pared: '#2a141b', paredAlt: '#361a22' };
+let C3D = document.documentElement.classList.contains('oscuro') ? C3D_OSCURO : C3D_CLARO;   // claros y sutiles, como Apple/Google Maps
 function dibujar3D() {
   capa3D.clearLayers();
   if (mapa.getZoom() < 16) return;
