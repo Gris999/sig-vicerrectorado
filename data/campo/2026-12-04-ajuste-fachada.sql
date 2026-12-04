@@ -1,3 +1,5 @@
+-- REEMPLAZADO: no ejecutar. Las coordenadas vigentes están en db/04_oficinas.sql (croquis del grupo, 04/12/2026).
+-- Se conserva como registro histórico.
 -- Ajuste a la fachada (snapping) de los puntos de Registro y Trámites, 04/12/2026
 -- Cada ventanilla se proyectó sobre la pared más cercana del edificio (OSM way 310140675), se ordenó 01→12
 -- a lo largo de la galería con 1,8 m de separación y se dejó 1,5 m afuera. La caseta de Informaciones se movió

@@ -32,7 +32,7 @@ function centrar(latlng, metros = 140) {
 // Emoji por tipo de servicio (lenguaje visual universal)
 const EMOJI = { 'Baños': '🚻', 'Comedor / restaurante': '🍽️', 'Patio de comidas': '🍽️', 'Kiosco': '🥤', 'Consultorio médico': '🩺',
   'Biblioteca': '📚', 'Guardería': '🧸', 'Teatro / auditorio': '🎭', 'Fotocopiadora': '🖨️', 'Parqueo de bicicletas': '🚲',
-  'Parqueo de motos': '🏍️', 'Veterinaria': '🐾', 'Estudio (Canal/radio)': '📺', 'Ventanilla': '🪟', 'Información': 'ℹ️', 'Recepción de recibos': '🧾' };
+  'Parqueo de motos': '🏍️', 'Veterinaria': '🐾', 'Estudio (Canal/radio)': '📺', 'Ventanilla': '🪟', 'Información': 'ℹ️', 'Recepción de recibos': '🧾', 'Ambiente interno': '🏢' };
 function iconoPunto(p, dest = false) {
   if (p.tipo === 'entrada' && !dest) return L.divIcon({ className: '', iconSize: [12, 12], html: `<div class="ic-serv mini" style="--c:${color('punto', 'entrada')}"></div>` });
   const e = p.tipo === 'extintor' ? '🧯' : p.tipo === 'entrada' ? '🚪' : (EMOJI[p.subtipo] || '📍');
@@ -507,10 +507,16 @@ mapa.on('zoomend', dibujar3D);
 
 
 // ---------------------------------------------------------------- puntos dentro de una oficina
-// Ventanillas, información, puertas… a menos de 12 m de una oficina son parte de ella: no se dibujan como
-// marcadores sueltos (se tapaban entre sí); se listan en la ficha de la oficina.
-const DENTRO_M = 12;
-const puntosDe = of => PUNTOS.filter(x => L.latLng(ll(x)).distanceTo(ll(of)) <= DENTRO_M);
+// Ventanillas, información, puertas… de una oficina son parte de ella: no se dibujan como marcadores sueltos
+// (se tapaban entre sí); se listan en la ficha de la oficina. Pertenecen a la oficina los puntos a menos de 12 m
+// y los del levantamiento de campo pegados (≤ 2,5 m) a su edificio, p. ej. las ventanillas del fondo de la galería.
+const DENTRO_M = 12, PEGADO_M = 2.5;
+let EDIFICIOS = [];
+const puntosDe = of => {
+  const edifs = EDIFICIOS.filter(e => cercaDe(of.geometry.coordinates, e.geometry.coordinates[0], 6));
+  return PUNTOS.filter(x => L.latLng(ll(x)).distanceTo(ll(of)) <= DENTRO_M ||
+    (/^Campo/.test(x.properties.fuente) && edifs.some(e => cercaDe(x.geometry.coordinates, e.geometry.coordinates[0], PEGADO_M))));
+};
 // Plano esquemático de lo que hay dentro (como los mapas de interiores: puestos numerados y tocables)
 function planoDentro(ps, indicaciones = '') {
   const num = x => +(x.properties.nombre.match(/\d+/)?.[0] || 0);
@@ -547,7 +553,7 @@ function verInterior(id) {
 async function recargar() {
   const [z, e, v, p, o] = await Promise.all(['zonas', 'edificios', 'vias', 'puntos', 'oficinas'].map(c => api('/api/' + c)));
   capas.zonas.clearLayers().addData(z); capas.edificios.clearLayers().addData(e); capas.vias.clearLayers().addData(v);
-  PUNTOS = p.features; const interior = new Set(o.features.flatMap(puntosDe));
+  PUNTOS = p.features; EDIFICIOS = e.features; const interior = new Set(o.features.flatMap(puntosDe));
   capas.puntos.clearLayers().addData(p.features.filter(x => !interior.has(x))); (MISMO_PUNTO = {}, capas.oficinas.clearLayers()).addData(o);
   EDIF_3D = e.features.filter(f => o.features.some(of => cercaDe(of.geometry.coordinates, f.geometry.coordinates[0], 6))); dibujar3D();
   OFICINAS = o.features; PUNTOS = p.features;
