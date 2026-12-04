@@ -24,6 +24,11 @@ function margenes() {
   return { tl: [$('panel').getBoundingClientRect().right + 24, 24], br: [der, 24] };
 }
 function irA(latlng, zoom) { SIN_MOV ? mapa.setView(latlng, zoom) : mapa.flyTo(latlng, zoom, { duration: .6 }); }
+// Muestra un resultado en el mapa: en celular baja la hoja a la mitad para que se vea, y no acerca de más
+function verEnMapa(b) {
+  if (MOVIL() && typeof altoHoja === 'function') altoHoja(PARADAS()[1]);
+  requestAnimationFrame(() => { const m = margenes(); mapa.fitBounds(b, { paddingTopLeft: m.tl, paddingBottomRight: m.br, maxZoom: 18 }); });
+}
 // Centra un punto en la parte del mapa que no tapa el panel
 function centrar(latlng, metros = 140) {
   const m = margenes(), b = L.latLng(latlng).toBounds(metros);
@@ -231,7 +236,7 @@ function etiquetaZona(p) { return `${SIM.zona[p.tipo]?.[1] || p.tipo}${p.nombre 
 function marcar(lls, opts = {}) {
   resaltado.clearLayers();
   lls.forEach(ll => L.circleMarker(ll, { radius: 7, color: '#fff', weight: 0, fillColor: '#960018', fillOpacity: .2, interactive: false }).addTo(resaltado));
-  if (lls.length && !opts.noZoom) { const m = margenes(); mapa.fitBounds(L.latLngBounds(lls).pad(.2), { maxZoom: 18, paddingTopLeft: m.tl, paddingBottomRight: m.br }); }
+  if (lls.length && !opts.noZoom) verEnMapa(L.latLngBounds(lls).pad(.2));
 }
 const ll = f => [f.geometry.coordinates[1], f.geometry.coordinates[0]];
 
@@ -317,7 +322,7 @@ function listaOficinas(feats, titulo, extra = '') {
     mostrar(`<div class="vacio"><span class="grande">🔍</span><b>Sin resultados</b><br>${esc(titulo)}<br><small>Prueba con "título", "becas", "kardex" o el nombre de la oficina.</small></div>`);
     resaltado.clearLayers(); return;
   }
-  mostrar(`<div class="respuesta"><b>${esc(titulo)}</b>${feats.length ? ` · ${feats.length} oficina${feats.length > 1 ? 's' : ''}` : ''}</div>${extra}` + (feats.length ? `<div class="lista">${feats.map(f => tarjeta(f.properties)).join('')}</div>` : ''));
+  mostrar(`<div class="respuesta"><b>${esc(titulo)}</b>${feats.length ? ` · ${feats.length} oficina${feats.length > 1 ? 's' : ''}` : ''}</div>` + (feats.length ? `<div class="lista">${feats.map(f => tarjeta(f.properties)).join('')}</div>` : '') + extra);
   seleccionar(null);
   if (feats.length) marcar(feats.map(ll));
 }
@@ -368,10 +373,11 @@ document.querySelectorAll('#radios .pastilla').forEach(b => b.onclick = async ()
   const r = await api(`/api/radio?lat=${u.lat}&lon=${u.lng}&metros=${m}`);
   const cuenta = {};
   r.puntos.features.forEach(x => { const k = x.properties.subtipo || x.properties.tipo; cuenta[k] = (cuenta[k] || 0) + 1; });
-  const otros = Object.keys(cuenta).length ? `<h3>Otros lugares</h3><ul>${Object.entries(cuenta).map(([k, v]) => `<li>${esc(k)}: ${v}</li>`).join('')}</ul>` : '';
+  const NOMBRE = { porton: 'Portón', puerta: 'Puerta', entrada: 'Entrada', extintor: 'Extintor' }, bonito = k => NOMBRE[k] || k.charAt(0).toUpperCase() + k.slice(1);
+  const otros = Object.keys(cuenta).length ? `<div class="seccion-f"><h3>También cerca</h3><ul class="otros-cerca">${Object.entries(cuenta).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<li><span>${esc(bonito(k))}</span><b>${v}</b></li>`).join('')}</ul></div>` : '';
   listaOficinas(r.oficinas.features, `A menos de ${mts(m)} ${u.aprox ? 'del centro del mapa' : 'de ti'}`, otros);
   L.circle([u.lat, u.lng], { radius: m, color: '#1d4f91', weight: 2, fillOpacity: .05 }).addTo(resaltado);
-  mapa.fitBounds(L.latLng(u.lat, u.lng).toBounds(m * 2.4));
+  verEnMapa(L.latLng(u.lat, u.lng).toBounds(m * 2.2));
 });
 $('btn-dist').onclick = async () => {
   const a = $('dist-a').value, b = $('dist-b').value;
@@ -380,7 +386,7 @@ $('btn-dist').onclick = async () => {
   mostrar(`<div class="respuesta">De <b>${esc(r.desde)}</b> a <b>${esc(r.hasta)}</b> hay <b>${mts(r.metros)}</b> en línea recta${aPie(r.metros)}.</div>`);
   resaltado.clearLayers();
   const linea = L.geoJSON(r.linea, { style: { color: '#960018', weight: 3.5, dashArray: '2 7', lineCap: 'round', className: 'brillo' } }).addTo(resaltado);
-  mapa.fitBounds(linea.getBounds().pad(.4));
+  verEnMapa(linea.getBounds().pad(.3));
 };
 async function filtrar() {
   const dep = $('filtro-dep').value, clas = $('filtro-clas').value, p = new URLSearchParams();
