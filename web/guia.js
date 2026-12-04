@@ -10,7 +10,9 @@ function texto() {
   return `${p.nombre}${donde ? ' está en ' + donde : ''}. ${p.funcion ? p.funcion.split('.')[0] + '. ' : ''}Toca Cómo llegar y te muestro la ruta a pie desde donde estás.`;
 }
 
-function vozEs() { const v = speechSynthesis.getVoices(); return v.find(x => /^es(-|_)(BO|419|MX|US|AR)/i.test(x.lang)) || v.find(x => /^es/i.test(x.lang)); }
+// Voz de mujer en español: primero las conocidas por nombre (macOS, Chrome, Windows, Android), luego cualquiera en español
+const MUJERES = /paulina|m[oó]nica|marisol|soledad|ang[eé]lica|isabela|francisca|luciana|helena|sabina|laura|elvira|dalia|google espa[nñ]ol|female|mujer/i;
+function vozEs() { const v = speechSynthesis.getVoices().filter(x => /^es/i.test(x.lang)); return v.find(x => MUJERES.test(x.name) && !/jorge|diego|juan|carlos|pablo|male\b/i.test(x.name)) || v[0]; }
 
 function hablar(t) {
   $sub().textContent = t;
@@ -18,7 +20,7 @@ function hablar(t) {
   const palabras = t.split(/\s+/).filter(Boolean), wtimes = [], wdur = []; let ms = 0;
   palabras.forEach(w => { const d = Math.max(160, w.replace(/[^\p{L}\d]/gu, '').length * 72); wtimes.push(ms); wdur.push(d); ms += d + (/[.,;:]$/.test(w) ? 260 : 40); });
   const ctx = head.audioCtx, audio = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * (ms + 300) / 1000), ctx.sampleRate);
-  const u = new SpeechSynthesisUtterance(t); u.lang = 'es-ES'; const v = vozEs(); if (v) u.voice = v; u.rate = 1;
+  const u = new SpeechSynthesisUtterance(t); u.lang = 'es-ES'; const v = vozEs(); if (v) u.voice = v; u.rate = 1; u.pitch = 1.1;
   let empezo = false;
   const labios = () => { if (empezo) return; empezo = true; ctx.resume?.(); head.speakAudio({ audio, words: palabras, wtimes, wdurations: wdur }, { lipsyncLang: 'pt_br' }); };
   u.onstart = labios; setTimeout(labios, 600);   // por si el navegador no avisa el inicio
