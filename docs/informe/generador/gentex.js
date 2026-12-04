@@ -69,7 +69,7 @@ const caratula = String.raw`\begin{titlepage}\centering
 FACULTAD DE INGENIERÍA DE CIENCIAS DE LA COMPUTACIÓN Y\\ TELECOMUNICACIONES\par}
 \vspace{0.8cm}\includegraphics[width=6.2cm]{${copia(path.join(W, 'escudo-ficct.png'))}}\par\vspace{0.7cm}
 {\bfseries\Large GRUPO 4\par}\vspace{0.5cm}
-{\bfseries\Large “Propuesta de Desarrollo SIG de una aplicación\\ para ubicar las oficinas del Vicerrectorado”\par}
+{\bfseries\Large “Sistema de Información Geográfica web para\\ localizar y consultar las Oficinas Administrativas\\ del Vicerrectorado de la UAGRM”\par}
 \vspace{1.3cm}\raggedright
 \textbf{MATERIA:} Sistemas de Información Geográfica - INF442-SA\\[4pt]
 \textbf{DOCENTE:} Ing. Franklin Calderón Flores\\[4pt]

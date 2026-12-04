@@ -15,7 +15,7 @@
 FACULTAD DE INGENIERÍA DE CIENCIAS DE LA COMPUTACIÓN Y\\ TELECOMUNICACIONES\par}
 \vspace{0.8cm}\includegraphics[width=6.2cm]{img/41.png}\par\vspace{0.7cm}
 {\bfseries\Large GRUPO 4\par}\vspace{0.5cm}
-{\bfseries\Large “Propuesta de Desarrollo SIG de una aplicación\\ para ubicar las oficinas del Vicerrectorado”\par}
+{\bfseries\Large “Sistema de Información Geográfica web para\\ localizar y consultar las Oficinas Administrativas\\ del Vicerrectorado de la UAGRM”\par}
 \vspace{1.3cm}\raggedright
 \textbf{MATERIA:} Sistemas de Información Geográfica - INF442-SA\\[4pt]
 \textbf{DOCENTE:} Ing. Franklin Calderón Flores\\[4pt]
@@ -594,36 +594,108 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 \chapter*{Capítulo 4: Diseño}
 \addcontentsline{toc}{chapter}{Capítulo 4: Diseño}
 
-\section*{4.1. Arquitectura}
-\addcontentsline{toc}{section}{4.1. Arquitectura}
+\section*{4.1. Arquitectura del Sistema}
+\addcontentsline{toc}{section}{4.1. Arquitectura del Sistema}
 
-\subsection*{4.1.1. Diagrama de despliegue}
-\addcontentsline{toc}{subsection}{4.1.1. Diagrama de despliegue}
+\subsection*{4.1.1. Diseño Físico}
+\addcontentsline{toc}{subsection}{4.1.1. Diseño Físico}
 
 \begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/19.png}\caption*{\small\itshape Figura 4. Diagrama de despliegue (UML 2.5)}\end{figure}
 
-\subsection*{4.1.2. Diagrama de paquetes en 4 capas}
-\addcontentsline{toc}{subsection}{4.1.2. Diagrama de paquetes en 4 capas}
+\subsection*{4.1.2. Diseño Lógico}
+\addcontentsline{toc}{subsection}{4.1.2. Diseño Lógico}
+
+\textbf{Paquetes en 4 capas}
+
 
 \begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/20.png}\caption*{\small\itshape Figura 5. Paquetes en 4 capas}\end{figure}
 
-\section*{4.2. Datos}
-\addcontentsline{toc}{section}{4.2. Datos}
+\textbf{Diagrama de clases de diseño}
 
-\subsection*{4.2.1. Diagrama de clases de diseño}
-\addcontentsline{toc}{subsection}{4.2.1. Diagrama de clases de diseño}
 
 \begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/21.png}\caption*{\small\itshape Figura 6. Diagrama de clases de diseño}\end{figure}
 
-\subsection*{4.2.2. Modelo entidad-relación}
-\addcontentsline{toc}{subsection}{4.2.2. Modelo entidad-relación}
+\textbf{Diagramas de secuencia}
 
-\begin{figure}[H]\centering\includegraphics[width=0.87\linewidth,height=0.8\textheight,keepaspectratio]{img/22.png}\caption*{\small\itshape Figura 7. Modelo entidad-relación de la base de datos espacial}\end{figure}
 
-\subsection*{4.2.3. Mapeo a tablas}
-\addcontentsline{toc}{subsection}{4.2.3. Mapeo a tablas}
+\textbf{CU01: Buscar oficina por trámite}
 
-\noindent\textbf{Tabla 4. Tabla “clasificacion”:}\par\nopagebreak
+
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/22.png}\caption*{\small\itshape Figura 7. Secuencia de CU01}\end{figure}
+
+\textbf{CU02: Consultar ficha de la oficina}
+
+
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/23.png}\caption*{\small\itshape Figura 8. Secuencia de CU02}\end{figure}
+
+\textbf{CU03: Obtener ruta a pie (Cómo llegar)}
+
+
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/24.png}\caption*{\small\itshape Figura 9. Secuencia de CU03}\end{figure}
+
+\textbf{CU04: Encontrar la oficina más cercana}
+
+
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/25.png}\caption*{\small\itshape Figura 10. Secuencia de CU04}\end{figure}
+
+\textbf{CU05: Consultar elementos en un radio o edificio}
+
+
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/26.png}\caption*{\small\itshape Figura 11. Secuencia de CU05}\end{figure}
+
+\textbf{CU06: Digitalizar elementos geográficos}
+
+
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/27.png}\caption*{\small\itshape Figura 12. Secuencia de CU06}\end{figure}
+
+\textbf{CU07: Editar atributos de una oficina}
+
+
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/28.png}\caption*{\small\itshape Figura 13. Secuencia de CU07}\end{figure}
+
+\textbf{CU08: Consultar tabla de infraestructura y exportar capas}
+
+
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/29.png}\caption*{\small\itshape Figura 14. Secuencia de CU08}\end{figure}
+
+\textbf{Máquinas de estados}
+
+
+\begin{figure}[H]\centering\includegraphics[width=0.93\linewidth,height=0.8\textheight,keepaspectratio]{img/30.png}\caption*{\small\itshape Figura 15. Máquina de estados de Oficina}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=0.77\linewidth,height=0.8\textheight,keepaspectratio]{img/31.png}\caption*{\small\itshape Figura 16. Máquina de estados de Punto}\end{figure}
+
+\textbf{Diagrama de componentes}
+
+
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/32.png}\caption*{\small\itshape Figura 17. Diagrama de componentes con interfaces ofrecidas y requeridas}\end{figure}
+
+\section*{4.2. Diseño de Base de Datos (Modelo E-R)}
+\addcontentsline{toc}{section}{4.2. Diseño de Base de Datos (Modelo E-R)}
+
+\begin{figure}[H]\centering\includegraphics[width=0.87\linewidth,height=0.8\textheight,keepaspectratio]{img/33.png}\caption*{\small\itshape Figura 18. Modelo entidad-relación de la base de datos espacial}\end{figure}
+
+\section*{4.3. Diseño de Interfaz}
+\addcontentsline{toc}{section}{4.3. Diseño de Interfaz}
+
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/34.png}\caption*{\small\itshape Figura 19. Portada en computadora}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/35.png}\caption*{\small\itshape Figura 20. Mapa del campus con las oficinas, panel de exploración e indicadores}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/36.png}\caption*{\small\itshape Figura 21. Ficha de Registro y Trámites con foto del levantamiento de campo}\end{figure}
+
+\begin{figure}[H]\centering
+\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/37.png}\\[2pt]{\small\itshape iPhone · portada}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/38.png}\\[2pt]{\small\itshape iPhone · resultados}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/39.png}\\[2pt]{\small\itshape iPhone · ficha}\end{minipage}
+\end{figure}
+
+\medskip
+
+\section*{4.4. Mapeo}
+\addcontentsline{toc}{section}{4.4. Mapeo}
+
+\noindent\textbf{Tabla 1. Tabla “clasificacion”:}\par\nopagebreak
 
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep\relax}|}\hline
 \rowcolor[HTML]{E8E8E8} \textbf{Campo} & \textbf{Tipo} & \textbf{Descripción} \\ \hline\endhead
@@ -634,7 +706,7 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 
 \medskip
 
-\noindent\textbf{Tabla 5. Tabla “dependencia”:}\par\nopagebreak
+\noindent\textbf{Tabla 2. Tabla “dependencia”:}\par\nopagebreak
 
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep\relax}|}\hline
 \rowcolor[HTML]{E8E8E8} \textbf{Campo} & \textbf{Tipo} & \textbf{Descripción} \\ \hline\endhead
@@ -650,7 +722,7 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 
 \medskip
 
-\noindent\textbf{Tabla 6. Tabla “edificio”:}\par\nopagebreak
+\noindent\textbf{Tabla 3. Tabla “edificio”:}\par\nopagebreak
 
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep\relax}|}\hline
 \rowcolor[HTML]{E8E8E8} \textbf{Campo} & \textbf{Tipo} & \textbf{Descripción} \\ \hline\endhead
@@ -667,7 +739,7 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 
 \medskip
 
-\noindent\textbf{Tabla 7. Tabla “zona”:}\par\nopagebreak
+\noindent\textbf{Tabla 4. Tabla “zona”:}\par\nopagebreak
 
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep\relax}|}\hline
 \rowcolor[HTML]{E8E8E8} \textbf{Campo} & \textbf{Tipo} & \textbf{Descripción} \\ \hline\endhead
@@ -682,7 +754,7 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 
 \medskip
 
-\noindent\textbf{Tabla 8. Tabla “via”:}\par\nopagebreak
+\noindent\textbf{Tabla 5. Tabla “via”:}\par\nopagebreak
 
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep\relax}|}\hline
 \rowcolor[HTML]{E8E8E8} \textbf{Campo} & \textbf{Tipo} & \textbf{Descripción} \\ \hline\endhead
@@ -697,7 +769,7 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 
 \medskip
 
-\noindent\textbf{Tabla 9. Tabla “oficina”:}\par\nopagebreak
+\noindent\textbf{Tabla 6. Tabla “oficina”:}\par\nopagebreak
 
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep\relax}|}\hline
 \rowcolor[HTML]{E8E8E8} \textbf{Campo} & \textbf{Tipo} & \textbf{Descripción} \\ \hline\endhead
@@ -720,7 +792,7 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 
 \medskip
 
-\noindent\textbf{Tabla 10. Tabla “punto”:}\par\nopagebreak
+\noindent\textbf{Tabla 7. Tabla “punto”:}\par\nopagebreak
 
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep\relax}|}\hline
 \rowcolor[HTML]{E8E8E8} \textbf{Campo} & \textbf{Tipo} & \textbf{Descripción} \\ \hline\endhead
@@ -736,8 +808,8 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 
 \medskip
 
-\subsection*{4.2.4. Script}
-\addcontentsline{toc}{subsection}{4.2.4. Script}
+\section*{4.5. Script}
+\addcontentsline{toc}{section}{4.5. Script}
 
 \begin{Verbatim}[fontsize=\scriptsize,frame=single,breaklines=true,breakanywhere=true]
 -- ============================================================
@@ -872,107 +944,6 @@ END $$ LANGUAGE plpgsql;
 CREATE TRIGGER t_edif BEFORE INSERT OR UPDATE OF geom ON oficina FOR EACH ROW EXECUTE FUNCTION asignar_edificio();
 CREATE TRIGGER t_edif BEFORE INSERT OR UPDATE OF geom ON punto   FOR EACH ROW EXECUTE FUNCTION asignar_edificio();
 \end{Verbatim}
-
-\section*{4.3. Lógica}
-\addcontentsline{toc}{section}{4.3. Lógica}
-
-\subsection*{4.3.1. Diagramas de secuencia por caso de uso}
-\addcontentsline{toc}{subsection}{4.3.1. Diagramas de secuencia por caso de uso}
-
-\textbf{CU01: Buscar oficina por trámite}
-
-
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/23.png}\caption*{\small\itshape Figura 8. Secuencia de CU01}\end{figure}
-
-\textbf{CU02: Consultar ficha de la oficina}
-
-
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/24.png}\caption*{\small\itshape Figura 9. Secuencia de CU02}\end{figure}
-
-\textbf{CU03: Obtener ruta a pie (Cómo llegar)}
-
-
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/25.png}\caption*{\small\itshape Figura 10. Secuencia de CU03}\end{figure}
-
-\textbf{CU04: Encontrar la oficina más cercana}
-
-
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/26.png}\caption*{\small\itshape Figura 11. Secuencia de CU04}\end{figure}
-
-\textbf{CU05: Consultar elementos en un radio o edificio}
-
-
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/27.png}\caption*{\small\itshape Figura 12. Secuencia de CU05}\end{figure}
-
-\textbf{CU06: Digitalizar elementos geográficos}
-
-
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/28.png}\caption*{\small\itshape Figura 13. Secuencia de CU06}\end{figure}
-
-\textbf{CU07: Editar atributos de una oficina}
-
-
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/29.png}\caption*{\small\itshape Figura 14. Secuencia de CU07}\end{figure}
-
-\textbf{CU08: Consultar tabla de infraestructura y exportar capas}
-
-
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/30.png}\caption*{\small\itshape Figura 15. Secuencia de CU08}\end{figure}
-
-\subsection*{4.3.2. Máquinas de estados}
-\addcontentsline{toc}{subsection}{4.3.2. Máquinas de estados}
-
-\begin{figure}[H]\centering\includegraphics[width=0.93\linewidth,height=0.8\textheight,keepaspectratio]{img/31.png}\caption*{\small\itshape Figura 16. Máquina de estados de Oficina}\end{figure}
-
-\begin{figure}[H]\centering\includegraphics[width=0.77\linewidth,height=0.8\textheight,keepaspectratio]{img/32.png}\caption*{\small\itshape Figura 17. Máquina de estados de Punto}\end{figure}
-
-\section*{4.4. Interfaces}
-\addcontentsline{toc}{section}{4.4. Interfaces}
-
-\subsection*{4.4.1. Diagrama de componentes}
-\addcontentsline{toc}{subsection}{4.4.1. Diagrama de componentes}
-
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/33.png}\caption*{\small\itshape Figura 18. Diagrama de componentes con interfaces ofrecidas y requeridas}\end{figure}
-
-\subsection*{4.4.2. Prototipos de pantallas}
-\addcontentsline{toc}{subsection}{4.4.2. Prototipos de pantallas}
-
-La interfaz sigue la identidad institucional de la UAGRM (guinda y dorado sobre azul noche) y el estilo de los tableros GIS: mapa a pantalla completa con paneles translúcidos. Tiene una portada con el buscador y tres pantallas de trabajo: Explorar, Cerca de mí y Datos.
-
-
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/34.png}\caption*{\small\itshape Figura 19. Portada en computadora}\end{figure}
-
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/35.png}\caption*{\small\itshape Figura 20. Mapa del campus con las oficinas, panel de exploración e indicadores}\end{figure}
-
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/36.png}\caption*{\small\itshape Figura 21. Ficha de Registro y Trámites con foto del levantamiento de campo}\end{figure}
-
-En celulares, el buscador flota sobre el mapa y el panel se convierte en una hoja inferior que se arrastra con el dedo:
-
-
-\begin{figure}[H]\centering
-\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/37.png}\\[2pt]{\small\itshape iPhone · portada}\end{minipage}\hfill
-\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/38.png}\\[2pt]{\small\itshape iPhone · resultados}\end{minipage}\hfill
-\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/39.png}\\[2pt]{\small\itshape iPhone · ficha}\end{minipage}
-\end{figure}
-
-\medskip
-
-\section*{4.5. Trazabilidad}
-\addcontentsline{toc}{section}{4.5. Trazabilidad}
-
-\noindent\textbf{Tabla 11. Caso de uso → análisis → diseño}\par\nopagebreak
-
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.089\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.222\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.244\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.335\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.111\linewidth-2\tabcolsep\relax}|}\hline
-\rowcolor[HTML]{E8E8E8} \textbf{CU} & \textbf{Paquete} & \textbf{Clases de análisis} & \textbf{Diseño (código)} & \textbf{Secuencia} \\ \hline\endhead
-\textbf{CU01} & Consultas geográficas & IU\_Mapa · CtrlBusqueda & GET /api/oficinas (main.py:83) & sq CU01 \\ \hline
-\textbf{CU02} & Información de oficinas & IU\_Ficha · CtrlConsultaEspacial & GET /api/oficinas/\{id\}, servicios-cercanos (main.py:102-117) & sq CU02 \\ \hline
-\textbf{CU03} & Información de oficinas & IU\_Ficha & Enlace Google Maps, navigator.share (app.js:189,234) & sq CU03 \\ \hline
-\textbf{CU04} & Consultas geográficas & IU\_Mapa · CtrlConsultaEspacial & GET /api/cercana (main.py:119; app.js:273-291) & sq CU04 \\ \hline
-\textbf{CU05} & Consultas geográficas & IU\_Mapa · CtrlConsultaEspacial & GET /api/radio, /api/contenido (main.py:126,160) & sq CU05 \\ \hline
-\textbf{CU06} & Gestión de datos espaciales & IU\_Edicion · CtrlEdicion & POST /api/puntos, /api/oficinas (main.py:277,292) & sq CU06 \\ \hline
-\textbf{CU07} & Gestión de datos espaciales & IU\_Edicion · CtrlEdicion & PATCH /api/oficinas/\{id\} (main.py:302-317) & sq CU07 \\ \hline
-\textbf{CU08} & Reportes y exportación & IU\_Datos · CtrlExportacion & /api/infraestructura, /api/export/* (main.py:215-252) & sq CU08 \\ \hline
-\end{longtable}
 
 \clearpage
 
