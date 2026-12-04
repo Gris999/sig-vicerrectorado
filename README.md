@@ -56,3 +56,15 @@ python3 -I scripts/publicar_estatico.py
 cd site && git init -q -b gh-pages && git add -A && git commit -qm "Publicación" && git push -f https://github.com/Gris999/sig-vicerrectorado.git gh-pages && rm -rf .git
 ```
 La edición (Acceso del equipo) solo funciona en la versión local con Docker.
+
+## Rendimiento y variables de entorno
+
+- **Variables de entorno:** solo dos, en `.env` (copia `.env.example`):
+  - `ADMIN_TOKEN`: clave del modo edición. Es obligatoria y nunca se sube a git.
+  - `DATABASE_URL`: la pone `docker-compose.yml`, no hay que tocarla.
+  No hay más configuración.
+- **Clonar más liviano:** el historial guarda versiones viejas del informe PDF (unos 100 MB). Para trabajar no hacen falta:
+  `git clone --depth 1 https://github.com/Gris999/sig-vicerrectorado.git`
+- **Docker:** `.dockerignore` deja fuera `docs/`, `data/` y `.git`, así el build ya no envía unos 150 MB cada vez.
+- **Red:** la API comprime con gzip; por ejemplo, las vías bajan de 103 KB a 16 KB.
+- **Celular:** el efecto vidrio se apaga mientras el mapa se mueve, y la hoja inferior no usa desenfoque. Esto evita tirones en equipos modestos.

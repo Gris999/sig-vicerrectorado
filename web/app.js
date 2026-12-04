@@ -180,7 +180,8 @@ function despejar() {
     const c = choca(b); el.classList.toggle('oculto', c); if (!c) cajas.push(b);
   });
 }
-mapa.on('zoomend moveend', () => requestAnimationFrame(despejar));
+mapa.on('zoomend moveend', () => { mapa.getContainer().classList.remove('moviendo'); requestAnimationFrame(despejar); });
+mapa.on('movestart zoomstart', () => mapa.getContainer().classList.add('moviendo'));
 Object.values(capas).forEach(c => c.addTo(mapa));
 L.control.layers({ 'Mapa suave': claro, 'Mapa a color': osm, 'Satélite': sat }, {
   'Oficinas del Vicerrectorado': capas.oficinas, 'Entradas, extintores y servicios': capas.puntos,
@@ -294,7 +295,7 @@ async function verOficina(id) {
   const primero = t => cerca.features.find(x => x.properties.tipo === t || x.properties.subtipo === t);
   const items = [['entrada', glifo('entrance'), 'Entrada'], ['Baños', glifo('toilet'), 'Baño'], ['extintor', glifo('fire-station'), 'Extintor']].map(([t, e, n]) => {
     const x = primero(t);
-    return `<li${x ? ` data-accion="punto:${x.properties.id}" title="Ver en el mapa"` : ' class="sin"'}><span class="e">${e}</span><b>${x ? mts(x.properties.distancia_m) : '—'}</b>${n}${x ? '' : ' · sin dato'}</li>`;
+    return x ? `<li data-accion="punto:${x.properties.id}" title="Ver en el mapa"><span class="e">${e}</span><b>${mts(x.properties.distancia_m)}</b>${n}</li>` : '';   // sin dato: no se muestra
   }).join('');
   const ps = puntosDe(f);
   mostrar(ficha(f.properties, (ps.length ? `<div class="seccion-f"><h3>Dentro de esta oficina</h3>${planoDentro(ps, f.properties.indicaciones)}</div>` : '') + `<div class="seccion-f"><h3>Lo más cercano a esta oficina</h3><ul class="cerca">${items}</ul></div>`));
@@ -431,8 +432,8 @@ async function cargarTabla() {
   $('resumen').innerHTML = `
     <table><tr><th>Tipo</th><th>Capa</th><th>Cant.</th><th>Total</th></tr>${inf.resumen.map(r =>
       `<tr${CAPA_DE[r.capa] && r.cantidad ? ` class="fila-clic" data-accion="capa:${CAPA_DE[r.capa]}" title="Ver en el mapa"` : ''}><td>${r.geometria}</td><td>${esc(r.capa)}</td><td class="num">${r.cantidad}</td><td class="num">${r.total == null ? '—' : Math.round(r.total).toLocaleString('es-BO') + ' ' + r.unidad}</td></tr>`).join('')}</table>`;
-  $('tabla-oficinas').innerHTML = `<table><tr><th>Código</th><th>Oficina</th><th>Área</th><th>Edificio</th><th>Lat, Lon</th></tr>${of.features.map(({ properties: p }) =>
-    `<tr data-oficina="${p.id}" class="fila-clic"><td>${p.codigo}</td><td>${esc(p.nombre)}</td><td>${esc(p.dependencia_sigla || p.dependencia)}</td><td>${esc(p.edificio || '—')}</td><td class="num">${p.lat}, ${p.lon}</td></tr>`).join('')}</table>`;
+  $('tabla-oficinas').innerHTML = `<table><tr><th>Oficina</th><th>Edificio</th><th>Depende de</th><th>Código</th><th>Lat, Lon</th></tr>${of.features.map(({ properties: p }) =>
+    `<tr data-oficina="${p.id}" class="fila-clic"><td>${esc(p.nombre)}</td><td>${esc(p.edificio || '—')}</td><td>${esc(p.dependencia)}</td><td>${p.codigo}</td><td class="num">${p.lat}, ${p.lon}</td></tr>`).join('')}</table>`;
   $('tabla-oficinas').querySelectorAll('[data-oficina]').forEach(el => el.onclick = () => verOficina(+el.dataset.oficina));
 }
 $('btn-imprimir').onclick = () => {
@@ -614,7 +615,7 @@ async function recargar() {
   capas.puntos.clearLayers().addData(p.features.filter(x => !interior.has(x))); (MISMO_PUNTO = {}, capas.oficinas.clearLayers()).addData(o);
   EDIF_3D = e.features.filter(f => o.features.some(of => cercaDe(of.geometry.coordinates, f.geometry.coordinates[0], 6))); dibujar3D();
   OFICINAS = o.features; PUNTOS = p.features;
-  const opts = '<option value="">Elige una oficina…</option>' + o.features.map(f => `<option value="${f.properties.id}">${esc(f.properties.sigla || f.properties.nombre)}</option>`).join('');
+  const opts = '<option value="">Elige una oficina…</option>' + o.features.map(f => `<option value="${f.properties.id}">${esc(f.properties.nombre)}</option>`).join('');
   $('dist-a').innerHTML = opts; $('dist-b').innerHTML = opts;
   if (DEPS.length) pintarDirectorio(DEPS);
   return { z, e, o };
@@ -624,7 +625,7 @@ async function recargar() {
   DEPS = deps; CLAS = clas;
   pintarDirectorio(deps);
   document.dispatchEvent(new CustomEvent('datos-listos', { detail: { deps } }));
-  deps.forEach(d => $('filtro-dep').add(new Option('  '.repeat(d.nivel) + d.nombre + (d.sigla ? ` (${d.sigla})` : ''), d.id)));
+  deps.forEach(d => $('filtro-dep').add(new Option('  '.repeat(d.nivel) + d.nombre, d.id)));
   clas.filter(c => ['DESPACHO', 'DIRECCION', 'ATENCION'].includes(c.codigo)).forEach(c => $('filtro-clas').add(new Option(c.nombre, c.codigo)));
   mapa.invalidateSize();
   etiquetasSegunZoom(); requestAnimationFrame(despejar);

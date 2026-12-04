@@ -14,6 +14,7 @@ import psycopg
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.gzip import GZipMiddleware
 from psycopg.rows import dict_row
 from pydantic import BaseModel, Field
 
@@ -25,6 +26,7 @@ WEB = Path(__file__).resolve().parent.parent / "web"
 
 app = FastAPI(title="SIG UAGRM · Oficinas del Vicerrectorado (1)", version="0.2.0",
               description="Grupo 4 · Tema 4 · SIG INF442-SA. Consultas espaciales y alfanuméricas sobre datos en WGS 84.")
+app.add_middleware(GZipMiddleware, minimum_size=1000)   # GeoJSON y CSS viajan comprimidos (~5x menos)
 
 
 # ----------------------------------------------------------------------------- utilidades

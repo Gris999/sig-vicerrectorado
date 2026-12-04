@@ -1310,3 +1310,32 @@ html.oscuro .pin-of[style*="#880000"] path{fill:#c0262d}
 }
 /* v2.5.4 · etiquetas completas: sin "…", hasta 2 líneas */
 .leaflet-tooltip.lbl{max-width:150px!important;width:max-content;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2}
+
+/* v2.6 · ficha y Datos en celular + rendimiento */
+/* hoja: casi opaca para leer bien (el mapa ya no "mancha" el texto) y sin desenfoque costoso */
+.hoja::before{background:rgba(255,255,255,.94)!important;-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important}
+html.oscuro .hoja::before{background:rgba(14,16,22,.94)!important}
+/* mientras el mapa se mueve, los controles flotantes no recalculan el vidrio (va fluido en celulares modestos) */
+.moviendo .leaflet-control,.moviendo .leaflet-tooltip.lbl,.moviendo .leyenda{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media (max-width:640px){ .hoja::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important} }
+/* trámites: una lista simple, sin recuadro dentro de recuadro */
+.seccion-f ul:not(.cerca),.seccion-f ol{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+.seccion-f ul:not(.cerca) li,.seccion-f ol li{padding:10px 0!important;border-top:1px solid var(--sc-border)!important;background:none!important}
+.seccion-f ul:not(.cerca) li:first-child,.seccion-f ol li:first-child{border-top:0!important}
+/* botón imprimir visible */
+#btn-imprimir{background:#880000!important;color:#fff!important;border:0!important}
+html.oscuro #btn-imprimir{background:#b91c1c!important}
+/* tabla de oficinas en celular: solo nombre y edificio */
+@media (max-width:640px){
+  #tabla-oficinas th:nth-child(n+3),#tabla-oficinas td:nth-child(n+3){display:none}
+  #tabla-oficinas table{width:100%}
+}
+.hoja{isolation:isolate}
+.seccion-f ul.precios,html.oscuro .seccion-f ul.precios{background:none!important;border:0!important;padding:0!important;border-radius:0!important}
+.seccion-f ul.precios li,html.oscuro .seccion-f ul.precios li{background:none!important;padding:10px 0!important;border:0!important;border-top:1px solid var(--sc-border)!important;border-radius:0!important}
+.seccion-f ul.precios li:first-child{border-top:0!important}
+@media (max-width:640px){ .hoja::before{background:rgba(255,255,255,.985)!important} html.oscuro .hoja::before{background:rgba(14,16,22,.99)!important} }
+/* descargas visibles en oscuro */
+html.oscuro .descargas a{background:rgba(255,255,255,.08)!important;color:#fca5a5!important;border-color:rgba(255,255,255,.12)!important}
+/* tabla de oficinas sin scroll dentro del scroll (en celular) */
+@media (max-width:640px){ #tabla-oficinas.tabla-scroll{max-height:none!important;overflow:visible!important} }

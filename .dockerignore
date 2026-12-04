@@ -1,0 +1,11 @@
+# Docker solo necesita api/ y web/: no le mandes el resto (antes enviaba ~150 MB en cada build)
+.git
+docs
+data
+site
+capturas
+scripts
+*.pdf
+*.docx
+.env
+**/__pycache__
