@@ -400,13 +400,17 @@ $('filtro-clas').onchange = filtrar;
 
 // ---------------------------------------------------------------- directorio
 function pintarDirectorio(deps) {
-  const grupos = deps.filter(d => d.nivel <= 1).map(d => {
+  // Un grupo de una sola oficina repetiría su nombre como título: esas van juntas, sin título
+  const sueltas = [], grupos = [];
+  deps.filter(d => d.nivel <= 1).forEach(d => {
     const hijos = new Set([d.id, ...deps.filter(x => x.padre_id === d.id && x.nivel === 2).map(x => x.id)]);
     const ofs = OFICINAS.filter(f => hijos.has(f.properties.dependencia_id));
-    return ofs.length ? `<div class="grupo-dir"><h4>${esc(d.nombre)} <small>${ofs.length}</small></h4><div class="lista">${ofs.map(f => tarjeta(f.properties)).join('')}</div></div>` : '';
-  }).join('');
+    if (ofs.length === 1) sueltas.push(ofs[0]);
+    else if (ofs.length) grupos.push(`<div class="grupo-dir"><h4>${esc(d.nombre)}</h4><div class="lista">${ofs.map(f => tarjeta(f.properties)).join('')}</div></div>`);
+  });
+  const html = grupos.join('') + (sueltas.length ? `<div class="grupo-dir"><h4>Otras oficinas</h4><div class="lista">${sueltas.map(f => tarjeta(f.properties)).join('')}</div></div>` : '');
   $('cuenta').textContent = OFICINAS.length;
-  $('directorio').innerHTML = grupos;
+  $('directorio').innerHTML = html;
   $('directorio').querySelectorAll('[data-oficina]').forEach(el => el.onclick = () => verOficina(+el.dataset.oficina));
 }
 
