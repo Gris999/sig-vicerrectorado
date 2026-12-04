@@ -120,16 +120,26 @@ UPDATE oficina SET
   precision_m = 3, metodo_captura = 'Confirmado por el grupo · mismo ambiente que Registro y Trámites', fecha_captura = DATE '2026-12-04'
 WHERE codigo = 'VR1-010';
 
--- Puntos del levantamiento: accesos, salida de emergencia y ventanillas de atención
+-- Puntos del levantamiento: accesos, salida de emergencia, ventanillas de atención y ambientes internos.
+-- Coordenadas corregidas el 04/12/2026 según el croquis del grupo sobre el polígono del edificio (OSM way 310140675):
+-- ventanillas, entrada y salida quedan a ~1 m por fuera de la pared; los ambientes internos, dentro del edificio.
+-- Los GPS originales (±3 m, encimados) están en data/campo/2026-12-03-registro-tramites.md.
 INSERT INTO punto (tipo, subtipo, nombre, descripcion, fuente, fecha, geom) VALUES
- ('entrada','puerta','Departamento de Registro y Trámites','Solo personal autorizado; el público se atiende por ventanillas','Campo 03/12/2026',DATE '2026-12-03',ST_SetSRID(ST_MakePoint(-63.190528,-17.777556),4326)),
- ('entrada','Salida de emergencia','Salida de emergencia · Registro y Trámites',NULL,'Campo 03/12/2026',DATE '2026-12-03',ST_SetSRID(ST_MakePoint(-63.190528,-17.777500),4326)),
- ('servicio','Información','Información · Registro y Trámites','QR con guías y formularios de trámites','Campo 03/12/2026',DATE '2026-12-03',ST_SetSRID(ST_MakePoint(-63.190515,-17.777557),4326)),
- ('servicio','Recepción de recibos','Recepción de recibos de certificaciones',NULL,'Campo 03/12/2026',DATE '2026-12-03',ST_SetSRID(ST_MakePoint(-63.190545,-17.777556),4326));
+ ('entrada','puerta','Departamento de Registro y Trámites','Solo personal autorizado; el público se atiende por ventanillas','Campo 03/12/2026',DATE '2026-12-03',ST_SetSRID(ST_MakePoint(-63.1904508,-17.7775248),4326)),
+ ('entrada','Salida de emergencia','Salida de emergencia · Registro y Trámites',NULL,'Campo 03/12/2026',DATE '2026-12-03',ST_SetSRID(ST_MakePoint(-63.1904491,-17.7773361),4326)),
+ ('servicio','Información','Caseta de Informaciones · Registro y Trámites','QR con guías y formularios de trámites','Campo 03/12/2026',DATE '2026-12-03',ST_SetSRID(ST_MakePoint(-63.1906927,-17.7777065),4326)),
+ ('servicio','Recepción de recibos','Recepción de recibos de certificaciones','Junto a la ventanilla 07','Campo 03/12/2026',DATE '2026-12-03',ST_SetSRID(ST_MakePoint(-63.1905728,-17.7774951),4326));
+UPDATE punto SET foto = 'static/img/fotos/caseta-informaciones.jpg', edificio_id = NULL
+WHERE nombre = 'Caseta de Informaciones · Registro y Trámites';   -- está frente al edificio, no dentro
 INSERT INTO punto (tipo, subtipo, nombre, descripcion, fuente, fecha, geom)
 SELECT 'servicio','Ventanilla', 'Ventanilla ' || lpad(n::text,2,'0') || ' · Registro y Trámites',
        CASE n WHEN 2 THEN 'Certificado de no deudor' WHEN 7 THEN 'No es caja: la caja está en el pabellón de al lado' WHEN 9 THEN 'No es caja: la caja está en el pabellón de al lado' END,
        'Campo 03/12/2026', DATE '2026-12-03', ST_SetSRID(ST_MakePoint(lon, lat),4326)
-FROM (VALUES (1,-63.190500,-17.777528),(2,-63.190500,-17.777528),(3,-63.190472,-17.777528),(4,-63.190528,-17.777583),
-             (5,-63.190528,-17.777556),(6,-63.190556,-17.777556),(7,-63.190556,-17.777556),(8,-63.190556,-17.777528),
-             (9,-63.190556,-17.777528),(10,-63.190556,-17.777500),(11,-63.190556,-17.777500),(12,-63.190556,-17.777500)) v(n, lon, lat);
+FROM (VALUES (1,-63.1903955,-17.7774999),(2,-63.1904198,-17.7775112),(3,-63.1904793,-17.7775385),(4,-63.1905103,-17.7775513),
+             (5,-63.1905522,-17.7775329),(6,-63.1905631,-17.7775168),(7,-63.1905824,-17.7774734),(8,-63.1905924,-17.7774525),
+             (9,-63.1906008,-17.7774316),(10,-63.1905623,-17.7773859),(11,-63.1905153,-17.7773674),(12,-63.1904810,-17.7773521)) v(n, lon, lat);
+INSERT INTO punto (tipo, subtipo, nombre, descripcion, fuente, fecha, geom) VALUES
+ ('servicio','Ambiente interno','Oficina del Jefe del Departamento · Registro y Trámites','Acceso solo para personal autorizado','Campo 03/12/2026',DATE '2026-12-03',ST_SetSRID(ST_MakePoint(-63.1904433,-17.7774108),4326)),
+ ('servicio','Ambiente interno','Secretaría · Registro y Trámites','Acceso solo para personal autorizado','Campo 03/12/2026',DATE '2026-12-03',ST_SetSRID(ST_MakePoint(-63.1904667,-17.7774341),4326)),
+ ('servicio','Ambiente interno','Archivos · Registro y Trámites','Acceso solo para personal autorizado','Campo 03/12/2026',DATE '2026-12-03',ST_SetSRID(ST_MakePoint(-63.1904801,-17.7773931),4326)),
+ ('servicio','Ambiente interno','Área Legal · Registro y Trámites','Acceso solo para personal autorizado','Campo 03/12/2026',DATE '2026-12-03',ST_SetSRID(ST_MakePoint(-63.1905170,-17.7774389),4326));

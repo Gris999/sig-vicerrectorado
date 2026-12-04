@@ -93,3 +93,14 @@ Varios puntos GPS cayeron en el mismo lugar (precisión ±3 m), así que las ven
 fuera del edificio. Se proyectaron sobre la pared más cercana del polígono del edificio y se ordenaron 01→12
 con 1,8 m de separación (01–06 en la fachada sur, 07–12 en la fachada oeste). La **Caseta de Informaciones**
 está frente al edificio (−17.7777065, −63.1906927). SQL: `2026-12-04-ajuste-fachada.sql`.
+
+## Corrección según el croquis del grupo (04/12/2026)
+El grupo marcó sobre una captura de la app dónde está cada ventanilla y ambiente. La captura se calibró con
+las cuatro esquinas del edificio (error < 0,2 m) y cada marca se convirtió a coordenadas sobre el terreno.
+Reemplaza el ajuste anterior; las coordenadas vigentes están en `db/04_oficinas.sql`.
+- **Ventanillas:** 01–04 en la fachada sur (de este a oeste, con la entrada entre la 02 y la 03),
+  05–09 en la fachada oeste y 10–12 en la fachada norte. Todas a ~1 m por fuera de la pared.
+- **Entrada** en la fachada sur y **salida de emergencia** en la fachada norte, después de la ventanilla 12.
+- **Ambientes internos** (nuevos puntos): Oficina del Jefe del Departamento, Secretaría, Archivos y Área Legal.
+- **Recepción de recibos:** junto a la ventanilla 07 (no estaba en el croquis).
+- **Caseta de Informaciones:** sin cambios, frente al edificio.
