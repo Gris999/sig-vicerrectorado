@@ -3,7 +3,7 @@
 \usepackage{fontspec}\setmainfont{Arial}\setmonofont{Menlo}
 \usepackage[spanish,es-noshorthands,es-tabla]{babel}
 \usepackage[table]{xcolor}\usepackage{graphicx,array,longtable,float,caption,enumitem,fvextra,titlesec}
-\usepackage[hidelinks]{hyperref}\usepackage{setspace}\onehalfspacing
+\usepackage[hidelinks]{hyperref}\usepackage{xurl,needspace}\usepackage{setspace}\onehalfspacing
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
 \titleformat{\chapter}[block]{\bfseries\huge}{}{0pt}{}\titlespacing*{\chapter}{0pt}{0pt}{18pt}
 \titleformat{\section}{\bfseries\Large}{}{0pt}{}\titleformat{\subsection}{\bfseries\large\color{darkgray}}{}{0pt}{}
@@ -53,6 +53,7 @@ A lo largo de este documento se desarrolla la definición del problema, la captu
 \chapter*{Capítulo 1: Definición del Problema}
 \addcontentsline{toc}{chapter}{Capítulo 1: Definición del Problema}
 
+\Needspace{7\baselineskip}
 \section*{1.1. Antecedentes}
 \addcontentsline{toc}{section}{1.1. Antecedentes}
 
@@ -65,6 +66,7 @@ La UAGRM publica en su sitio web el árbol de unidades administrativas del Vicer
 Los Sistemas de Información Geográfica permiten trabajar con información vectorial (puntos, líneas y polígonos) y ejecutar operaciones espaciales —distancias, contención, proximidad— que los sistemas de información convencionales no contemplan de forma nativa, lo que los convierte en la herramienta adecuada para este problema.
 
 
+\Needspace{7\baselineskip}
 \section*{1.2. Descripción del problema}
 \addcontentsline{toc}{section}{1.2. Descripción del problema}
 
@@ -74,6 +76,7 @@ No existe actualmente una herramienta que permita a la comunidad universitaria l
 La ausencia de una base de datos geográfica de estas oficinas impide, además, responder preguntas espaciales básicas —¿cuál es la oficina más cercana?, ¿qué oficinas hay en este edificio?, ¿dónde está la salida de emergencia?— y dificulta la integración de esta información en el plano digital universitario que el curso construye por capas.
 
 
+\Needspace{7\baselineskip}
 \section*{1.3. Situación problemática}
 \addcontentsline{toc}{section}{1.3. Situación problemática}
 
@@ -89,12 +92,14 @@ La ausencia de una base de datos geográfica de estas oficinas impide, además, 
 \textbf{Herramientas SIG: }no existen capas vectoriales del campus en WGS 84 que permitan consultas espaciales ni la integración con las demás capas del plano universitario.
 
 
+\Needspace{7\baselineskip}
 \section*{1.4. Situación deseada}
 \addcontentsline{toc}{section}{1.4. Situación deseada}
 
 Se aspira a contar con una aplicación web, accesible desde cualquier celular o computadora, en la que una persona escriba el trámite que necesita —por ejemplo "título" o "kardex"— y obtenga de inmediato la oficina que lo atiende, su ubicación en el mapa, sus datos de atención, los requisitos y costos, y una ruta a pie desde donde se encuentre. Al mismo tiempo, la información debe estar almacenada en una base de datos espacial estándar que pueda exportarse e integrarse con las demás capas del plano digital universitario.
 
 
+\Needspace{7\baselineskip}
 \section*{1.5. Objetivos del proyecto}
 \addcontentsline{toc}{section}{1.5. Objetivos del proyecto}
 
@@ -114,9 +119,11 @@ Diseñar e implementar un Sistema de Información Geográfica que permita locali
   \item Implementar consultas espaciales (vecino más cercano, proximidad por radio, contención en polígonos y cálculo de superficies y longitudes) y la exportación de las capas en formatos estándar (GeoJSON y Shapefile).
 \end{enumerate}
 
+\Needspace{7\baselineskip}
 \section*{1.6. Recursos a usar}
 \addcontentsline{toc}{section}{1.6. Recursos a usar}
 
+\Needspace{7\baselineskip}
 \subsection*{1.6.1. Software (Stack Tecnológico Definido)}
 \addcontentsline{toc}{subsection}{1.6.1. Software (Stack Tecnológico Definido)}
 
@@ -127,9 +134,10 @@ Diseñar e implementar un Sistema de Información Geográfica que permita locali
   \item \textbf{Datos base: }OpenStreetMap (teselas y extracción de módulos, vías y áreas mediante la API Overpass).
   \item \textbf{Exportación: }pyshp para generar Shapefile (.shp, .dbf, .prj) compatibles con ArcMap y QGIS.
   \item \textbf{Contenedores y publicación: }Docker Compose para el entorno con servidor y GitHub Pages para la versión pública.
-  \item \textbf{Modelado: }PlantUML para los diagramas UML.
+  \item \textbf{Modelado: }Enterprise Architect 17 para los diagramas UML.
 \end{itemize}
 
+\Needspace{7\baselineskip}
 \subsection*{1.6.2. Hardware}
 \addcontentsline{toc}{subsection}{1.6.2. Hardware}
 
@@ -139,10 +147,11 @@ Diseñar e implementar un Sistema de Información Geográfica que permita locali
   \item Servidor o computadora con Docker para la versión con base de datos y edición.
 \end{itemize}
 
+\Needspace{7\baselineskip}
 \subsection*{1.6.3. Humanos}
 \addcontentsline{toc}{subsection}{1.6.3. Humanos}
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.399\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.601\linewidth-2\tabcolsep\relax}|}\hline
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.399\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.601\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
 \rowcolor[HTML]{E8E8E8} \textbf{Integrante} & \textbf{Rol en el proyecto} \\ \hline\endhead
 \textbf{Otsubo Alurralde Carlos Diego} & Líder del grupo · análisis del problema, requisitos y coordinación con el docente \\ \hline
 \textbf{Alaca Pedro} & Desarrollo de la aplicación web y la API · despliegue \\ \hline
@@ -153,6 +162,7 @@ Diseñar e implementar un Sistema de Información Geográfica que permita locali
 
 \medskip
 
+\Needspace{7\baselineskip}
 \subsection*{1.6.4. Económicos}
 \addcontentsline{toc}{subsection}{1.6.4. Económicos}
 
@@ -162,6 +172,7 @@ Diseñar e implementar un Sistema de Información Geográfica que permita locali
   \item Levantamiento de campo: transporte al campus y datos móviles del celular de los integrantes.
 \end{itemize}
 
+\Needspace{7\baselineskip}
 \section*{1.7. Metodología de desarrollo}
 \addcontentsline{toc}{section}{1.7. Metodología de desarrollo}
 
@@ -194,6 +205,7 @@ Diseñar e implementar un Sistema de Información Geográfica que permita locali
 \chapter*{Capítulo 2: Captura de Requisitos}
 \addcontentsline{toc}{chapter}{Capítulo 2: Captura de Requisitos}
 
+\Needspace{7\baselineskip}
 \section*{2.1. Requerimientos Funcionales}
 \addcontentsline{toc}{section}{2.1. Requerimientos Funcionales}
 
@@ -253,6 +265,7 @@ A continuación se describen las funciones esenciales que el sistema debe cumpli
   \item \textbf{RF-17: }El sistema debe exportar cada capa en CSV, GeoJSON y Shapefile, y permitir imprimir el plano digital con leyenda.
 \end{itemize}
 
+\Needspace{7\baselineskip}
 \section*{2.2. Requerimientos No Funcionales}
 \addcontentsline{toc}{section}{2.2. Requerimientos No Funcionales}
 
@@ -270,6 +283,7 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
   \item \textbf{RNF-08 Privacidad: }no se publican datos personales de terceros (listas de estudiantes, conversaciones ni fotografías con rostros).
 \end{itemize}
 
+\Needspace{7\baselineskip}
 \section*{2.3. Actores del Sistema}
 \addcontentsline{toc}{section}{2.3. Actores del Sistema}
 
@@ -304,6 +318,7 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
   \item Google Maps: calcula la ruta peatonal hasta la oficina.
 \end{itemize}
 
+\Needspace{7\baselineskip}
 \section*{2.4. Identificar Casos de uso}
 \addcontentsline{toc}{section}{2.4. Identificar Casos de uso}
 
@@ -318,213 +333,232 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
   \item \textbf{CU08: }Consultar tabla de infraestructura y exportar capas
 \end{itemize}
 
+\Needspace{7\baselineskip}
 \section*{2.5. Priorizar Casos de Uso}
 \addcontentsline{toc}{section}{2.5. Priorizar Casos de Uso}
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.133\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.679\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.188\linewidth-2\tabcolsep\relax}|}\hline
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.133\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.679\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.188\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
 \rowcolor[HTML]{1F3B8C} \textcolor[HTML]{FFFFFF}{\textbf{SIGLA}} & \textcolor[HTML]{FFFFFF}{\textbf{CASO DE USO}} & \textcolor[HTML]{FFFFFF}{\textbf{PRIORIDAD}} \\ \hline\endhead
-\centering\arraybackslash \textbf{CU01} & Buscar oficina por trámite & \centering\arraybackslash Alta \\ \hline
-\centering\arraybackslash \textbf{CU02} & Consultar ficha de la oficina & \centering\arraybackslash Alta \\ \hline
-\centering\arraybackslash \textbf{CU03} & Obtener ruta a pie (Cómo llegar) & \centering\arraybackslash Alta \\ \hline
-\centering\arraybackslash \textbf{CU04} & Encontrar la oficina más cercana & \centering\arraybackslash Media \\ \hline
-\centering\arraybackslash \textbf{CU05} & Consultar elementos en un radio o edificio & \centering\arraybackslash Media \\ \hline
-\centering\arraybackslash \textbf{CU06} & Digitalizar elementos geográficos & \centering\arraybackslash Media \\ \hline
-\centering\arraybackslash \textbf{CU07} & Editar atributos de una oficina & \centering\arraybackslash Media \\ \hline
-\centering\arraybackslash \textbf{CU08} & Consultar tabla de infraestructura y exportar capas & \centering\arraybackslash Alta \\ \hline
+\centering\arraybackslash \textbf{\mbox{CU01}} & Buscar oficina por trámite & \centering\arraybackslash \mbox{Alta} \\ \hline
+\centering\arraybackslash \textbf{\mbox{CU02}} & Consultar ficha de la oficina & \centering\arraybackslash \mbox{Alta} \\ \hline
+\centering\arraybackslash \textbf{\mbox{CU03}} & Obtener ruta a pie (Cómo llegar) & \centering\arraybackslash \mbox{Alta} \\ \hline
+\centering\arraybackslash \textbf{\mbox{CU04}} & Encontrar la oficina más cercana & \centering\arraybackslash \mbox{Media} \\ \hline
+\centering\arraybackslash \textbf{\mbox{CU05}} & Consultar elementos en un radio o edificio & \centering\arraybackslash \mbox{Media} \\ \hline
+\centering\arraybackslash \textbf{\mbox{CU06}} & Digitalizar elementos geográficos & \centering\arraybackslash \mbox{Media} \\ \hline
+\centering\arraybackslash \textbf{\mbox{CU07}} & Editar atributos de una oficina & \centering\arraybackslash \mbox{Media} \\ \hline
+\centering\arraybackslash \textbf{\mbox{CU08}} & Consultar tabla de infraestructura y exportar capas & \centering\arraybackslash \mbox{Alta} \\ \hline
 \end{longtable}
 
 \clearpage
 
+\Needspace{7\baselineskip}
 \section*{2.6. Detallar Casos de Uso}
 \addcontentsline{toc}{section}{2.6. Detallar Casos de Uso}
 
+\Needspace{0.42\textheight}
+\Needspace{7\baselineskip}
 \subsection*{CU01: Buscar oficina por trámite}
 \addcontentsline{toc}{subsection}{CU01: Buscar oficina por trámite}
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.255\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.745\linewidth-2\tabcolsep\relax}|}\hline
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.255\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.745\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
 \multicolumn{2}{|c|}{\includegraphics[width=0.75\linewidth,height=0.35\textheight,keepaspectratio]{img/01.png}} \\ \hline
 \textbf{Nombre} & CU01: Buscar oficina por trámite \\ \hline
 \textbf{Propósito} & Permitir que cualquier persona encuentre la oficina del Vicerrectorado que atiende el trámite que necesita. \\ \hline
 \textbf{Descripción} & Búsqueda alfanumérica por nombre, sigla, trámite, función o responsable, con sugerencias mientras se escribe y resultados resaltados en el mapa. \\ \hline
 \textbf{Actor} & Visitante (estudiante, docente o persona externa) \\ \hline
 \textbf{PreCondición} & El visitante tiene acceso a internet y abre la aplicación web desde un navegador (celular o computadora). \\ \hline
-\textbf{Flujo} & \begin{enumerate}[nosep,leftmargin=*]
+\textbf{Flujo} & \begin{minipage}[t]{\linewidth}\raggedright\begin{enumerate}[nosep,leftmargin=*,topsep=0pt]
 \item El visitante abre la aplicación; se muestra la portada con el buscador y los atajos de trámites frecuentes.
 \item Escribe el trámite (por ejemplo "título" o "kardex") o toca uno de los atajos.
 \item A partir de dos letras el sistema muestra sugerencias, resaltando la coincidencia, sin importar tildes ni mayúsculas.
 \item El visitante confirma la búsqueda o elige una sugerencia.
 \item El sistema consulta la tabla oficina con unaccent() e ILIKE sobre nombre, nombre alterno, sigla, trámites, función, responsable y dependencia, y ordena por relevancia (primero coincidencia en el nombre, luego en los trámites).
 \item El sistema muestra la lista de oficinas encontradas y encuadra el mapa sobre sus ubicaciones.
-\end{enumerate} \\ \hline
+\end{enumerate}\end{minipage} \\ \hline
 \textbf{PostCondición} & El visitante identifica qué oficina atiende su trámite y dónde está. \\ \hline
-\textbf{Excepciones} & \begin{itemize}[nosep,leftmargin=*]
+\textbf{Excepciones} & \begin{minipage}[t]{\linewidth}\raggedright\begin{itemize}[nosep,leftmargin=*,topsep=0pt]
 \item No hay coincidencias → el sistema muestra "Sin resultados" y sugiere palabras como "título", "kardex", "becas" o "posgrado".
-\end{itemize} \\ \hline
+\end{itemize}\end{minipage} \\ \hline
 \end{longtable}
 
+\Needspace{0.42\textheight}
+\Needspace{7\baselineskip}
 \subsection*{CU02: Consultar ficha de la oficina}
 \addcontentsline{toc}{subsection}{CU02: Consultar ficha de la oficina}
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.255\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.745\linewidth-2\tabcolsep\relax}|}\hline
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.255\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.745\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
 \multicolumn{2}{|c|}{\includegraphics[width=0.75\linewidth,height=0.35\textheight,keepaspectratio]{img/02.png}} \\ \hline
 \textbf{Nombre} & CU02: Consultar ficha de la oficina \\ \hline
 \textbf{Propósito} & Mostrar la información alfanumérica completa de una oficina junto con su ubicación en el mapa. \\ \hline
 \textbf{Descripción} & Despliega la ficha con fotografía, dependencia, función, ubicación, horario, responsable, contacto, trámites, avisos y los servicios más cercanos. \\ \hline
 \textbf{Actor} & Visitante \\ \hline
 \textbf{PreCondición} & El visitante ve una lista de oficinas (directorio o resultados) o los pines del mapa. \\ \hline
-\textbf{Flujo} & \begin{enumerate}[nosep,leftmargin=*]
+\textbf{Flujo} & \begin{minipage}[t]{\linewidth}\raggedright\begin{enumerate}[nosep,leftmargin=*,topsep=0pt]
 \item El visitante toca una oficina en la lista o su pin en el mapa.
 \item El sistema obtiene el registro de la oficina (GET /api/oficinas/\{id\}) con su dependencia, clasificación y edificio.
 \item El mapa se centra en la oficina, resalta su pin y muestra un halo de selección.
 \item El panel muestra nombre, ruta jerárquica (Vicerrectorado › Dirección › Unidad), foto, función, dónde queda, horario, responsable, teléfono, correo, trámites y la sección "Ten en cuenta".
 \item El sistema calcula con el operador KNN (<{}->) la entrada, el baño y el extintor más cercanos y dibuja líneas punteadas hacia ellos.
-\end{enumerate} \\ \hline
+\end{enumerate}\end{minipage} \\ \hline
 \textbf{PostCondición} & El visitante conoce los datos de la oficina y lo que tiene alrededor. \\ \hline
-\textbf{Excepciones} & \begin{itemize}[nosep,leftmargin=*]
+\textbf{Excepciones} & \begin{minipage}[t]{\linewidth}\raggedright\begin{itemize}[nosep,leftmargin=*,topsep=0pt]
 \item Un atributo aún no fue relevado → el campo muestra "Sin dato aún".
 \item No hay servicios registrados cerca → se indica "sin dato" en ese recuadro.
-\end{itemize} \\ \hline
+\end{itemize}\end{minipage} \\ \hline
 \end{longtable}
 
+\Needspace{0.42\textheight}
+\Needspace{7\baselineskip}
 \subsection*{CU03: Obtener ruta a pie (Cómo llegar)}
 \addcontentsline{toc}{subsection}{CU03: Obtener ruta a pie (Cómo llegar)}
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.255\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.745\linewidth-2\tabcolsep\relax}|}\hline
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.255\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.745\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
 \multicolumn{2}{|c|}{\includegraphics[width=0.75\linewidth,height=0.35\textheight,keepaspectratio]{img/03.png}} \\ \hline
 \textbf{Nombre} & CU03: Obtener ruta a pie (Cómo llegar) \\ \hline
 \textbf{Propósito} & Guiar al visitante caminando desde su posición actual hasta la oficina. \\ \hline
 \textbf{Descripción} & Genera un enlace de navegación peatonal con las coordenadas WGS 84 de la oficina y lo abre en la aplicación de mapas del dispositivo. \\ \hline
 \textbf{Actor} & Visitante \\ \hline
 \textbf{PreCondición} & La ficha de la oficina está abierta. \\ \hline
-\textbf{Flujo} & \begin{enumerate}[nosep,leftmargin=*]
+\textbf{Flujo} & \begin{minipage}[t]{\linewidth}\raggedright\begin{enumerate}[nosep,leftmargin=*,topsep=0pt]
 \item El visitante pulsa el botón "Cómo llegar".
 \item El sistema construye la URL de navegación con la latitud y longitud de la oficina y el modo de viaje "a pie".
 \item El dispositivo abre Google Maps con la ruta trazada desde la ubicación actual del visitante.
 \item Opcionalmente, el visitante pulsa "Compartir" para enviar el enlace directo a la oficina (?oficina=ID) por WhatsApp u otra aplicación.
-\end{enumerate} \\ \hline
+\end{enumerate}\end{minipage} \\ \hline
 \textbf{PostCondición} & El visitante cuenta con una ruta peatonal hasta la oficina. \\ \hline
-\textbf{Excepciones} & \begin{itemize}[nosep,leftmargin=*]
+\textbf{Excepciones} & \begin{minipage}[t]{\linewidth}\raggedright\begin{itemize}[nosep,leftmargin=*,topsep=0pt]
 \item El dispositivo no concede permiso de ubicación → la aplicación de mapas pide indicar el punto de partida manualmente.
-\end{itemize} \\ \hline
+\end{itemize}\end{minipage} \\ \hline
 \end{longtable}
 
+\Needspace{0.42\textheight}
+\Needspace{7\baselineskip}
 \subsection*{CU04: Encontrar la oficina más cercana}
 \addcontentsline{toc}{subsection}{CU04: Encontrar la oficina más cercana}
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.255\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.745\linewidth-2\tabcolsep\relax}|}\hline
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.255\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.745\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
 \multicolumn{2}{|c|}{\includegraphics[width=0.75\linewidth,height=0.35\textheight,keepaspectratio]{img/04.png}} \\ \hline
 \textbf{Nombre} & CU04: Encontrar la oficina más cercana \\ \hline
 \textbf{Propósito} & Indicar qué oficinas del Vicerrectorado están más cerca de la posición del visitante. \\ \hline
 \textbf{Descripción} & Consulta espacial de vecino más cercano sobre la capa de oficinas usando la ubicación GPS del dispositivo. \\ \hline
 \textbf{Actor} & Visitante \\ \hline
 \textbf{PreCondición} & El visitante abre la pestaña "Cerca de mí". \\ \hline
-\textbf{Flujo} & \begin{enumerate}[nosep,leftmargin=*]
+\textbf{Flujo} & \begin{minipage}[t]{\linewidth}\raggedright\begin{enumerate}[nosep,leftmargin=*,topsep=0pt]
 \item El visitante pulsa "Buscar" en "Oficina más cercana".
 \item El navegador solicita permiso y obtiene la posición GPS (latitud, longitud).
 \item El sistema ejecuta ORDER BY geom <{}-> ST\_SetSRID(ST\_MakePoint(lon, lat), 4326) LIMIT 3 y calcula la distancia real con ST\_Distance sobre geography.
 \item Se muestran las tres oficinas más cercanas con la distancia en metros y los minutos aproximados a pie.
 \item El mapa marca la posición del visitante y traza una línea hasta la oficina más cercana.
-\end{enumerate} \\ \hline
+\end{enumerate}\end{minipage} \\ \hline
 \textbf{PostCondición} & El visitante sabe cuál es la oficina más próxima y a qué distancia está. \\ \hline
-\textbf{Excepciones} & \begin{itemize}[nosep,leftmargin=*]
+\textbf{Excepciones} & \begin{minipage}[t]{\linewidth}\raggedright\begin{itemize}[nosep,leftmargin=*,topsep=0pt]
 \item El GPS no está disponible o se niega el permiso → el sistema usa el centro del mapa como referencia y lo indica en el resultado.
-\end{itemize} \\ \hline
+\end{itemize}\end{minipage} \\ \hline
 \end{longtable}
 
+\Needspace{0.42\textheight}
+\Needspace{7\baselineskip}
 \subsection*{CU05: Consultar elementos en un radio o edificio}
 \addcontentsline{toc}{subsection}{CU05: Consultar elementos en un radio o edificio}
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.255\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.745\linewidth-2\tabcolsep\relax}|}\hline
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.255\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.745\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
 \multicolumn{2}{|c|}{\includegraphics[width=0.75\linewidth,height=0.35\textheight,keepaspectratio]{img/05.png}} \\ \hline
 \textbf{Nombre} & CU05: Consultar elementos en un radio o edificio \\ \hline
 \textbf{Propósito} & Responder preguntas espaciales como "¿qué hay a menos de 200 m?" o "¿qué oficinas hay dentro de este edificio?". \\ \hline
 \textbf{Descripción} & Consultas de proximidad (ST\_DWithin) y de contenido (ST\_Contains / ST\_Intersects) con cálculo de superficie (ST\_Area). \\ \hline
 \textbf{Actor} & Visitante \\ \hline
 \textbf{PreCondición} & El mapa está cargado con las capas de oficinas, edificios y zonas. \\ \hline
-\textbf{Flujo} & \begin{enumerate}[nosep,leftmargin=*]
+\textbf{Flujo} & \begin{minipage}[t]{\linewidth}\raggedright\begin{enumerate}[nosep,leftmargin=*,topsep=0pt]
 \item El visitante elige un radio (100 m, 200 m, 500 m o 1 km) en "¿Qué hay a mi alrededor?", o toca un edificio, cancha o jardín en el mapa.
 \item Para el radio, el sistema ejecuta ST\_DWithin(geom::geography, punto::geography, radio) sobre oficinas y puntos de interés.
 \item Para un polígono, el sistema ejecuta ST\_Contains(poligono, geom) sobre oficinas y puntos, y ST\_Intersects para los edificios dentro de una zona.
 \item Se muestra la superficie del polígono en m² (ST\_Area sobre geography) y la lista de lo que contiene o lo que está dentro del radio.
 \item El mapa dibuja el círculo del radio o resalta el contorno del polígono consultado.
-\end{enumerate} \\ \hline
+\end{enumerate}\end{minipage} \\ \hline
 \textbf{PostCondición} & El visitante obtiene la respuesta espacial en texto y en el mapa. \\ \hline
-\textbf{Excepciones} & \begin{itemize}[nosep,leftmargin=*]
+\textbf{Excepciones} & \begin{minipage}[t]{\linewidth}\raggedright\begin{itemize}[nosep,leftmargin=*,topsep=0pt]
 \item No hay elementos dentro del radio o del polígono → el sistema lo informa con un mensaje.
-\end{itemize} \\ \hline
+\end{itemize}\end{minipage} \\ \hline
 \end{longtable}
 
+\Needspace{0.42\textheight}
+\Needspace{7\baselineskip}
 \subsection*{CU06: Digitalizar elementos geográficos}
 \addcontentsline{toc}{subsection}{CU06: Digitalizar elementos geográficos}
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.255\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.745\linewidth-2\tabcolsep\relax}|}\hline
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.255\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.745\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
 \multicolumn{2}{|c|}{\includegraphics[width=0.75\linewidth,height=0.35\textheight,keepaspectratio]{img/06.png}} \\ \hline
 \textbf{Nombre} & CU06: Digitalizar elementos geográficos \\ \hline
 \textbf{Propósito} & Incorporar a la base espacial nuevas oficinas, entradas, extintores o servicios relevados en campo. \\ \hline
 \textbf{Descripción} & Digitalización de puntos sobre el mapa con sus atributos; la geometría se guarda en WGS 84 (EPSG:4326). \\ \hline
 \textbf{Actor} & Administrador SIG (equipo del Grupo 4) \\ \hline
 \textbf{PreCondición} & El usuario ingresó al "Acceso del equipo" con un token de edición válido (versión con servidor). \\ \hline
-\textbf{Flujo} & \begin{enumerate}[nosep,leftmargin=*]
+\textbf{Flujo} & \begin{minipage}[t]{\linewidth}\raggedright\begin{enumerate}[nosep,leftmargin=*,topsep=0pt]
 \item El administrador abre "Acceso del equipo" e ingresa el token.
 \item Elige el tipo de elemento: oficina, extintor, entrada o servicio.
 \item Pulsa "Marcar en el mapa" y hace clic en la ubicación exacta.
 \item Completa los atributos (nombre, dependencia, clasificación o detalle) y pulsa "Guardar".
 \item La API inserta la geometría con ST\_SetSRID(ST\_MakePoint(lon, lat), 4326); un trigger asigna automáticamente el edificio que la contiene (ST\_DWithin 5 m).
 \item El mapa se recarga mostrando el nuevo elemento.
-\end{enumerate} \\ \hline
+\end{enumerate}\end{minipage} \\ \hline
 \textbf{PostCondición} & El elemento queda registrado y disponible para todas las consultas. \\ \hline
-\textbf{Excepciones} & \begin{itemize}[nosep,leftmargin=*]
+\textbf{Excepciones} & \begin{minipage}[t]{\linewidth}\raggedright\begin{itemize}[nosep,leftmargin=*,topsep=0pt]
 \item Token inválido → la API responde 401 y no se guarda nada.
 \item Coordenadas fuera de rango → la API responde 422.
-\end{itemize} \\ \hline
+\end{itemize}\end{minipage} \\ \hline
 \end{longtable}
 
+\Needspace{0.42\textheight}
+\Needspace{7\baselineskip}
 \subsection*{CU07: Editar atributos de una oficina}
 \addcontentsline{toc}{subsection}{CU07: Editar atributos de una oficina}
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.255\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.745\linewidth-2\tabcolsep\relax}|}\hline
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.255\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.745\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
 \multicolumn{2}{|c|}{\includegraphics[width=0.75\linewidth,height=0.35\textheight,keepaspectratio]{img/07.png}} \\ \hline
 \textbf{Nombre} & CU07: Editar atributos de una oficina \\ \hline
 \textbf{Propósito} & Mantener actualizada la información alfanumérica y la ubicación de cada oficina. \\ \hline
 \textbf{Descripción} & Formulario de edición de atributos y opción para mover la oficina en el mapa. \\ \hline
 \textbf{Actor} & Administrador SIG \\ \hline
 \textbf{PreCondición} & El administrador está en modo equipo. \\ \hline
-\textbf{Flujo} & \begin{enumerate}[nosep,leftmargin=*]
+\textbf{Flujo} & \begin{minipage}[t]{\linewidth}\raggedright\begin{enumerate}[nosep,leftmargin=*,topsep=0pt]
 \item El administrador toca una oficina en el mapa.
 \item El sistema muestra el formulario con nombre, sigla, clasificación, dependencia, función, trámites, responsable, horario, contacto, indicaciones y foto.
 \item El administrador modifica los campos y pulsa "Guardar".
 \item La API (PATCH /api/oficinas/\{id\}) actualiza solo los campos permitidos.
 \item Si elige "Mover en el mapa", hace clic en la nueva posición; la API actualiza la geometría, la fecha y el método de captura, y recalcula el edificio.
-\end{enumerate} \\ \hline
+\end{enumerate}\end{minipage} \\ \hline
 \textbf{PostCondición} & La ficha pública refleja los datos actualizados. \\ \hline
-\textbf{Excepciones} & \begin{itemize}[nosep,leftmargin=*]
+\textbf{Excepciones} & \begin{minipage}[t]{\linewidth}\raggedright\begin{itemize}[nosep,leftmargin=*,topsep=0pt]
 \item Se intenta modificar un campo no permitido → la API responde 422 indicando los campos editables.
-\end{itemize} \\ \hline
+\end{itemize}\end{minipage} \\ \hline
 \end{longtable}
 
+\Needspace{0.42\textheight}
+\Needspace{7\baselineskip}
 \subsection*{CU08: Consultar tabla de infraestructura y exportar capas}
 \addcontentsline{toc}{subsection}{CU08: Consultar tabla de infraestructura y exportar capas}
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.255\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.745\linewidth-2\tabcolsep\relax}|}\hline
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.255\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.745\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
 \multicolumn{2}{|c|}{\includegraphics[width=0.75\linewidth,height=0.35\textheight,keepaspectratio]{img/08.png}} \\ \hline
 \textbf{Nombre} & CU08: Consultar tabla de infraestructura y exportar capas \\ \hline
 \textbf{Propósito} & Consolidar los datos de la capa y entregarlos en formatos estándar para su integración con las demás capas del plano universitario. \\ \hline
 \textbf{Descripción} & Resumen por capa (cantidades, superficies y longitudes), tabla de oficinas, descargas CSV, GeoJSON y Shapefile, e impresión del plano digital. \\ \hline
 \textbf{Actor} & Administrador SIG / Docente \\ \hline
 \textbf{PreCondición} & La aplicación está cargada. \\ \hline
-\textbf{Flujo} & \begin{enumerate}[nosep,leftmargin=*]
+\textbf{Flujo} & \begin{minipage}[t]{\linewidth}\raggedright\begin{enumerate}[nosep,leftmargin=*,topsep=0pt]
 \item El usuario abre la pestaña "Datos".
 \item El sistema muestra la tabla de infraestructura: puntos (oficinas, entradas, servicios, extintores), líneas (senderos, vías internas, escaleras con su longitud) y polígonos (edificios, canchas, jardines, parqueos y campus con su superficie).
 \item Se lista la tabla de oficinas con código, nombre, área, edificio y coordenadas.
 \item El usuario descarga cada capa en CSV, GeoJSON (RFC 7946) o Shapefile (.shp, .dbf, .prj en WGS 84) para ArcMap o QGIS.
 \item Opcionalmente pulsa "Imprimir plano digital (PDF)" y obtiene el plano con leyenda, escala, norte y cajetín del grupo.
-\end{enumerate} \\ \hline
+\end{enumerate}\end{minipage} \\ \hline
 \textbf{PostCondición} & El usuario dispone de la tabla de infraestructura y de las capas en formatos interoperables. \\ \hline
-\textbf{Excepciones} & \begin{itemize}[nosep,leftmargin=*]
+\textbf{Excepciones} & \begin{minipage}[t]{\linewidth}\raggedright\begin{itemize}[nosep,leftmargin=*,topsep=0pt]
 \item Sin conexión → las descargas no están disponibles hasta recuperar la red.
-\end{itemize} \\ \hline
+\end{itemize}\end{minipage} \\ \hline
 \end{longtable}
 
+\Needspace{7\baselineskip}
 \section*{2.7. Estructurar Modelos de Caso de Uso}
 \addcontentsline{toc}{section}{2.7. Estructurar Modelos de Caso de Uso}
 
@@ -535,154 +569,124 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 \chapter*{Capítulo 3: Análisis}
 \addcontentsline{toc}{chapter}{Capítulo 3: Análisis}
 
+\Needspace{7\baselineskip}
 \section*{3.1. Análisis de la arquitectura}
 \addcontentsline{toc}{section}{3.1. Análisis de la arquitectura}
 
+\Needspace{7\baselineskip}
 \subsection*{3.1.1. Identificación de paquetes}
 \addcontentsline{toc}{subsection}{3.1.1. Identificación de paquetes}
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/10.png}\caption*{\small\itshape Figura 3. Identificación de paquetes}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/10.png}\caption*{\small\itshape Figura 2. Identificación de paquetes}\end{figure}
 
+\Needspace{7\baselineskip}
 \subsection*{3.1.2. Relación de paquetes con Casos de Uso}
 \addcontentsline{toc}{subsection}{3.1.2. Relación de paquetes con Casos de Uso}
 
-\textbf{Consultas geográficas}
+
+\begin{figure}[H]{\raggedright \textbf{Consultas geográficas}\par\smallskip}\centering\includegraphics[width=0.78\linewidth,height=0.8\textheight,keepaspectratio]{img/11.png}\end{figure}
 
 
-\begin{figure}[H]\centering\includegraphics[width=0.78\linewidth,height=0.8\textheight,keepaspectratio]{img/11.png}\end{figure}
-
-\textbf{Información de oficinas}
+\begin{figure}[H]{\raggedright \textbf{Información de oficinas}\par\smallskip}\centering\includegraphics[width=0.78\linewidth,height=0.8\textheight,keepaspectratio]{img/12.png}\end{figure}
 
 
-\begin{figure}[H]\centering\includegraphics[width=0.78\linewidth,height=0.8\textheight,keepaspectratio]{img/12.png}\end{figure}
-
-\textbf{Gestión de datos espaciales}
+\begin{figure}[H]{\raggedright \textbf{Gestión de datos espaciales}\par\smallskip}\centering\includegraphics[width=0.78\linewidth,height=0.8\textheight,keepaspectratio]{img/13.png}\end{figure}
 
 
-\begin{figure}[H]\centering\includegraphics[width=0.78\linewidth,height=0.8\textheight,keepaspectratio]{img/13.png}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{Reportes y exportación}\par\smallskip}\centering\includegraphics[width=0.78\linewidth,height=0.8\textheight,keepaspectratio]{img/14.png}\end{figure}
 
-\textbf{Reportes y exportación}
-
-
-\begin{figure}[H]\centering\includegraphics[width=0.78\linewidth,height=0.8\textheight,keepaspectratio]{img/14.png}\end{figure}
-
+\Needspace{7\baselineskip}
 \subsection*{3.1.3. Vista de paquetes}
 \addcontentsline{toc}{subsection}{3.1.3. Vista de paquetes}
 
-\textbf{Consultas geográficas}
+
+\begin{figure}[H]{\raggedright \textbf{Consultas geográficas}\par\smallskip}\centering\includegraphics[width=0.55\linewidth,height=0.8\textheight,keepaspectratio]{img/15.png}\end{figure}
 
 
-\begin{figure}[H]\centering\includegraphics[width=0.55\linewidth,height=0.8\textheight,keepaspectratio]{img/15.png}\end{figure}
-
-\textbf{Información de oficinas}
+\begin{figure}[H]{\raggedright \textbf{Información de oficinas}\par\smallskip}\centering\includegraphics[width=0.55\linewidth,height=0.8\textheight,keepaspectratio]{img/16.png}\end{figure}
 
 
-\begin{figure}[H]\centering\includegraphics[width=0.55\linewidth,height=0.8\textheight,keepaspectratio]{img/16.png}\end{figure}
-
-\textbf{Gestión de datos espaciales}
+\begin{figure}[H]{\raggedright \textbf{Gestión de datos espaciales}\par\smallskip}\centering\includegraphics[width=0.55\linewidth,height=0.8\textheight,keepaspectratio]{img/17.png}\end{figure}
 
 
-\begin{figure}[H]\centering\includegraphics[width=0.55\linewidth,height=0.8\textheight,keepaspectratio]{img/17.png}\end{figure}
-
-\textbf{Reportes y exportación}
-
-
-\begin{figure}[H]\centering\includegraphics[width=0.55\linewidth,height=0.8\textheight,keepaspectratio]{img/18.png}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{Reportes y exportación}\par\smallskip}\centering\includegraphics[width=0.55\linewidth,height=0.8\textheight,keepaspectratio]{img/18.png}\end{figure}
 
 \clearpage
 
 \chapter*{Capítulo 4: Diseño}
 \addcontentsline{toc}{chapter}{Capítulo 4: Diseño}
 
+\Needspace{7\baselineskip}
 \section*{4.1. Arquitectura del Sistema}
 \addcontentsline{toc}{section}{4.1. Arquitectura del Sistema}
 
+\Needspace{7\baselineskip}
 \subsection*{4.1.1. Diseño Físico}
 \addcontentsline{toc}{subsection}{4.1.1. Diseño Físico}
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/19.png}\caption*{\small\itshape Figura 4. Diagrama de despliegue (UML 2.5)}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/19.png}\caption*{\small\itshape Figura 3. Diagrama de despliegue (UML 2.5)}\end{figure}
 
+\Needspace{7\baselineskip}
 \subsection*{4.1.2. Diseño Lógico}
 \addcontentsline{toc}{subsection}{4.1.2. Diseño Lógico}
 
-\textbf{Paquetes en 4 capas}
+
+\begin{figure}[H]{\raggedright \textbf{Paquetes en 4 capas}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/20.png}\caption*{\small\itshape Figura 4. Paquetes en 4 capas}\end{figure}
 
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/20.png}\caption*{\small\itshape Figura 5. Paquetes en 4 capas}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{Diagrama de clases de diseño}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/21.png}\caption*{\small\itshape Figura 5. Diagrama de clases de diseño}\end{figure}
 
-\textbf{Diagrama de clases de diseño}
-
-
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/21.png}\caption*{\small\itshape Figura 6. Diagrama de clases de diseño}\end{figure}
-
+\Needspace{8\baselineskip}
 \textbf{Diagramas de secuencia}
 
 
-\textbf{CU01: Buscar oficina por trámite}
+
+\begin{figure}[H]{\raggedright \textbf{CU01: Buscar oficina por trámite}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/22.png}\caption*{\small\itshape Figura 6. Secuencia de CU01}\end{figure}
 
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/22.png}\caption*{\small\itshape Figura 7. Secuencia de CU01}\end{figure}
-
-\textbf{CU02: Consultar ficha de la oficina}
+\begin{figure}[H]{\raggedright \textbf{CU02: Consultar ficha de la oficina}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/23.png}\caption*{\small\itshape Figura 7. Secuencia de CU02}\end{figure}
 
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/23.png}\caption*{\small\itshape Figura 8. Secuencia de CU02}\end{figure}
-
-\textbf{CU03: Obtener ruta a pie (Cómo llegar)}
+\begin{figure}[H]{\raggedright \textbf{CU03: Obtener ruta a pie (Cómo llegar)}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/24.png}\caption*{\small\itshape Figura 8. Secuencia de CU03}\end{figure}
 
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/24.png}\caption*{\small\itshape Figura 9. Secuencia de CU03}\end{figure}
-
-\textbf{CU04: Encontrar la oficina más cercana}
+\begin{figure}[H]{\raggedright \textbf{CU04: Encontrar la oficina más cercana}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/25.png}\caption*{\small\itshape Figura 9. Secuencia de CU04}\end{figure}
 
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/25.png}\caption*{\small\itshape Figura 10. Secuencia de CU04}\end{figure}
-
-\textbf{CU05: Consultar elementos en un radio o edificio}
+\begin{figure}[H]{\raggedright \textbf{CU05: Consultar elementos en un radio o edificio}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/26.png}\caption*{\small\itshape Figura 10. Secuencia de CU05}\end{figure}
 
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/26.png}\caption*{\small\itshape Figura 11. Secuencia de CU05}\end{figure}
-
-\textbf{CU06: Digitalizar elementos geográficos}
+\begin{figure}[H]{\raggedright \textbf{CU06: Digitalizar elementos geográficos}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/27.png}\caption*{\small\itshape Figura 11. Secuencia de CU06}\end{figure}
 
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/27.png}\caption*{\small\itshape Figura 12. Secuencia de CU06}\end{figure}
-
-\textbf{CU07: Editar atributos de una oficina}
+\begin{figure}[H]{\raggedright \textbf{CU07: Editar atributos de una oficina}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/28.png}\caption*{\small\itshape Figura 12. Secuencia de CU07}\end{figure}
 
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/28.png}\caption*{\small\itshape Figura 13. Secuencia de CU07}\end{figure}
-
-\textbf{CU08: Consultar tabla de infraestructura y exportar capas}
+\begin{figure}[H]{\raggedright \textbf{CU08: Consultar tabla de infraestructura y exportar capas}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/29.png}\caption*{\small\itshape Figura 13. Secuencia de CU08}\end{figure}
 
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/29.png}\caption*{\small\itshape Figura 14. Secuencia de CU08}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{Máquinas de estados}\par\smallskip}\centering\includegraphics[width=0.93\linewidth,height=0.8\textheight,keepaspectratio]{img/30.png}\caption*{\small\itshape Figura 14. Máquina de estados de Oficina}\end{figure}
 
-\textbf{Máquinas de estados}
-
-
-\begin{figure}[H]\centering\includegraphics[width=0.93\linewidth,height=0.8\textheight,keepaspectratio]{img/30.png}\caption*{\small\itshape Figura 15. Máquina de estados de Oficina}\end{figure}
-
-\begin{figure}[H]\centering\includegraphics[width=0.77\linewidth,height=0.8\textheight,keepaspectratio]{img/31.png}\caption*{\small\itshape Figura 16. Máquina de estados de Punto}\end{figure}
-
-\textbf{Diagrama de componentes}
+\begin{figure}[H]\centering\includegraphics[width=0.77\linewidth,height=0.8\textheight,keepaspectratio]{img/31.png}\caption*{\small\itshape Figura 15. Máquina de estados de Punto}\end{figure}
 
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/32.png}\caption*{\small\itshape Figura 17. Diagrama de componentes con interfaces ofrecidas y requeridas}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{Diagrama de componentes}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/32.png}\caption*{\small\itshape Figura 16. Diagrama de componentes con interfaces ofrecidas y requeridas}\end{figure}
 
+\Needspace{7\baselineskip}
 \section*{4.2. Diseño de Base de Datos (Modelo E-R)}
 \addcontentsline{toc}{section}{4.2. Diseño de Base de Datos (Modelo E-R)}
 
-\begin{figure}[H]\centering\includegraphics[width=0.87\linewidth,height=0.8\textheight,keepaspectratio]{img/33.png}\caption*{\small\itshape Figura 18. Modelo entidad-relación de la base de datos espacial}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.87\linewidth,height=0.8\textheight,keepaspectratio]{img/33.png}\caption*{\small\itshape Figura 17. Modelo entidad-relación de la base de datos espacial}\end{figure}
 
+\Needspace{7\baselineskip}
 \section*{4.3. Diseño de Interfaz}
 \addcontentsline{toc}{section}{4.3. Diseño de Interfaz}
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/34.png}\caption*{\small\itshape Figura 19. Portada en computadora}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/34.png}\caption*{\small\itshape Figura 18. Portada en computadora}\end{figure}
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/35.png}\caption*{\small\itshape Figura 20. Mapa del campus con las oficinas, panel de exploración e indicadores}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/35.png}\caption*{\small\itshape Figura 19. Mapa del campus con las oficinas, panel de exploración e indicadores}\end{figure}
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/36.png}\caption*{\small\itshape Figura 21. Ficha de Registro y Trámites con foto del levantamiento de campo}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/36.png}\caption*{\small\itshape Figura 20. Ficha de Registro y Trámites con foto del levantamiento de campo}\end{figure}
 
 \begin{figure}[H]\centering
 \begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/37.png}\\[2pt]{\small\itshape iPhone · portada}\end{minipage}\hfill
@@ -692,122 +696,124 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 
 \medskip
 
+\Needspace{7\baselineskip}
 \section*{4.4. Mapeo}
 \addcontentsline{toc}{section}{4.4. Mapeo}
 
 \noindent\textbf{Tabla 1. Tabla “clasificacion”:}\par\nopagebreak
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep\relax}|}\hline
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
 \rowcolor[HTML]{E8E8E8} \textbf{Campo} & \textbf{Tipo} & \textbf{Descripción} \\ \hline\endhead
-\textbf{codigo (PK)} & TEXT & Código de la clase de ambiente (DESPACHO, DIRECCION, ATENCION, ADMINISTRATIVO, ACADEMICO, SERVICIO) \\ \hline
-\textbf{nombre} & TEXT & Nombre legible \\ \hline
-\textbf{descripcion} & TEXT & Descripción de la clase \\ \hline
+\textbf{codigo (PK)} & \mbox{TEXT} & Código de la clase de ambiente (DESPACHO, DIRECCION, ATENCION, ADMINISTRATIVO, ACADEMICO, SERVICIO) \\ \hline
+\textbf{\mbox{nombre}} & \mbox{TEXT} & Nombre legible \\ \hline
+\textbf{\mbox{descripcion}} & \mbox{TEXT} & Descripción de la clase \\ \hline
 \end{longtable}
 
 \medskip
 
 \noindent\textbf{Tabla 2. Tabla “dependencia”:}\par\nopagebreak
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep\relax}|}\hline
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
 \rowcolor[HTML]{E8E8E8} \textbf{Campo} & \textbf{Tipo} & \textbf{Descripción} \\ \hline\endhead
-\textbf{id (PK)} & SERIAL & Identificador \\ \hline
-\textbf{nombre} & TEXT & Nombre oficial (uagrm.edu.bo) \\ \hline
-\textbf{sigla} & TEXT & Sigla (VR, DEDTE, DICAA…) \\ \hline
-\textbf{nivel} & SMALLINT & 0 Vicerrectorado · 1 dirección · 2 unidad \\ \hline
-\textbf{padre\_id (FK)} & INT & Dependencia superior (árbol jerárquico) \\ \hline
-\textbf{alcance} & TEXT & seguro / condicional \\ \hline
-\textbf{responsable} & TEXT & Autoridad a cargo \\ \hline
-\textbf{cargo} & TEXT & Cargo de la autoridad \\ \hline
+\textbf{id (PK)} & \mbox{SERIAL} & Identificador \\ \hline
+\textbf{\mbox{nombre}} & \mbox{TEXT} & Nombre oficial (uagrm.edu.bo) \\ \hline
+\textbf{\mbox{sigla}} & \mbox{TEXT} & Sigla (VR, DEDTE, DICAA…) \\ \hline
+\textbf{\mbox{nivel}} & \mbox{SMALLINT} & 0 Vicerrectorado · 1 dirección · 2 unidad \\ \hline
+\textbf{padre\_\allowbreak{}id (FK)} & \mbox{INT} & Dependencia superior (árbol jerárquico) \\ \hline
+\textbf{\mbox{alcance}} & \mbox{TEXT} & seguro / condicional \\ \hline
+\textbf{\mbox{responsable}} & \mbox{TEXT} & Autoridad a cargo \\ \hline
+\textbf{\mbox{cargo}} & \mbox{TEXT} & Cargo de la autoridad \\ \hline
 \end{longtable}
 
 \medskip
 
 \noindent\textbf{Tabla 3. Tabla “edificio”:}\par\nopagebreak
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep\relax}|}\hline
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
 \rowcolor[HTML]{E8E8E8} \textbf{Campo} & \textbf{Tipo} & \textbf{Descripción} \\ \hline\endhead
-\textbf{id (PK)} & SERIAL & Identificador \\ \hline
-\textbf{codigo} & TEXT & Código del módulo (M-150…) \\ \hline
-\textbf{nombre} & TEXT & Nombre del módulo o edificio \\ \hline
-\textbf{uso (FK)} & TEXT & Clasificación del ambiente \\ \hline
-\textbf{sede} & TEXT & Sede (Ciudad Universitaria) \\ \hline
-\textbf{nro\_pisos} & SMALLINT & Número de pisos \\ \hline
-\textbf{area\_m2} & NUMERIC(12,2) & Superficie calculada con ST\_Area (trigger) \\ \hline
-\textbf{fuente} & TEXT & Origen del dato (OSM way …) \\ \hline
-\textbf{geom} & GEOMETRY(POLYGON,4326) & Contorno del edificio \\ \hline
+\textbf{id (PK)} & \mbox{SERIAL} & Identificador \\ \hline
+\textbf{\mbox{codigo}} & \mbox{TEXT} & Código del módulo (M-150…) \\ \hline
+\textbf{\mbox{nombre}} & \mbox{TEXT} & Nombre del módulo o edificio \\ \hline
+\textbf{uso (FK)} & \mbox{TEXT} & Clasificación del ambiente \\ \hline
+\textbf{\mbox{sede}} & \mbox{TEXT} & Sede (Ciudad Universitaria) \\ \hline
+\textbf{\mbox{nro\_pisos}} & \mbox{SMALLINT} & Número de pisos \\ \hline
+\textbf{\mbox{area\_m2}} & NUMERIC(\allowbreak{}12,\allowbreak{}2) & Superficie calculada con ST\_\allowbreak{}Area (trigger) \\ \hline
+\textbf{\mbox{fuente}} & \mbox{TEXT} & Origen del dato (OSM way …) \\ \hline
+\textbf{\mbox{geom}} & GEOMETRY(\allowbreak{}POLYGON,\allowbreak{}4326) & Contorno del edificio \\ \hline
 \end{longtable}
 
 \medskip
 
 \noindent\textbf{Tabla 4. Tabla “zona”:}\par\nopagebreak
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep\relax}|}\hline
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
 \rowcolor[HTML]{E8E8E8} \textbf{Campo} & \textbf{Tipo} & \textbf{Descripción} \\ \hline\endhead
-\textbf{id (PK)} & SERIAL & Identificador \\ \hline
-\textbf{tipo} & TEXT & campus / cancha / jardín / parqueo \\ \hline
-\textbf{nombre} & TEXT & Nombre \\ \hline
-\textbf{detalle} & TEXT & Deporte u otro detalle \\ \hline
-\textbf{area\_m2} & NUMERIC(12,2) & Superficie calculada con ST\_Area \\ \hline
-\textbf{fuente} & TEXT & Origen del dato \\ \hline
-\textbf{geom} & GEOMETRY(POLYGON,4326) & Polígono \\ \hline
+\textbf{id (PK)} & \mbox{SERIAL} & Identificador \\ \hline
+\textbf{\mbox{tipo}} & \mbox{TEXT} & campus / cancha / jardín / parqueo \\ \hline
+\textbf{\mbox{nombre}} & \mbox{TEXT} & \mbox{Nombre} \\ \hline
+\textbf{\mbox{detalle}} & \mbox{TEXT} & Deporte u otro detalle \\ \hline
+\textbf{\mbox{area\_m2}} & NUMERIC(\allowbreak{}12,\allowbreak{}2) & Superficie calculada con ST\_\allowbreak{}Area \\ \hline
+\textbf{\mbox{fuente}} & \mbox{TEXT} & Origen del dato \\ \hline
+\textbf{\mbox{geom}} & GEOMETRY(\allowbreak{}POLYGON,\allowbreak{}4326) & \mbox{Polígono} \\ \hline
 \end{longtable}
 
 \medskip
 
 \noindent\textbf{Tabla 5. Tabla “via”:}\par\nopagebreak
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep\relax}|}\hline
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
 \rowcolor[HTML]{E8E8E8} \textbf{Campo} & \textbf{Tipo} & \textbf{Descripción} \\ \hline\endhead
-\textbf{id (PK)} & SERIAL & Identificador \\ \hline
-\textbf{tipo} & TEXT & sendero / vía interna / escalera \\ \hline
-\textbf{nombre} & TEXT & Nombre \\ \hline
-\textbf{superficie} & TEXT & Tipo de superficie \\ \hline
-\textbf{longitud\_m} & NUMERIC(10,2) & Longitud calculada con ST\_Length (trigger) \\ \hline
-\textbf{fuente} & TEXT & Origen del dato \\ \hline
-\textbf{geom} & GEOMETRY(LINESTRING,4326) & Trazo de la vía \\ \hline
+\textbf{id (PK)} & \mbox{SERIAL} & Identificador \\ \hline
+\textbf{\mbox{tipo}} & \mbox{TEXT} & sendero / vía interna / escalera \\ \hline
+\textbf{\mbox{nombre}} & \mbox{TEXT} & \mbox{Nombre} \\ \hline
+\textbf{\mbox{superficie}} & \mbox{TEXT} & Tipo de superficie \\ \hline
+\textbf{\mbox{longitud\_m}} & NUMERIC(\allowbreak{}10,\allowbreak{}2) & Longitud calculada con ST\_\allowbreak{}Length (trigger) \\ \hline
+\textbf{\mbox{fuente}} & \mbox{TEXT} & Origen del dato \\ \hline
+\textbf{\mbox{geom}} & GEOMETRY(\allowbreak{}LINESTRING,\allowbreak{}4326) & Trazo de la vía \\ \hline
 \end{longtable}
 
 \medskip
 
 \noindent\textbf{Tabla 6. Tabla “oficina”:}\par\nopagebreak
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep\relax}|}\hline
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
 \rowcolor[HTML]{E8E8E8} \textbf{Campo} & \textbf{Tipo} & \textbf{Descripción} \\ \hline\endhead
-\textbf{id (PK)} & SERIAL & Identificador \\ \hline
-\textbf{codigo} & TEXT & Código único con prefijo de la capa (VR1-001…) \\ \hline
-\textbf{nombre} & TEXT & Nombre oficial \\ \hline
-\textbf{nombre\_alterno} & TEXT & Nombre en otras fuentes (Google Maps, OSM) \\ \hline
-\textbf{sigla} & TEXT & Sigla \\ \hline
-\textbf{clasificacion (FK)} & TEXT & Clase de ambiente \\ \hline
-\textbf{dependencia\_id (FK)} & INT & Unidad del árbol del Vicerrectorado \\ \hline
-\textbf{edificio\_id (FK)} & INT & Edificio que la contiene (asignado por trigger) \\ \hline
-\textbf{funcion / tramites / indicaciones} & TEXT & Información para el visitante \\ \hline
-\textbf{responsable / cargo\_responsable} & TEXT & Encargado de la oficina \\ \hline
-\textbf{horario / telefono / email / web / foto} & TEXT & Contacto y fotografía \\ \hline
-\textbf{piso} & TEXT & Piso o ambiente \\ \hline
-\textbf{precision\_m} & NUMERIC(5,1) & Precisión estimada de la posición \\ \hline
-\textbf{metodo\_captura / fecha\_captura} & TEXT / DATE & Fuente y fecha del levantamiento \\ \hline
-\textbf{geom} & GEOMETRY(POINT,4326) & Ubicación de la oficina \\ \hline
+\textbf{id (PK)} & \mbox{SERIAL} & Identificador \\ \hline
+\textbf{\mbox{codigo}} & \mbox{TEXT} & Código único con prefijo de la capa (VR1-001…) \\ \hline
+\textbf{\mbox{nombre}} & \mbox{TEXT} & Nombre oficial \\ \hline
+\textbf{nombre\_\allowbreak{}alterno} & \mbox{TEXT} & Nombre en otras fuentes (Google Maps, OSM) \\ \hline
+\textbf{\mbox{sigla}} & \mbox{TEXT} & \mbox{Sigla} \\ \hline
+\textbf{clasificacion (FK)} & \mbox{TEXT} & Clase de ambiente \\ \hline
+\textbf{dependencia\_\allowbreak{}id (FK)} & \mbox{INT} & Unidad del árbol del Vicerrectorado \\ \hline
+\textbf{edificio\_\allowbreak{}id (FK)} & \mbox{INT} & Edificio que la contiene (asignado por trigger) \\ \hline
+\textbf{funcion / tramites / indicaciones} & \mbox{TEXT} & Información para el visitante \\ \hline
+\textbf{responsable / cargo\_\allowbreak{}responsable} & \mbox{TEXT} & Encargado de la oficina \\ \hline
+\textbf{horario / telefono / email / web / foto} & \mbox{TEXT} & Contacto y fotografía \\ \hline
+\textbf{\mbox{piso}} & \mbox{TEXT} & Piso o ambiente \\ \hline
+\textbf{\mbox{precision\_m}} & \mbox{NUMERIC(5,1)} & Precisión estimada de la posición \\ \hline
+\textbf{metodo\_\allowbreak{}captura / fecha\_\allowbreak{}captura} & TEXT / DATE & Fuente y fecha del levantamiento \\ \hline
+\textbf{\mbox{geom}} & GEOMETRY(\allowbreak{}POINT,\allowbreak{}4326) & Ubicación de la oficina \\ \hline
 \end{longtable}
 
 \medskip
 
 \noindent\textbf{Tabla 7. Tabla “punto”:}\par\nopagebreak
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep\relax}|}\hline
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
 \rowcolor[HTML]{E8E8E8} \textbf{Campo} & \textbf{Tipo} & \textbf{Descripción} \\ \hline\endhead
-\textbf{id (PK)} & SERIAL & Identificador \\ \hline
-\textbf{tipo} & TEXT & entrada / extintor / servicio \\ \hline
-\textbf{subtipo} & TEXT & Ventanilla, baño, comedor, salida de emergencia… \\ \hline
-\textbf{nombre} & TEXT & Nombre \\ \hline
-\textbf{descripcion} & TEXT & Horario u observación \\ \hline
-\textbf{edificio\_id (FK)} & INT & Edificio asignado por trigger \\ \hline
+\textbf{id (PK)} & \mbox{SERIAL} & Identificador \\ \hline
+\textbf{\mbox{tipo}} & \mbox{TEXT} & entrada / extintor / servicio \\ \hline
+\textbf{\mbox{subtipo}} & \mbox{TEXT} & Ventanilla, baño, comedor, salida de emergencia… \\ \hline
+\textbf{\mbox{nombre}} & \mbox{TEXT} & \mbox{Nombre} \\ \hline
+\textbf{\mbox{descripcion}} & \mbox{TEXT} & Horario u observación \\ \hline
+\textbf{edificio\_\allowbreak{}id (FK)} & \mbox{INT} & Edificio asignado por trigger \\ \hline
 \textbf{fuente / fecha} & TEXT / DATE & Origen y fecha \\ \hline
-\textbf{geom} & GEOMETRY(POINT,4326) & Ubicación \\ \hline
+\textbf{\mbox{geom}} & GEOMETRY(\allowbreak{}POINT,\allowbreak{}4326) & \mbox{Ubicación} \\ \hline
 \end{longtable}
 
 \medskip
 
+\Needspace{7\baselineskip}
 \section*{4.5. Script}
 \addcontentsline{toc}{section}{4.5. Script}
 
@@ -950,20 +956,21 @@ CREATE TRIGGER t_edif BEFORE INSERT OR UPDATE OF geom ON punto   FOR EACH ROW EX
 \chapter*{Capítulo 5: Implementación}
 \addcontentsline{toc}{chapter}{Capítulo 5: Implementación}
 
+\Needspace{7\baselineskip}
 \section*{5.1. Configuración del Entorno}
 \addcontentsline{toc}{section}{5.1. Configuración del Entorno}
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.399\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.601\linewidth-2\tabcolsep\relax}|}\hline
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.399\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.601\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
 \rowcolor[HTML]{4F81BD} \textcolor[HTML]{FFFFFF}{\textbf{Componente}} & \textcolor[HTML]{FFFFFF}{\textbf{Versión / detalle}} \\ \hline\endhead
-\textbf{PostgreSQL + PostGIS} & 16 + 3.4 (imagen postgis/postgis:16-3.4) \\ \hline
-\textbf{Python} & 3.12 \\ \hline
+\textbf{PostgreSQL + PostGIS} & 16 + 3.4 (imagen postgis/\allowbreak{}postgis:16-3.4) \\ \hline
+\textbf{\mbox{Python}} & \mbox{3.12} \\ \hline
 \textbf{FastAPI / Uvicorn} & 0.115.6 / 0.32.1 \\ \hline
-\textbf{psycopg} & 3.2.3 \\ \hline
-\textbf{pyshp} & 2.3.1 (exportación Shapefile) \\ \hline
-\textbf{Leaflet} & 1.9.4 \\ \hline
+\textbf{\mbox{psycopg}} & \mbox{3.2.3} \\ \hline
+\textbf{\mbox{pyshp}} & 2.3.1 (exportación Shapefile) \\ \hline
+\textbf{\mbox{Leaflet}} & \mbox{1.9.4} \\ \hline
 \textbf{Docker / Docker Compose} & Versión estable más reciente \\ \hline
 \textbf{Hosting público} & GitHub Pages (sitio estático) \\ \hline
-\textbf{Repositorio} & github.com/Gris999/sig-vicerrectorado \\ \hline
+\textbf{\mbox{Repositorio}} & github.com/\allowbreak{}Gris999/\allowbreak{}sig-vicerrectorado \\ \hline
 \end{longtable}
 
 \medskip
@@ -1016,15 +1023,17 @@ volumes:
 El script scripts/publicar\_estatico.py consulta la API local, exporta cada capa a GeoJSON y genera las descargas CSV, GeoJSON y Shapefile en la carpeta site/. Esa carpeta se publica en la rama gh-pages del repositorio. En la versión publicada, el módulo estatico.js intercepta las llamadas a /api/ y resuelve en el navegador la búsqueda sin tildes, el vecino más cercano, la búsqueda por radio, la distancia y el punto dentro del polígono (distancia haversine y prueba par-impar), con los mismos resultados que PostGIS. La versión pública es de solo lectura.
 
 
-\textbf{Dirección de la aplicación: }https://gris999.github.io/sig-vicerrectorado/
+\textbf{Dirección de la aplicación: }\url{https://gris999.github.io/sig-vicerrectorado/}
 
 
+\Needspace{7\baselineskip}
 \section*{5.2. Implementación de la Base de Datos Espacial}
 \addcontentsline{toc}{section}{5.2. Implementación de la Base de Datos Espacial}
 
 La base de datos espacial se implementa sobre PostgreSQL con la extensión PostGIS habilitada, utilizando el sistema de referencia SRID 4326 (WGS 84) en todas las columnas geográficas, por ser el estándar exigido en el proyecto y el que utilizan los GPS y OpenStreetMap. Las superficies y longitudes se calculan en metros reales convirtiendo la geometría a geography.
 
 
+\Needspace{7\baselineskip}
 \subsection*{Habilitación de la extensión espacial}
 \addcontentsline{toc}{subsection}{Habilitación de la extensión espacial}
 
@@ -1033,6 +1042,7 @@ CREATE EXTENSION IF NOT EXISTS postgis;
 CREATE EXTENSION IF NOT EXISTS unaccent;  -- búsquedas sin importar tildes
 \end{Verbatim}
 
+\Needspace{7\baselineskip}
 \subsection*{Índices espaciales (GIST)}
 \addcontentsline{toc}{subsection}{Índices espaciales (GIST)}
 
@@ -1047,6 +1057,7 @@ CREATE INDEX ON oficina  USING GIST (geom);
 CREATE INDEX ON punto    USING GIST (geom);
 \end{Verbatim}
 
+\Needspace{7\baselineskip}
 \subsection*{Carga de capas desde OpenStreetMap}
 \addcontentsline{toc}{subsection}{Carga de capas desde OpenStreetMap}
 
@@ -1058,15 +1069,7 @@ DELETE FROM via v WHERE NOT EXISTS (
   SELECT 1 FROM zona c WHERE c.tipo = 'campus' AND ST_Intersects(c.geom, v.geom));
 \end{Verbatim}
 
-\subsection*{Cálculo automático de superficies y longitudes}
-\addcontentsline{toc}{subsection}{Cálculo automático de superficies y longitudes}
-
-\begin{Verbatim}[fontsize=\scriptsize,frame=single,breaklines=true,breakanywhere=true]
-CREATE FUNCTION calc_area() RETURNS trigger AS $$
-BEGIN NEW.area_m2 := round(ST_Area(NEW.geom::geography)::numeric, 2); RETURN NEW; END $$ LANGUAGE plpgsql;
-CREATE TRIGGER t_area BEFORE INSERT OR UPDATE OF geom ON edificio FOR EACH ROW EXECUTE FUNCTION calc_area();
-\end{Verbatim}
-
+\Needspace{7\baselineskip}
 \subsection*{Consulta espacial: punto dentro del polígono}
 \addcontentsline{toc}{subsection}{Consulta espacial: punto dentro del polígono}
 
@@ -1080,16 +1083,18 @@ JOIN edificio b ON ST_Contains(b.geom, o.geom)
 WHERE b.id = :edificio_id;
 \end{Verbatim}
 
+\Needspace{7\baselineskip}
 \section*{5.3. Lógica de Búsqueda y Consultas Espaciales (Algoritmo Principal)}
 \addcontentsline{toc}{section}{5.3. Lógica de Búsqueda y Consultas Espaciales (Algoritmo Principal)}
 
 El algoritmo principal responde a la pregunta del visitante "¿dónde queda?" en dos niveles: primero una búsqueda alfanumérica tolerante a tildes y ordenada por relevancia, y luego consultas espaciales sobre la ubicación de las oficinas encontradas.
 
 
+\Needspace{7\baselineskip}
 \subsection*{Parámetros del algoritmo}
 \addcontentsline{toc}{subsection}{Parámetros del algoritmo}
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.255\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.446\linewidth-2\tabcolsep\relax}|}\hline
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.255\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.446\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
 \rowcolor[HTML]{4F81BD} \textcolor[HTML]{FFFFFF}{\textbf{Parámetro}} & \textcolor[HTML]{FFFFFF}{\textbf{Valor por defecto}} & \textcolor[HTML]{FFFFFF}{\textbf{Justificación}} \\ \hline\endhead
 \textbf{Longitud mínima para sugerir} & 2 caracteres & Evita sugerencias irrelevantes con una sola letra \\ \hline
 \textbf{Normalización del texto} & unaccent + ILIKE & "titulo" y "título" devuelven lo mismo \\ \hline
@@ -1101,6 +1106,7 @@ El algoritmo principal responde a la pregunta del visitante "¿dónde queda?" en
 
 \medskip
 
+\Needspace{7\baselineskip}
 \subsection*{Flujo del algoritmo}
 \addcontentsline{toc}{subsection}{Flujo del algoritmo}
 
@@ -1113,6 +1119,7 @@ El algoritmo principal responde a la pregunta del visitante "¿dónde queda?" en
   \item Para la búsqueda por radio se filtra con ST\_DWithin sobre geography y se ordena por distancia.
 \end{enumerate}
 
+\Needspace{7\baselineskip}
 \subsection*{Implementación (Python / FastAPI)}
 \addcontentsline{toc}{subsection}{Implementación (Python / FastAPI)}
 
@@ -1137,42 +1144,6 @@ def radio(lat: float, lon: float, metros: float = Query(200, gt=0, le=5000)):
 
 El operador <{}-> aprovecha el índice GIST para ordenar por cercanía sin recorrer toda la tabla, y la conversión a geography garantiza que las distancias se expresen en metros reales sobre el elipsoide WGS 84.
 
-
-\clearpage
-
-\chapter*{Capítulo 6: Pruebas}
-\addcontentsline{toc}{chapter}{Capítulo 6: Pruebas}
-
-Este capítulo sigue la estructura de casos de prueba de ISO/IEC/IEEE 29119. Las pruebas realizadas hasta ahora son manuales; el repositorio todavía no tiene pruebas automatizadas ni integración continua (no existe carpeta tests/ ni flujo de CI), lo que se declara como pendiente.
-
-
-\section*{6.1. Pruebas manuales realizadas}
-\addcontentsline{toc}{section}{6.1. Pruebas manuales realizadas}
-
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.100\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.122\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.288\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.321\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.169\linewidth-2\tabcolsep\relax}|}\hline
-\rowcolor[HTML]{E8E8E8} \textbf{ID} & \textbf{Caso de uso} & \textbf{Entrada / acción} & \textbf{Resultado esperado} & \textbf{Resultado} \\ \hline\endhead
-\textbf{PR-01} & CU01 & Buscar "título" en Safari de iPhone (simulador iOS) & Lista con Títulos en primer lugar y mapa encuadrado & Correcto \\ \hline
-\textbf{PR-02} & CU02 & Abrir la ficha de Registro y Trámites en iPhone & Ficha con foto, trámites y "Ten en cuenta" & Correcto \\ \hline
-\textbf{PR-03} & CU02 & Abrir la misma ficha en Chrome para Android (emulación) & Ficha con foto legible en pantalla táctil & Correcto \\ \hline
-\textbf{PR-04} & CU01-CU08 & Navegar portada, mapa y ficha en computadora (1440×900) & Pantallas sin errores & Correcto \\ \hline
-\textbf{PR-05} & CU08 & Descargar una capa en Shapefile & ZIP con .shp, .dbf y .prj en WGS 84; textos UTF-8 completos & Correcto \\ \hline
-\end{longtable}
-
-\medskip
-
-\section*{6.2. Pruebas automatizadas propuestas}
-\addcontentsline{toc}{section}{6.2. Pruebas automatizadas propuestas}
-
-«propuesto»: con pytest y httpx contra una base PostGIS de prueba, al menos una prueba por requisito funcional, por ejemplo:
-
-
-\begin{itemize}
-  \item \textbf{RF-01 (CU01): }GET /api/oficinas?texto=titulo devuelve "Títulos" primero, con y sin tilde.
-  \item \textbf{RF-04 (CU04): }GET /api/cercana con las coordenadas de Registro y Trámites devuelve VR1-009 a 0 m.
-  \item \textbf{RF-14 (CU06): }POST /api/puntos sin token responde 401; con token inserta y asigna el edificio.
-  \item \textbf{RF-15 (CU07): }PATCH /api/oficinas/\{id\} con un campo no editable responde 422.
-  \item \textbf{RF-17 (CU08): }GET /api/export/oficinas.zip contiene .shp, .dbf y .prj.
-\end{itemize}
 
 \clearpage
 
@@ -1209,34 +1180,34 @@ En conjunto, los resultados confirman que la tecnología SIG constituye un aport
 \chapter*{Bibliografía}
 \addcontentsline{toc}{chapter}{Bibliografía}
 
-PostGIS — Manual oficial de la extensión espacial para PostgreSQL. \textcolor[HTML]{1155CC}{https://postgis.net/documentation/}
+PostGIS — Manual oficial de la extensión espacial para PostgreSQL. \textcolor[HTML]{1155CC}{\url{https://postgis.net/documentation/}}
 
 
-PostgreSQL — Documentación oficial. \textcolor[HTML]{1155CC}{https://www.postgresql.org/docs/}
+PostgreSQL — Documentación oficial. \textcolor[HTML]{1155CC}{\url{https://www.postgresql.org/docs/}}
 
 
-FastAPI — Documentación oficial del framework. \textcolor[HTML]{1155CC}{https://fastapi.tiangolo.com/}
+FastAPI — Documentación oficial del framework. \textcolor[HTML]{1155CC}{\url{https://fastapi.tiangolo.com/}}
 
 
-Leaflet — Documentación de la librería de mapas interactivos. \textcolor[HTML]{1155CC}{https://leafletjs.com/reference.html}
+Leaflet — Documentación de la librería de mapas interactivos. \textcolor[HTML]{1155CC}{\url{https://leafletjs.com/reference.html}}
 
 
-OpenStreetMap — Datos cartográficos abiertos (© OpenStreetMap contributors, ODbL). \textcolor[HTML]{1155CC}{https://www.openstreetmap.org/copyright}
+OpenStreetMap — Datos cartográficos abiertos (© OpenStreetMap contributors, ODbL). \textcolor[HTML]{1155CC}{\url{https://www.openstreetmap.org/copyright}}
 
 
-Overpass API — Consulta de datos de OpenStreetMap. \textcolor[HTML]{1155CC}{https://wiki.openstreetmap.org/wiki/Overpass\_API}
+Overpass API — Consulta de datos de OpenStreetMap. \textcolor[HTML]{1155CC}{\url{https://wiki.openstreetmap.org/wiki/Overpass_API}}
 
 
-IETF — RFC 7946, The GeoJSON Format. \textcolor[HTML]{1155CC}{https://datatracker.ietf.org/doc/html/rfc7946}
+IETF — RFC 7946, The GeoJSON Format. \textcolor[HTML]{1155CC}{\url{https://datatracker.ietf.org/doc/html/rfc7946}}
 
 
-UAGRM — Unidades administrativas del Vicerrectorado. \textcolor[HTML]{1155CC}{https://www.uagrm.edu.bo/unidades-administrativas}
+UAGRM — Unidades administrativas del Vicerrectorado. \textcolor[HTML]{1155CC}{\url{https://www.uagrm.edu.bo/unidades-administrativas}}
 
 
-GitHub Pages — Documentación oficial. \textcolor[HTML]{1155CC}{https://docs.github.com/pages}
+GitHub Pages — Documentación oficial. \textcolor[HTML]{1155CC}{\url{https://docs.github.com/pages}}
 
 
-PlantUML — Lenguaje para diagramas UML. \textcolor[HTML]{1155CC}{https://plantuml.com/}
+Sparx Systems — Enterprise Architect (diagramas UML). \textcolor[HTML]{1155CC}{\url{https://sparxsystems.com/products/ea/}}
 
 
 \clearpage
@@ -1244,58 +1215,33 @@ PlantUML — Lenguaje para diagramas UML. \textcolor[HTML]{1155CC}{https://plant
 \chapter*{Anexos}
 \addcontentsline{toc}{chapter}{Anexos}
 
+\Needspace{7\baselineskip}
 \section*{Anexo A. Ubicación de las oficinas (WGS 84)}
 \addcontentsline{toc}{section}{Anexo A. Ubicación de las oficinas (WGS 84)}
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.122\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.366\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.224\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.144\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.144\linewidth-2\tabcolsep\relax}|}\hline
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.127\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.332\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.230\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.155\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.155\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
 \rowcolor[HTML]{E8E8E8} \textbf{Código} & \textbf{Oficina} & \textbf{Dónde} & \textbf{Latitud} & \textbf{Longitud} \\ \hline\endhead
-\textbf{VR1-001} & Vicerrectorado & Edificio Roma, C. Venezuela 40 & -17.778305 & -63.191454 \\ \hline
-\textbf{VR1-002} & Dpto. de Educación a Distancia y Tecnología Educativa (DEDTE) & Módulo 144 & -17.779076 & -63.190657 \\ \hline
-\textbf{VR1-003} & Dirección General de Posgrado & Av. Irala N.º 565, 5.º piso & -17.792683 & -63.181935 \\ \hline
-\textbf{VR1-004} & Dirección Universitaria de Bienestar Social (DUBS) & Edificio DUBS & -17.775969 & -63.198756 \\ \hline
-\textbf{VR1-005} & Dirección de Calidad Académica y Acreditación (DICAA) & Junto al Vicerrectorado & -17.778224 & -63.191491 \\ \hline
-\textbf{VR1-006} & Admisión Estudiantil & Módulo PAB/PSA & -17.776818 & -63.190649 \\ \hline
-\textbf{VR1-007} & Escalafón Docente & Módulo 152 & -17.777718 & -63.191632 \\ \hline
-\textbf{VR1-008} & Evaluación y Acreditación & Av. 26 de Febrero & -17.774571 & -63.192526 \\ \hline
-\textbf{VR1-009} & Registro y Trámites & Ventanillas 01 a 12 & -17.777556 & -63.190528 \\ \hline
-\textbf{VR1-010} & Títulos & Ventanillas de Registro y Trámites & -17.777556 & -63.190528 \\ \hline
-\textbf{VR1-011} & Dirección de Investigación, Ciencia, Innovación y Tecnología (DICIT) & Postgrado Humanidades & -17.776173 & -63.190856 \\ \hline
-\textbf{VR1-012} & Orientación Vocacional & Av. Santa Cruz \#162, 2.º piso & -17.777786 & -63.165458 \\ \hline
-\textbf{VR1-013} & Dirección General de Posgrado · Certificaciones & Pabellón 126, Aula 4 & -17.778009 & -63.191062 \\ \hline
+\textbf{\mbox{VR1-001}} & Vicerrectorado & Edificio Roma, C. Venezuela 40 & \mbox{-17.778305} & \mbox{-63.191454} \\ \hline
+\textbf{\mbox{VR1-002}} & Dpto. de Educación a Distancia y Tecnología Educativa (DEDTE) & Módulo 144 & \mbox{-17.779076} & \mbox{-63.190657} \\ \hline
+\textbf{\mbox{VR1-003}} & Dirección General de Posgrado & Av. Irala N.º 565, 5.º piso & \mbox{-17.792683} & \mbox{-63.181935} \\ \hline
+\textbf{\mbox{VR1-004}} & Dirección Universitaria de Bienestar Social (DUBS) & Edificio DUBS & \mbox{-17.775969} & \mbox{-63.198756} \\ \hline
+\textbf{\mbox{VR1-005}} & Dirección de Calidad Académica y Acreditación (DICAA) & Junto al Vicerrectorado & \mbox{-17.778224} & \mbox{-63.191491} \\ \hline
+\textbf{\mbox{VR1-006}} & Admisión Estudiantil & Módulo PAB/\allowbreak{}PSA & \mbox{-17.776818} & \mbox{-63.190649} \\ \hline
+\textbf{\mbox{VR1-007}} & Escalafón Docente & Módulo 152 & \mbox{-17.777718} & \mbox{-63.191632} \\ \hline
+\textbf{\mbox{VR1-008}} & Evaluación y Acreditación & Av. 26 de Febrero & \mbox{-17.774571} & \mbox{-63.192526} \\ \hline
+\textbf{\mbox{VR1-009}} & Registro y Trámites & Ventanillas 01 a 12 & \mbox{-17.777556} & \mbox{-63.190528} \\ \hline
+\textbf{\mbox{VR1-010}} & \mbox{Títulos} & Ventanillas de Registro y Trámites & \mbox{-17.777556} & \mbox{-63.190528} \\ \hline
+\textbf{\mbox{VR1-011}} & Dirección de Investigación, Ciencia, Innovación y Tecnología (DICIT) & Postgrado Humanidades & \mbox{-17.776173} & \mbox{-63.190856} \\ \hline
+\textbf{\mbox{VR1-012}} & Orientación Vocacional & Av. Santa Cruz \#162, 2.º piso & \mbox{-17.777786} & \mbox{-63.165458} \\ \hline
+\textbf{\mbox{VR1-013}} & Dirección General de Posgrado · Certificaciones & Pabellón 126, Aula 4 & \mbox{-17.778009} & \mbox{-63.191062} \\ \hline
 \end{longtable}
 
 \medskip
 
+\Needspace{7\baselineskip}
 \section*{Anexo B. Prueba en Android}
 \addcontentsline{toc}{section}{Anexo B. Prueba en Android}
 
-\begin{figure}[H]\centering\includegraphics[width=0.43\linewidth,height=0.8\textheight,keepaspectratio]{img/40.jpg}\caption*{\small\itshape Figura 22. Ficha de Registro y Trámites en Chrome para Android}\end{figure}
-
-\section*{Anexo C. Calidad del código (ISO/IEC 25010)}
-\addcontentsline{toc}{section}{Anexo C. Calidad del código (ISO/IEC 25010)}
-
-Cada factor se evalúa con evidencia del repositorio. Donde no se cumple, se indica y se propone cómo cumplirlo.
-
-
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.166\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.377\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.280\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.177\linewidth-2\tabcolsep\relax}|}\hline
-\rowcolor[HTML]{E8E8E8} \textbf{Factor} & \textbf{Qué se hizo en el código} & \textbf{Evidencia} & \textbf{Estado} \\ \hline\endhead
-\textbf{Correcto} & Validación en el backend: rangos de coordenadas, Literal y límites en parámetros, modelos Pydantic, lista blanca EDITABLES & api/main.py:47-50, 112-183, 255-274 & Parcial: sin pruebas automatizadas por RF (ver 6.2) \\ \hline
-\textbf{Eficiente} & Índices GIST en todas las geometrías; KNN con <{}-> usa el índice; ficha en una sola consulta con JOIN (sin N+1); versión pública estática en CDN & db/01\_esquema.sql:100-104; api/main.py:72-75, 119-124 & Parcial: sin paginación ni medición de p95 \\ \hline
-\textbf{Fiable} & Healthcheck de la base; errores con HTTPException \{detail\}; respaldo de geolocalización al centro del mapa & docker-compose.yml:12-15; api/main.py:49,56; web/app.js:273 & Parcial: sin healthcheck en api ni reintentos \\ \hline
-\textbf{Fácil de usar} & Estado vacío "Sin resultados" con sugerencias; diseño adaptable probado en iPhone y Android & web/app.js:247; PR-01 a PR-03 & Parcial: WCAG 2.1 AA no auditado \\ \hline
-\textbf{Mantenible} & Funciones cortas (29 en main.py); documentación OpenAPI automática de FastAPI (/docs); README; Conventional Commits & api/main.py; README.md; git log & Parcial: sin linter configurado ni cobertura \\ \hline
-\textbf{Seguro e íntegro} & ADMIN\_TOKEN en variable de entorno; .env fuera del repositorio; comparación en tiempo constante; consultas parametrizadas; escape HTML contra XSS & docker-compose.yml:20; .gitignore:4; api/main.py:55; web/app.js:141 & Parcial: contraseña de la base "sig" fija en docker-compose.yml:5-6; sin rate limiting \\ \hline
-\textbf{Portable} & Todo se levanta con docker compose up; versiones fijas en requirements y en las imágenes & docker-compose.yml; api/requirements.txt; api/Dockerfile:1 & Cumple \\ \hline
-\textbf{Compatibilidad} & GeoJSON (RFC 7946), Shapefile y CSV; JSON en toda la API & api/main.py:237-252 & Parcial: la API no está versionada (/api en vez de /api/v1) \\ \hline
-\end{longtable}
-
-\section*{Anexo D. Enlaces del proyecto}
-\addcontentsline{toc}{section}{Anexo D. Enlaces del proyecto}
-
-\begin{itemize}
-  \item \textbf{Aplicación publicada: }https://gris999.github.io/sig-vicerrectorado/
-  \item \textbf{Repositorio: }https://github.com/Gris999/sig-vicerrectorado
-  \item \textbf{Levantamiento de campo: }data/campo/2026-12-03-registro-tramites.md (repositorio)
-\end{itemize}
+\begin{figure}[H]\centering\includegraphics[width=0.43\linewidth,height=0.8\textheight,keepaspectratio]{img/40.jpg}\caption*{\small\itshape Figura 21. Ficha de Registro y Trámites en Chrome para Android}\end{figure}
 
 \end{document}

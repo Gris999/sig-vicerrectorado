@@ -379,10 +379,14 @@ End Function
 Sub Life(clave, ruta, nombre, tipo, col, alto)
   On Error Resume Next
   If tipo = "Actor" Then
-    Obj gD, clave, 40 + col * 210, 40, 40, 70
+    Dim nk
+    nk = "act" & gIdd & clave
+    Elem nk, "Diseño|Lógica|" & UCase(Replace(gIdd, "sq", "CU0")), "Actor", dEl(clave).Name, "", "", ""
+    Set dEl(clave) = dEl(nk)
+    Obj gD, clave, 150 + col * 210, 40, 40, 70
   Else
     Elem clave, ruta, "Sequence", nombre, "", "", ""
-    Obj gD, clave, 10 + col * 210, 40, 160, alto
+    Obj gD, clave, 110 + col * 210, 40, 160, alto
   End If
 End Sub
 Sub Msg(de, a, texto, ret)
@@ -409,25 +413,31 @@ Sub Fragmento(clave, ruta, tipo, guardas, m1, m2, corte, c1, c2)
   Set e = dEl(clave)
   e.Subtype = tipo
   e.Update
-  t = YM(m1) - 30
-  b = YM(m2) + 20
+  t = YM(m1) - 16
+  b = YM(m2) + 22
   g = Split(guardas, "|")
   Set pa = e.Partitions.AddNew(CStr(g(0)), "")
   If UBound(g) > 0 Then
-    pa.Size = YM(corte) - 16 - t
+    pa.Size = YM(corte) - 12 - t
     e.Partitions.Refresh
     Set pa = e.Partitions.AddNew(CStr(g(1)), "")
-    pa.Size = b - (YM(corte) - 16)
+    pa.Size = b - (YM(corte) - 12)
   Else
     pa.Size = b - t
   End If
-  e.Notes = "rect:" & (c1 * 210 + 15) & "," & t & "," & (c2 * 210 + 180) & "," & b & ";" & gIdd
+  Dim x1, x2
+  x1 = 15
+  If c1 > 0 Then x1 = c1 * 210 + 115
+  x2 = c2 * 210 + 280
+  e.Notes = "rect:" & x1 & "," & t & "," & x2 & "," & b & ";" & gIdd
   e.Update
-  Obj gD, clave, c1 * 210 + 15, t, (c2 - c1) * 210 + 165, b - t
+  Obj gD, clave, x1, t, x2 - x1, b - t
   Chk "Frag " & clave
 End Sub
 Function SeqDia(idd, titulo)
   Set gD = Dia("Diseño|Lógica|" & idd, titulo, "Sequence")
+  gD.ExtendedStyle = "HideParents=1;"
+  gD.Update
   gIdd = "sq" & CInt(Right(idd, 2))
   gN = 0
   Set SeqDia = gD
@@ -714,14 +724,14 @@ Msg "s2b", "s2c", "ORDER BY geom <-> oficina LIMIT 1 (por tipo)", False
 Msg "s2c", "s2b", "entrada, baño, extintor", True
 Msg "s2b", "s2a", "servicios", True
 Msg "s2a", "s2a", "mostrar ''Ten en cuenta''", False
-Fragmento "f2", R0 & "|CU02", 1, "indicaciones no vacías", 10, 10, 0, 1, 1
+Fragmento "f2", R0 & "|CU02", 1, "indicaciones no vacías", 10, 10, 0, 0, 1
 Fin gD, "sq2"
 ' CU03
 Elem "s3x", R0 & "|CU03", "Sequence", ":Google Maps", "", "", ""
 SeqDia "CU03", "Secuencia CU03: Obtener ruta a pie"
 Life "V", "", "", "Actor", 0, 0
 Life "s3a", R0 & "|CU03", ":IU_Ficha", "", 1, 420
-Obj gD, "s3x", 430, 40, 160, 420
+Obj gD, "s3x", 530, 40, 160, 420
 Msg "V", "s3a", "pulsar ''Cómo llegar''", False
 Msg "s3a", "s3a", "url = /maps/dir/?destination=lat,lon&travelmode=walking", False
 Msg "s3a", "s3x", "abrir(url) HTTPS", False
@@ -735,7 +745,7 @@ Elem "s4g", R0 & "|CU04", "Sequence", ":Geolocalización (navegador)", "", "", "
 SeqDia "CU04", "Secuencia CU04: Encontrar la oficina más cercana"
 Life "V", "", "", "Actor", 0, 0
 Life "s4a", R0 & "|CU04", ":IU_Mapa", "", 1, 560
-Obj gD, "s4g", 430, 40, 160, 560
+Obj gD, "s4g", 530, 40, 160, 560
 Life "s4b", R0 & "|CU04", ":CtrlConsultaEspacial", "", 3, 560
 Life "s4c", R0 & "|CU04", ":PostgreSQL", "", 4, 560
 Msg "V", "s4a", "Buscar más cercana", False
@@ -747,7 +757,7 @@ Msg "s4b", "s4c", "ORDER BY geom <-> punto LIMIT 3; ST_Distance(geography)", Fal
 Msg "s4c", "s4b", "3 oficinas + distancia_m", True
 Msg "s4b", "s4a", "FeatureCollection", True
 Msg "s4a", "V", "lista con metros y minutos a pie", True
-Fragmento "f4", R0 & "|CU04", 0, "permiso concedido|sin permiso o error", 3, 4, 4, 1, 2
+Fragmento "f4", R0 & "|CU04", 0, "permiso concedido|sin permiso o error", 3, 4, 4, 0, 2
 Fin gD, "sq4"
 ' CU05
 SeqDia "CU05", "Secuencia CU05: Consultar elementos en un radio o edificio"
@@ -775,7 +785,7 @@ Life "s6b", R0 & "|CU06", ":CtrlEdicion", "", 2, 600
 Life "s6c", R0 & "|CU06", ":PostgreSQL", "", 3, 600
 Msg "A", "s6a", "ingresar token", False
 Msg "s6a", "s6b", "GET /api/admin/check (X-Admin-Token)", False
-Msg "s6b", "s6b", "secrets.compare_digest(token)", False
+Msg "s6b", "s6a", "token verificado (secrets.compare_digest)", True
 Msg "A", "s6a", "marcar en el mapa + atributos", False
 Msg "s6a", "s6b", "POST /api/puntos {tipo, lat, lon}", False
 Msg "s6b", "s6c", "INSERT punto (trigger asignar_edificio)", False
@@ -791,13 +801,12 @@ Life "s7a", R0 & "|CU07", ":IU_Edicion", "", 1, 520
 Life "s7b", R0 & "|CU07", ":CtrlEdicion", "", 2, 520
 Life "s7c", R0 & "|CU07", ":PostgreSQL", "", 3, 520
 Msg "A", "s7a", "modificar campos y Guardar", False
-Msg "s7a", "s7b", "PATCH /api/oficinas/{id} {cambios}", False
-Msg "s7b", "s7b", "filtrar contra EDITABLES", False
+Msg "s7a", "s7b", "PATCH /api/oficinas/{id} {cambios} (filtra EDITABLES)", False
 Msg "s7b", "s7c", "UPDATE oficina SET ... WHERE id=%s", False
 Msg "s7c", "s7b", "ok", True
 Msg "s7b", "s7a", "ficha actualizada", True
 Msg "s7b", "s7a", "422 Campos editables", True
-Fragmento "f7", R0 & "|CU07", 0, "hay campos editables|ningún campo editable", 4, 7, 7, 0, 3
+Fragmento "f7", R0 & "|CU07", 0, "hay campos editables|ningún campo editable", 3, 6, 6, 0, 3
 Fin gD, "sq7"
 ' CU08
 Elem "s8x", R0 & "|CU08", "Sequence", ":ExportadorShapefile", "", "", ""
@@ -805,7 +814,7 @@ SeqDia "CU08", "Secuencia CU08: Tabla de infraestructura y exportación"
 Life "A", "", "", "Actor", 0, 0
 Life "s8a", R0 & "|CU08", ":IU_Datos", "", 1, 600
 Life "s8b", R0 & "|CU08", ":CtrlExportacion", "", 2, 600
-Obj gD, "s8x", 640, 40, 160, 600
+Obj gD, "s8x", 740, 40, 160, 600
 Life "s8c", R0 & "|CU08", ":PostgreSQL", "", 4, 600
 Msg "A", "s8a", "abrir pestaña Datos", False
 Msg "s8a", "s8b", "GET /api/infraestructura", False

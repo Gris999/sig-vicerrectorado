@@ -275,7 +275,7 @@ add(H1('Capítulo 1: Definición del Problema'),
     ['Datos base: ', 'OpenStreetMap (teselas y extracción de módulos, vías y áreas mediante la API Overpass).'],
     ['Exportación: ', 'pyshp para generar Shapefile (.shp, .dbf, .prj) compatibles con ArcMap y QGIS.'],
     ['Contenedores y publicación: ', 'Docker Compose para el entorno con servidor y GitHub Pages para la versión pública.'],
-    ['Modelado: ', 'PlantUML para los diagramas UML.']]),
+    ['Modelado: ', 'Enterprise Architect 17 para los diagramas UML.']]),
   H3('1.6.2. Hardware'),
   vinetas(['Computadoras para el desarrollo, la administración de la base de datos y la digitalización.',
     'Celulares con GPS para el levantamiento de campo y para las pruebas en Android e iOS.',
@@ -357,7 +357,7 @@ add(H1('Capítulo 2: Captura de Requisitos'),
   salto());
 
 // Capítulo 3
-let nf = 2; const F = s => `Figura ${++nf}. ${s}`;
+let nf = 1; const F = s => `Figura ${++nf}. ${s}`;
 const PKN = ['Consultas geográficas', 'Información de oficinas', 'Gestión de datos espaciales', 'Reportes y exportación'];
 const CUNOM = CU.map(c => c.nombre);
 add(H1('Capítulo 3: Análisis'),
@@ -437,8 +437,6 @@ add(H1('Capítulo 5: Implementación'),
   H3('Carga de capas desde OpenStreetMap'),
   P('El script scripts/osm_a_sql.py convierte la respuesta de la API Overpass en sentencias INSERT: cada módulo se carga como polígono en edificio; senderos, vías internas y escaleras como líneas en via; canchas, jardines, parqueos y el límite del campus como polígonos en zona; y entradas y servicios como puntos. Solo se conservan los elementos que intersectan el campus de la UAGRM:'),
   ...codigo("DELETE FROM via v WHERE NOT EXISTS (\n  SELECT 1 FROM zona c WHERE c.tipo = 'campus' AND ST_Intersects(c.geom, v.geom));"),
-  H3('Cálculo automático de superficies y longitudes'),
-  ...codigo('CREATE FUNCTION calc_area() RETURNS trigger AS $$\nBEGIN NEW.area_m2 := round(ST_Area(NEW.geom::geography)::numeric, 2); RETURN NEW; END $$ LANGUAGE plpgsql;\nCREATE TRIGGER t_area BEFORE INSERT OR UPDATE OF geom ON edificio FOR EACH ROW EXECUTE FUNCTION calc_area();'),
   H3('Consulta espacial: punto dentro del polígono'),
   P('Permite responder qué oficinas y puntos de interés hay dentro de un edificio o una zona seleccionada:'),
   ...codigo('SELECT o.codigo, o.nombre\nFROM oficina o\nJOIN edificio b ON ST_Contains(b.geom, o.geom)\nWHERE b.id = :edificio_id;'),
@@ -480,27 +478,6 @@ def radio(lat: float, lon: float, metros: float = Query(200, gt=0, le=5000)):
   P('El operador <-> aprovecha el índice GIST para ordenar por cercanía sin recorrer toda la tabla, y la conversión a geography garantiza que las distancias se expresen en metros reales sobre el elipsoide WGS 84.', { align: AlignmentType.JUSTIFIED }),
   salto());
 
-// Capítulo 6
-add(H1('Capítulo 6: Pruebas'),
-  P('Este capítulo sigue la estructura de casos de prueba de ISO/IEC/IEEE 29119. Las pruebas realizadas hasta ahora son manuales; el repositorio todavía no tiene pruebas automatizadas ni integración continua (no existe carpeta tests/ ni flujo de CI), lo que se declara como pendiente.'),
-  H2('6.1. Pruebas manuales realizadas'),
-  tabla(['ID', 'Caso de uso', 'Entrada / acción', 'Resultado esperado', 'Resultado'], [
-    ['PR-01', 'CU01', 'Buscar "título" en Safari de iPhone (simulador iOS)', 'Lista con Títulos en primer lugar y mapa encuadrado', 'Correcto'],
-    ['PR-02', 'CU02', 'Abrir la ficha de Registro y Trámites en iPhone', 'Ficha con foto, trámites y "Ten en cuenta"', 'Correcto'],
-    ['PR-03', 'CU02', 'Abrir la misma ficha en Chrome para Android (emulación)', 'Ficha con foto legible en pantalla táctil', 'Correcto'],
-    ['PR-04', 'CU01-CU08', 'Navegar portada, mapa y ficha en computadora (1440×900)', 'Pantallas sin errores', 'Correcto'],
-    ['PR-05', 'CU08', 'Descargar una capa en Shapefile', 'ZIP con .shp, .dbf y .prj en WGS 84; textos UTF-8 completos', 'Correcto']], [900, 1100, 2600, 2900, 1526], { primeraNegrita: true }),
-  P('', { after: 80 }),
-  H2('6.2. Pruebas automatizadas propuestas'),
-  P('«propuesto»: con pytest y httpx contra una base PostGIS de prueba, al menos una prueba por requisito funcional, por ejemplo:'),
-  vinetas([['RF-01 (CU01): ', 'GET /api/oficinas?texto=titulo devuelve "Títulos" primero, con y sin tilde.'],
-    ['RF-04 (CU04): ', 'GET /api/cercana con las coordenadas de Registro y Trámites devuelve VR1-009 a 0 m.'],
-    ['RF-14 (CU06): ', 'POST /api/puntos sin token responde 401; con token inserta y asigna el edificio.'],
-    ['RF-15 (CU07): ', 'PATCH /api/oficinas/{id} con un campo no editable responde 422.'],
-    ['RF-17 (CU08): ', 'GET /api/export/oficinas.zip contiene .shp, .dbf y .prj.']]),
-  salto());
-
-// Conclusión, recomendaciones, bibliografía, anexos
 add(H1('Conclusión'),
   P('El desarrollo del presente proyecto permitió diseñar e implementar un Sistema de Información Geográfica que localiza las oficinas administrativas del Vicerrectorado de la UAGRM y ofrece su información alfanumérica y consultas espaciales mediante una aplicación web accesible desde computadoras y celulares, cumpliendo así el objetivo general planteado.'),
   P('En cuanto a los objetivos específicos:'),
@@ -525,29 +502,14 @@ add(H1('Conclusión'),
     ['IETF — RFC 7946, The GeoJSON Format. ', 'https://datatracker.ietf.org/doc/html/rfc7946'],
     ['UAGRM — Unidades administrativas del Vicerrectorado. ', 'https://www.uagrm.edu.bo/unidades-administrativas'],
     ['GitHub Pages — Documentación oficial. ', 'https://docs.github.com/pages'],
-    ['PlantUML — Lenguaje para diagramas UML. ', 'https://plantuml.com/']].map(([a, b]) => P([t(a), t(b, { color: '1155CC' })], { align: AlignmentType.LEFT })),
+    ['Sparx Systems — Enterprise Architect (diagramas UML). ', 'https://sparxsystems.com/products/ea/']].map(([a, b]) => P([t(a), t(b, { color: '1155CC' })], { align: AlignmentType.LEFT })),
   salto(),
   H1('Anexos'),
   H2('Anexo A. Ubicación de las oficinas (WGS 84)'),
-  tabla(['Código', 'Oficina', 'Dónde', 'Latitud', 'Longitud'], OFICINAS, [1100, 3300, 2026, 1300, 1300], { primeraNegrita: true }),
+  tabla(['Código', 'Oficina', 'Dónde', 'Latitud', 'Longitud'], OFICINAS, [1150, 3000, 2076, 1400, 1400], { primeraNegrita: true }),
   P('', { after: 100 }),
   H2('Anexo B. Prueba en Android'),
   ...imagen(CAP('android-ficha.jpg'), 260, F('Ficha de Registro y Trámites en Chrome para Android')),
-    H2('Anexo C. Calidad del código (ISO/IEC 25010)'),
-  P('Cada factor se evalúa con evidencia del repositorio. Donde no se cumple, se indica y se propone cómo cumplirlo.'),
-  tabla(['Factor', 'Qué se hizo en el código', 'Evidencia', 'Estado'], [
-    ['Correcto', 'Validación en el backend: rangos de coordenadas, Literal y límites en parámetros, modelos Pydantic, lista blanca EDITABLES', 'api/main.py:47-50, 112-183, 255-274', 'Parcial: sin pruebas automatizadas por RF (ver 6.2)'],
-    ['Eficiente', 'Índices GIST en todas las geometrías; KNN con <-> usa el índice; ficha en una sola consulta con JOIN (sin N+1); versión pública estática en CDN', 'db/01_esquema.sql:100-104; api/main.py:72-75, 119-124', 'Parcial: sin paginación ni medición de p95'],
-    ['Fiable', 'Healthcheck de la base; errores con HTTPException {detail}; respaldo de geolocalización al centro del mapa', 'docker-compose.yml:12-15; api/main.py:49,56; web/app.js:273', 'Parcial: sin healthcheck en api ni reintentos'],
-    ['Fácil de usar', 'Estado vacío "Sin resultados" con sugerencias; diseño adaptable probado en iPhone y Android', 'web/app.js:247; PR-01 a PR-03', 'Parcial: WCAG 2.1 AA no auditado'],
-    ['Mantenible', 'Funciones cortas (29 en main.py); documentación OpenAPI automática de FastAPI (/docs); README; Conventional Commits', 'api/main.py; README.md; git log', 'Parcial: sin linter configurado ni cobertura'],
-    ['Seguro e íntegro', 'ADMIN_TOKEN en variable de entorno; .env fuera del repositorio; comparación en tiempo constante; consultas parametrizadas; escape HTML contra XSS', 'docker-compose.yml:20; .gitignore:4; api/main.py:55; web/app.js:141', 'Parcial: contraseña de la base "sig" fija en docker-compose.yml:5-6; sin rate limiting'],
-    ['Portable', 'Todo se levanta con docker compose up; versiones fijas en requirements y en las imágenes', 'docker-compose.yml; api/requirements.txt; api/Dockerfile:1', 'Cumple'],
-    ['Compatibilidad', 'GeoJSON (RFC 7946), Shapefile y CSV; JSON en toda la API', 'api/main.py:237-252', 'Parcial: la API no está versionada (/api en vez de /api/v1)']], [1500, 3400, 2526, 1600], { primeraNegrita: true }),
-
-  H2('Anexo D. Enlaces del proyecto'),
-  vinetas([['Aplicación publicada: ', 'https://gris999.github.io/sig-vicerrectorado/'], ['Repositorio: ', 'https://github.com/Gris999/sig-vicerrectorado'],
-    ['Levantamiento de campo: ', 'data/campo/2026-12-03-registro-tramites.md (repositorio)']]),
 );
 
 const doc = new Document({
