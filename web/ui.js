@@ -65,7 +65,7 @@ const resaltar = (txt, q) => {
   const i = sinTilde(txt).indexOf(sinTilde(q));
   return i < 0 ? esc(txt) : esc(txt.slice(0, i)) + '<mark>' + esc(txt.slice(i, i + q.length)) + '</mark>' + esc(txt.slice(i + q.length));
 };
-const emojiPunto = p => p.tipo === 'extintor' ? '🧯' : p.tipo === 'entrada' ? '🚪' : (EMOJI[p.subtipo] || '📍');
+const emojiPunto = p => glifo(iconoDe(p), 14);
 function cerrarSugerencias() { $('sugerencias').hidden = true; $('texto').setAttribute('aria-expanded', 'false'); }
 function sugerir() {
   const q = $('texto').value.trim(), ul = $('sugerencias');
@@ -80,7 +80,7 @@ function sugerir() {
       return s.t === 'o'
         ? `<li role="option" id="sug-${i}" data-i="${i}"><span class="s-ic" style="background:${color('oficina', p.clasificacion)};color:${p.clasificacion === 'DIRECCION' ? '#fff' : '#0a1022'}">${esc(corto(p))}</span>
            <span class="s-t"><b>${resaltar(p.nombre, q)}</b><small>${esc(p.tramites?.split(';')[0] || p.dependencia)}</small></span></li>`
-        : `<li role="option" id="sug-${i}" data-i="${i}"><span class="s-ic" style="background:var(--fondo);font-size:15px">${emojiPunto(p)}</span>
+        : `<li role="option" id="sug-${i}" data-i="${i}"><span class="s-ic" style="background:${colorIcono(p)};color:#fff">${emojiPunto(p)}</span>
            <span class="s-t"><b>${resaltar(p.nombre || p.subtipo, q)}</b><small>Lugar del campus</small></span></li>`;
     }).join('') : '<li class="s-vacio">No encontramos esa oficina. Prueba con "título", "kardex", "becas" o "posgrado".</li>';
     ul.hidden = false;

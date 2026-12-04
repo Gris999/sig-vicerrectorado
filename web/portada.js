@@ -75,3 +75,18 @@ function contar(el, fin) {
   };
   requestAnimationFrame(paso);
 }
+
+// Directorio de oficinas en la portada (como los "lugares" de Google Maps/Citymapper): tocar una abre su ficha en el mapa
+document.addEventListener('datos-listos', () => {
+  const orden = { DESPACHO: 0, ATENCION: 1, DIRECCION: 2 };
+  const vistos = new Set();
+  const fs = OFICINAS.slice().sort((a, b) => (orden[a.properties.clasificacion] ?? 3) - (orden[b.properties.clasificacion] ?? 3) || a.properties.nombre.localeCompare(b.properties.nombre));
+  $('l-oficinas').innerHTML = fs.map(f => {
+    const p = f.properties, c = color('oficina', p.clasificacion);
+    const dir = p.edificio ? '' : (p.metodo_captura?.match(/\((.*?)(,? ?\d+\.º piso)?\)/)?.[1] || '');
+    const donde = [p.edificio && !p.edificio.includes(p.nombre) ? p.edificio : (dir || 'Campus Universitario'), p.piso].filter(Boolean).join(' · ');
+    return `<li><button type="button" data-of="${p.id}"><span class="l-sig" style="--c:${c}">${esc(corto(p))}</span>
+      <span class="l-of"><b>${esc(p.nombre)}</b><small>${esc(donde)}</small></span><span class="l-ir" aria-hidden="true">›</span></button></li>`;
+  }).join('');
+  $('l-oficinas').querySelectorAll('[data-of]').forEach(b => b.onclick = () => { entrarAlMapa(); setTimeout(() => verOficina(+b.dataset.of), SIN_MOV ? 0 : 420); });
+});

@@ -11,19 +11,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather+Sans:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="/static/styles.css?v=1.7.1">
+<link rel="stylesheet" href="/static/styles.css?v=1.7.3">
 </head>
 <body>
 <!-- ============ PORTADA ============ -->
 <section id="landing" class="landing" aria-label="Inicio">
-  <div class="l-fondo" aria-hidden="true"><span class="l-glow g1"></span><span class="l-glow g2"></span></div>
   <header class="l-top">
     <img src="/static/img/uagrm-logo.png" alt="Universidad Autónoma Gabriel René Moreno" class="l-logo">
     <button type="button" class="l-link" data-entrar>Ver el mapa <span aria-hidden="true">→</span></button>
   </header>
   <main class="l-hero">
-    <h1>Encuentra cualquier oficina del <em>Vicerrectorado</em> en segundos</h1>
-    <p class="l-sub">Dónde queda, qué trámites atiende, en qué horario y cómo llegar caminando desde donde estés.</p>
+    <h1>¿Dónde queda la oficina del <em>Vicerrectorado</em> que buscas?</h1>
+    <p class="l-sub">Busca por trámite u oficina y te llevamos caminando hasta la puerta.</p>
     <form id="l-buscar" class="l-buscar" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
       <input id="l-texto" type="search" autocomplete="off" placeholder="¿Qué trámite necesitas? Ej.: título, kardex, becas" aria-label="Buscar trámite u oficina">
@@ -40,11 +39,10 @@
       <div data-accion="capa:vias" title="Ver los caminos en el mapa"><dt>Km de caminos</dt><dd data-k="km">—</dd></div>
     </dl>
   </main>
-  <ol class="l-flujo" aria-label="Cómo funciona">
-    <li data-accion="foco-buscar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg><span><b>Busca</b> el trámite o elige un atajo</span></li>
-    <li data-accion="todas"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span><b>Ubica</b> la oficina y mira qué atiende</span></li>
-    <li data-accion="cerca"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3A7.3 7.3 0 0 0 19 13v-2a5 5 0 0 1-4.3-2.4l-1-1.6a2 2 0 0 0-1.7-1c-.3 0-.5.1-.8.1L6 8.3V13h2V9.6z"/></svg><span><b>Llega</b> con la ruta a pie en tu celular</span></li>
-  </ol>
+  <section class="l-dir" aria-labelledby="l-dir-t">
+    <div class="l-dir-cab"><h2 id="l-dir-t">Oficinas</h2><button type="button" class="l-link" data-entrar>Ver todas en el mapa <span aria-hidden="true">→</span></button></div>
+    <ul id="l-oficinas" class="l-oficinas"><li class="l-cargando">Cargando oficinas…</li></ul>
+  </section>
   <footer class="l-pie">SIG INF442-SA · Grupo 4 · Datos en WGS 84 · Base © OpenStreetMap contributors</footer>
 </section>
 
@@ -218,8 +216,8 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="/static/app.js?v=1.7.1"></script>
-<script src="/static/portada.js?v=1.7.1"></script>
-<script src="/static/ui.js?v=1.7.1"></script>
+<script src="/static/app.js?v=1.7.3"></script>
+<script src="/static/portada.js?v=1.7.3"></script>
+<script src="/static/ui.js?v=1.7.3"></script>
 </body>
 </html>
