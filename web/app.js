@@ -155,7 +155,8 @@ function despejar() {
   const cajas = [], choca = b => cajas.some(c => b.x1 < c.x2 && b.x2 > c.x1 && b.y1 < c.y2 && b.y2 > c.y1);
   // los controles (zoom, capas, leyenda…) cuentan como obstáculos: ninguna etiqueta queda debajo de ellos
   const m = mapa.getContainer().getBoundingClientRect(), tam = mapa.getSize();
-  [...mapa.getContainer().querySelectorAll('.leaflet-control'), ...document.querySelectorAll('#tablero .t-card, #panel')].forEach(c => { const r = c.getBoundingClientRect();
+  // en computadora el panel y el tablero tapan el mapa; en celular la hoja se mueve, así que no cuenta
+  [...mapa.getContainer().querySelectorAll('.leaflet-control'), ...(MOVIL() ? [] : document.querySelectorAll('#tablero .t-card, #panel'))].forEach(c => { const r = c.getBoundingClientRect();
     if (r.width) cajas.push({ x1: r.left - m.left - 4, x2: r.right - m.left + 4, y1: r.top - m.top - 4, y2: r.bottom - m.top + 4 }); });
   const fuera = b => b.x1 < 4 || b.y1 < 4 || b.x2 > tam.x - 4 || b.y2 > tam.y - 4;
   const ls = []; capas.oficinas.eachLayer(l => ls.push(l));
