@@ -194,7 +194,7 @@ L.control.layers({ 'Mapa suave': claro, 'Mapa a color': osm, 'Satélite': sat },
   'Senderos y vías internas': capas.vias, 'Edificios': capas.edificios, 'Campus, canchas, jardines y parqueos': capas.zonas,
 }, { collapsed: true }).addTo(mapa);
 
-const leyenda = L.control({ position: 'bottomright' });
+const leyenda = L.control({ position: 'topright' });
 leyenda.onAdd = () => {
   const d = L.DomUtil.create('div', 'leyenda');
   const items = (g, cls) => Object.values(SIM[g]).map(([c, t]) => `<div><span class="sim ${cls}" style="${cls === 'ln' ? 'border-color' : 'background'}:${c}"></span>${t}</div>`).join('');

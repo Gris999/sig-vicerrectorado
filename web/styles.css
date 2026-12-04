@@ -1544,3 +1544,17 @@ html.oscuro .guia-acc button{color:#fca5a5;border-color:rgba(252,165,165,.35)}
 html.oscuro .guia-acc [data-g=cerrar]{background:rgba(255,255,255,.08);color:#cbd5e1}
 @media (max-width:600px){.guia{right:64px;left:12px;width:auto}.guia-3d{height:190px}}
 .btn-guia svg{width:20px;height:20px}
+/* v2.8.31 · guía: solo la persona, sin cuadro ni fondo, donde estaba la leyenda; leyenda arriba */
+.guia{top:auto!important;left:auto!important;right:8px!important;bottom:8px;width:230px!important;height:330px;background:none!important;
+  border:0!important;box-shadow:none!important;border-radius:0;overflow:visible;pointer-events:none}
+.guia .guia-3d{height:100%!important;background:none!important;pointer-events:auto;cursor:pointer}
+.guia.cargando .guia-3d{opacity:0}
+.guia-x{position:absolute;top:28px;right:6px;width:28px;height:28px;border-radius:50%;border:0;pointer-events:auto;cursor:pointer;
+  background:rgba(255,255,255,.9);color:#4b5563;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+html.oscuro .guia-x{background:rgba(22,28,39,.9);color:#cbd5e1}
+.visualmente-oculto{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:600px){.guia{width:150px!important;height:220px;right:4px!important}}
+/* la leyenda ahora vive en la columna de arriba: no se esconden los botones al abrirla */
+.leaflet-container:has(.leyenda details[open]) .leaflet-top.leaflet-right{opacity:1!important}
+.guia-x{top:120px}@media (max-width:600px){.guia-x{top:70px}}
+@media (max-width:600px){.guia{right:auto!important;left:0!important}.guia-x{right:auto;left:118px}}
