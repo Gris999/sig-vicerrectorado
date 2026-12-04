@@ -42,7 +42,7 @@ const glifo = (n, t = 14) => { const [vb, d] = MAKI[n] || MAKI.marker; return `<
 const ICONO = { 'Baños': 'toilet', 'Comedor / restaurante': 'restaurant', 'Patio de comidas': 'restaurant', 'Kiosco': 'fast-food',
   'Consultorio médico': 'doctor', 'Biblioteca': 'library', 'Guardería': 'playground', 'Teatro / auditorio': 'theatre',
   'Fotocopiadora': 'shop', 'Parqueo de bicicletas': 'bicycle', 'Parqueo de motos': 'scooter', 'Veterinaria': 'veterinary',
-  'Estudio (Canal/radio)': 'communications-tower', 'Ventanilla': 'information', 'Información': 'information', 'Recepción de recibos': 'shop' };
+  'Estudio (Canal/radio)': 'communications-tower', 'Ventanilla': 'information', 'Información': 'information', 'Recepción de recibos': 'shop', 'Ambiente interno': 'marker' };
 const COLOR_ICONO = { restaurant: '#e8710a', 'fast-food': '#e8710a', doctor: '#d93025', veterinary: '#d93025', library: '#1a73e8',
   playground: '#1a73e8', theatre: '#9334e6', shop: '#5f6368', bicycle: '#12856f', scooter: '#12856f', 'communications-tower': '#9334e6',
   information: '#1a73e8', toilet: '#4c6b85', 'fire-station': '#c5221f', entrance: '#12856f', marker: '#5f6368' };
@@ -582,10 +582,16 @@ mapa.on('zoomend moveend resize', dibujar3D).on('move', () => { cancelAnimationF
 
 
 // ---------------------------------------------------------------- puntos dentro de una oficina
-// Ventanillas, información, puertas… a menos de 12 m de una oficina son parte de ella: no se dibujan como
-// marcadores sueltos (se tapaban entre sí); se listan en la ficha de la oficina.
-const DENTRO_M = 12;
-const puntosDe = of => PUNTOS.filter(x => L.latLng(ll(x)).distanceTo(ll(of)) <= DENTRO_M);
+// Ventanillas, información, puertas… de una oficina son parte de ella: no se dibujan como marcadores sueltos
+// (se tapaban entre sí); se listan en la ficha de la oficina. Pertenecen a la oficina los puntos a menos de 12 m
+// y los del levantamiento de campo pegados (≤ 2,5 m) a su edificio, p. ej. las ventanillas del fondo de la galería.
+const DENTRO_M = 12, PEGADO_M = 2.5;
+let EDIFICIOS = [];
+const puntosDe = of => {
+  const edifs = EDIFICIOS.filter(e => cercaDe(of.geometry.coordinates, e.geometry.coordinates[0], 6));
+  return PUNTOS.filter(x => L.latLng(ll(x)).distanceTo(ll(of)) <= DENTRO_M ||
+    (/^Campo/.test(x.properties.fuente) && edifs.some(e => cercaDe(x.geometry.coordinates, e.geometry.coordinates[0], PEGADO_M))));
+};
 // Plano esquemático de lo que hay dentro (como los mapas de interiores: puestos numerados y tocables)
 function planoDentro(ps, indicaciones = '') {
   const num = x => +(x.properties.nombre.match(/\d+/)?.[0] || 0);
@@ -598,7 +604,7 @@ function planoDentro(ps, indicaciones = '') {
     ${vent.length ? `<div class="pasillo">${vent.map(x => `<button type="button" class="vent${nota[num(x)] ? ' con-nota' : ''}" data-accion="interior:${x.properties.id}" title="${esc(nota[num(x)] || 'Ventanilla ' + num(x))}"><b>${String(num(x)).padStart(2, '0')}</b>${nota[num(x)] ? '<i></i>' : ''}</button>`).join('')}</div>
     <p class="leyenda-plano">Ventanillas · toca una para verla en el mapa${Object.keys(nota).length ? ' · <i></i> atención especial' : ''}</p>` : ''}
     ${Object.entries(nota).map(([n, t]) => `<p class="nota-vent"><b>${String(n).padStart(2, '0')}</b> ${esc(t)}</p>`).join('')}
-    ${otros.length ? `<div class="hitos">${otros.map(x => `<button type="button" class="hito" data-accion="interior:${x.properties.id}"><span>${emojiPunto(x.properties)}</span>${esc(nombre(x))}</button>`).join('')}</div>` : ''}
+    ${otros.length ? `<div class="hitos">${otros.map(x => `<button type="button" class="hito" data-accion="interior:${x.properties.id}"><span style="color:${colorIcono(x.properties)}">${glifo(iconoDe(x.properties), 13)}</span>${esc(nombre(x))}</button>`).join('')}</div>` : ''}
   </div>`;
 }
 // Muestra un punto del interior en el mapa, bien de cerca y con su nombre
@@ -622,7 +628,7 @@ function verInterior(id) {
 async function recargar() {
   const [z, e, v, p, o] = await Promise.all(['zonas', 'edificios', 'vias', 'puntos', 'oficinas'].map(c => api('/api/' + c)));
   capas.zonas.clearLayers().addData(z); capas.edificios.clearLayers().addData(e); capas.vias.clearLayers().addData(v);
-  PUNTOS = p.features; const interior = new Set(o.features.flatMap(puntosDe));
+  PUNTOS = p.features; EDIFICIOS = e.features; const interior = new Set(o.features.flatMap(puntosDe));
   capas.puntos.clearLayers().addData(p.features.filter(x => !interior.has(x))); (MISMO_PUNTO = {}, capas.oficinas.clearLayers()).addData(o);
   EDIF_3D = e.features.filter(f => o.features.some(of => cercaDe(of.geometry.coordinates, f.geometry.coordinates[0], 6))); dibujar3D();
   OFICINAS = o.features; PUNTOS = p.features;
