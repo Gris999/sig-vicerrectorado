@@ -77,4 +77,5 @@ La edición (Acceso del equipo) solo funciona en la versión local con Docker.
 ### Guía con IA local (opcional)
 Si en la máquina corre [Ollama](https://ollama.com) con `qwen3:4b-instruct-2507-q4_K_M`, la guía entiende preguntas libres
 («perdí mi carnet, ¿a dónde voy?") mediante `POST /api/preguntar`. La IA solo elige la oficina de la lista real; los datos
-salen de la base. Sin Ollama (o en GitHub Pages) la guía usa la búsqueda normal. Modelo y dirección: `OLLAMA_MODELO`, `OLLAMA_URL`.
+salen de la base. En la web publicada, el navegador habla directo con el Ollama de la misma computadora: hay que iniciarlo con
+`OLLAMA_ORIGINS=https://gris999.github.io ollama serve` y aceptar el permiso de «red local» que pide Chrome. Sin Ollama la guía usa la búsqueda normal. Modelo y dirección: `OLLAMA_MODELO`, `OLLAMA_URL`.

@@ -148,6 +148,27 @@ function escuchar() {
   r.onend = () => b.classList.remove('oyendo');
   r.start();
 }
+// IA local: en localhost la pide la API; en la web publicada el navegador habla directo con Ollama de esta computadora
+const MODELO_IA = 'qwen3:4b-instruct-2507-q4_K_M';
+let sinIA = false, LISTA_IA = null;
+async function pedirIA(t) {
+  if (sinIA) return null;
+  const c = new AbortController(); setTimeout(() => c.abort(), 20000);
+  try {
+    if (!/github\.io$/.test(location.hostname)) {
+      const r = await fetch('/api/preguntar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto: t }), signal: c.signal });
+      return r.ok ? r.json() : null;
+    }
+    LISTA_IA ||= (await api('/api/oficinas')).features.map(f => f.properties);
+    const lista = LISTA_IA.map(o => `${o.id}: ${o.nombre} — ${(o.funcion || '').slice(0, 120)} Trámites: ${(o.tramites || '').slice(0, 300)}`).join('\n');
+    const prompt = `Eres la guía de las oficinas del Vicerrectorado de la UAGRM. Según la pregunta, elige la oficina correcta de esta lista.\n${lista}\n\nPregunta: ${t}\n\n` +
+      'Responde solo JSON: {"id": número o null si ninguna sirve, "ruta": true si pide cómo llegar, "frase": una frase muy corta en español que diga qué hacer allí, sin repetir el nombre de la oficina}';
+    const r = await fetch('http://localhost:11434/api/generate', { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: MODELO_IA, prompt, stream: false, format: 'json', options: { temperature: 0 }, keep_alive: '30m' }) });
+    const o = JSON.parse((await r.json()).response), ids = new Set(LISTA_IA.map(x => x.id));
+    return { id: ids.has(o.id) ? o.id : null, ruta: !!o.ruta, frase: String(o.frase || '').slice(0, 160) };
+  } catch (_) { sinIA = true; return null; }   // sin Ollama: no se vuelve a intentar, búsqueda normal
+}
 async function preguntar(t) {
   globo('“' + t + '”');
   const p = window.OFICINA_ACTUAL;
@@ -155,11 +176,10 @@ async function preguntar(t) {
     return rutaA(p);
   }
   // Primero la IA local (solo existe si la API corre en esta máquina con Ollama); si no responde, búsqueda normal
-  if (!/github\.io$/.test(location.hostname)) try {
+  try {
     globo('Pensando…');
-    const c = new AbortController(); setTimeout(() => c.abort(), 20000);
-    const r = await fetch('/api/preguntar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto: t }), signal: c.signal });
-    if (r.ok) { const ia = await r.json();
+    const ia = await pedirIA(t);
+    if (ia) {
       if (ia.id) {
         if (!document.getElementById('landing').hidden) entrarAlMapa();
         await verOficina(ia.id); globo('');
