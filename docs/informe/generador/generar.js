@@ -367,7 +367,7 @@ add(H1('Capítulo 3: Análisis'),
   H3('3.1.2. Relación de paquetes con Casos de Uso'),
   ...PKN.flatMap((n, i) => [P([t(n, { bold: true })], { after: 60, keepNext: true }), ...imagen(UML(`rel${i}.png`), 470)]),
   H3('3.1.3. Vista de paquetes'),
-  ...PKN.flatMap((n, i) => [P([t(n, { bold: true })], { after: 60, keepNext: true }), ...imagen(UML(`vista${i}.png`), 470)]),
+  ...PKN.flatMap((n, i) => [P([t(n, { bold: true })], { after: 60, keepNext: true }), ...imagen(UML(`vista${i}.png`), 330)]),
   salto());
 
 // Capítulo 4

@@ -246,22 +246,23 @@ For i = 0 To 3
   ' Relación paquete - casos de uso
   Set d = Dia(AN, "Relación: " & PK(i), "Package")
   n = UBound(cus) + 1
-  Obj d, "P" & i, 40, 30 + (n - 1) * 50, 230, 110
+  Obj d, "P" & i, 30, 30 + (n - 1) * 55, 190, 90
   For k = 0 To UBound(cus)
-    Obj d, "CU0" & cus(k), 380, 40 + k * 100, 300, 60
+    Obj d, "CU0" & cus(k), 330, 30 + k * 110, 230, 80
     Con "P" & i, "CU0" & cus(k), "Dependency", "", "", ""
   Next
   Fin d, "rel" & i
   ' Vista del paquete
-  Elem "B" & i, AN, "Boundary", PK(i), "", "", ""
   Set d = Dia(AN, "Vista: " & PK(i), "Use Case")
-  Obj d, "B" & i, 200, 20, 380, 70 + n * 90
   lista = Split(PACT(i), ",")
+  y = n
+  If UBound(lista) + 1 > y Then y = UBound(lista) + 1
+  Obj d, "P" & i, 20, 20, 560, 80 + y * 130
   For k = 0 To UBound(lista)
-    Obj d, lista(k), 50, 40 + k * 140, 70, 100
+    Obj d, lista(k), 90, 75 + k * 140, 45, 85
   Next
   For k = 0 To UBound(cus)
-    Obj d, "CU0" & cus(k), 240, 60 + k * 90, 300, 60
+    Obj d, "CU0" & cus(k), 320, 70 + k * 130, 210, 80
     lista = Split(PACT(i), ",")
     For y = 0 To UBound(lista)
       If InStr(ACT(CInt(cus(k))), lista(y)) > 0 Then Con lista(y), "CU0" & cus(k), "UseCase", "", "", ""
@@ -292,9 +293,9 @@ Tabla "t:zon", "zona", "id:SERIAL:PK;tipo:TEXT;nombre:TEXT;detalle:TEXT;area_m2:
 Tabla "t:via", "via", "id:SERIAL:PK;tipo:TEXT;nombre:TEXT;superficie:TEXT;longitud_m:NUMERIC;fuente:TEXT;geom:LINESTRING(4326)"
 Set d = Dia(ER, "Modelo entidad-relación", "Logical")
 Obj d, "t:cla", 40, 30, 230, 110
-Obj d, "t:dep", 40, 330, 230, 200
+Obj d, "t:dep", 40, 470, 230, 200
 Obj d, "t:edi", 380, 30, 250, 220
-Obj d, "t:ofi", 380, 320, 270, 440
+Obj d, "t:ofi", 380, 330, 270, 410
 Obj d, "t:pun", 760, 30, 250, 220
 Obj d, "t:zon", 760, 330, 250, 180
 Obj d, "t:via", 760, 560, 250, 180
@@ -657,19 +658,19 @@ Lit "n4", "entrada,extintor,servicio"
 Elem "n5", P, "Enumeration", "Alcance", "", "", ""
 Lit "n5", "seguro,condicional"
 Set d = Dia(P, "Diagrama de clases de diseño", "Logical")
-Obj d, "g0", 520, 20, 230, 90
-Obj d, "g1", 40, 200, 260, 340
-Obj d, "g2", 360, 200, 220, 170
-Obj d, "g3", 640, 200, 200, 130
-Obj d, "g4", 900, 200, 200, 130
-Obj d, "g5", 1160, 200, 200, 150
-Obj d, "g6", 40, 640, 240, 170
-Obj d, "g7", 360, 640, 210, 100
-Obj d, "n1", 640, 420, 150, 80
-Obj d, "n2", 820, 420, 150, 100
-Obj d, "n3", 1000, 420, 150, 90
-Obj d, "n4", 1180, 420, 150, 90
-Obj d, "n5", 640, 640, 150, 80
+Obj d, "g0", 600, 20, 200, 90
+Obj d, "g1", 40, 330, 260, 340
+Obj d, "g2", 400, 330, 220, 170
+Obj d, "g3", 940, 330, 200, 130
+Obj d, "g4", 1200, 330, 200, 130
+Obj d, "g5", 680, 330, 200, 150
+Obj d, "g6", 40, 800, 240, 170
+Obj d, "g7", 400, 800, 210, 100
+Obj d, "n1", 680, 600, 150, 80
+Obj d, "n2", 860, 600, 150, 100
+Obj d, "n3", 1040, 600, 150, 90
+Obj d, "n4", 1220, 600, 150, 90
+Obj d, "n5", 680, 760, 150, 80
 For j = 1 To 5: ConE "g" & j, "g0", "Generalization", "", "", "", "", 0: Next
 ConE "g1", "g6", "Association", "pertenece a", "", "0..*", "1", 0
 ConE "g1", "g7", "Association", "se clasifica en", "", "0..*", "1", 0
@@ -831,10 +832,10 @@ M2 "m2", "mostrar en el mapa público", "", "", "do", 0
 Elem "m3", P, "State", "Verificada en campo", "", "", ""
 M2 "m3", "mostrar foto e indicaciones", "", "", "do", 0
 Set d = Dia(P, "Estados de Oficina", "Statechart")
-Obj d, "m0", 20, 95, 30, 30
-Obj d, "m1", 300, 60, 300, 110
-Obj d, "m2", 860, 60, 300, 110
-Obj d, "m3", 760, 330, 500, 110
+Obj d, "m0", 20, 90, 30, 30
+Obj d, "m1", 220, 50, 270, 110
+Obj d, "m2", 700, 50, 270, 110
+Obj d, "m3", 560, 300, 620, 110
 Tr "m0", "m1", "crear", "token válido", "INSERT oficina"
 Tr "m1", "m2", "editar(verificacion=grupo)", "token válido", "UPDATE oficina"
 Tr "m2", "m3", "editar(verificacion=campo)", "levantamiento GPS", "UPDATE oficina"
@@ -848,9 +849,9 @@ M2 "u1", "mostrar en capa de puntos", "", "", "do", 0
 Elem "u9", P, "StateNode", " ", "", "", ""
 Sub_ "u9", 4
 Set d = Dia(P, "Estados de Punto", "Statechart")
-Obj d, "u0", 20, 95, 30, 30
-Obj d, "u1", 300, 60, 300, 110
-Obj d, "u9", 820, 95, 30, 30
+Obj d, "u0", 20, 90, 30, 30
+Obj d, "u1", 220, 50, 270, 110
+Obj d, "u9", 680, 90, 30, 30
 Tr "u0", "u1", "crear", "token válido", "INSERT punto"
 Tr "u1", "u9", "eliminar", "token válido", "DELETE punto"
 Fin d, "st_punto"
@@ -865,6 +866,7 @@ Elem "w5", P, "Component", "PostgreSQL 16 + PostGIS 3.4", "", "", ""
 Elem "w6", P, "Component", "Servidor de teselas OSM", "", "", ""
 Puerto "i1r", "w1", "IConsultasREST", "RequiredInterface"
 Puerto "i6r", "w1", "ITeselas", "RequiredInterface"
+Puerto "i1s", "w1", "IConsultasREST", "RequiredInterface"
 Puerto "i1p", "w3", "IConsultasREST", "ProvidedInterface"
 Puerto "i2p", "w2", "IConsultasREST", "ProvidedInterface"
 Puerto "i3r", "w3", "ISQL", "RequiredInterface"
@@ -873,23 +875,24 @@ Puerto "i3p", "w5", "ISQL", "ProvidedInterface"
 Puerto "i4p", "w4", "IExportarSHP", "ProvidedInterface"
 Puerto "i6p", "w6", "ITeselas", "ProvidedInterface"
 Set d = Dia(P, "Diagrama de componentes", "Component")
-Obj d, "w1", 40, 220, 260, 110
 Obj d, "w6", 40, 20, 260, 80
-Obj d, "w3", 520, 220, 240, 110
-Obj d, "w2", 520, 420, 240, 90
-Obj d, "w5", 960, 120, 240, 90
-Obj d, "w4", 960, 330, 240, 90
-Obj d, "i1r", 292, 262, 16, 16
-Obj d, "i6r", 162, 212, 16, 16
-Obj d, "i1p", 512, 262, 16, 16
-Obj d, "i2p", 512, 457, 16, 16
-Obj d, "i3r", 752, 240, 16, 16
-Obj d, "i4r", 752, 300, 16, 16
-Obj d, "i3p", 952, 157, 16, 16
-Obj d, "i4p", 952, 367, 16, 16
+Obj d, "w1", 40, 230, 260, 110
+Obj d, "w2", 40, 450, 260, 90
+Obj d, "w3", 560, 180, 240, 200
+Obj d, "w5", 1000, 170, 260, 90
+Obj d, "w4", 1000, 290, 260, 90
 Obj d, "i6p", 162, 92, 16, 16
+Obj d, "i6r", 162, 222, 16, 16
+Obj d, "i1r", 292, 277, 16, 16
+Obj d, "i1p", 552, 277, 16, 16
+Obj d, "i1s", 162, 332, 16, 16
+Obj d, "i2p", 162, 442, 16, 16
+Obj d, "i3r", 792, 207, 16, 16
+Obj d, "i3p", 992, 207, 16, 16
+Obj d, "i4r", 792, 327, 16, 16
+Obj d, "i4p", 992, 327, 16, 16
 ConE "i1r", "i1p", "Assembly", "/api/* (JSON, GeoJSON)", "", "", "", 0
-ConE "i1r", "i2p", "Assembly", "versión publicada", "", "", "", 0
+ConE "i1s", "i2p", "Assembly", "versión publicada", "", "", "", 0
 ConE "i6r", "i6p", "Assembly", "HTTPS :443", "", "", "", 0
 ConE "i3r", "i3p", "Assembly", "psycopg · TCP :5432", "", "", "", 0
 ConE "i4r", "i4p", "Assembly", "a_zip()", "", "", "", 0
