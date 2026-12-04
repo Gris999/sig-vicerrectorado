@@ -13,7 +13,7 @@
 \begin{titlepage}\centering
 {\fontspec{Times New Roman}\bfseries\large “UNIVERSIDAD AUTÓNOMA GABRIEL RENÉ MORENO”\\[2pt]
 FACULTAD DE INGENIERÍA DE CIENCIAS DE LA COMPUTACIÓN Y\\ TELECOMUNICACIONES\par}
-\vspace{0.8cm}\includegraphics[width=6.2cm]{img/42.png}\par\vspace{0.7cm}
+\vspace{0.8cm}\includegraphics[width=6.2cm]{img/41.png}\par\vspace{0.7cm}
 {\bfseries\Large GRUPO 16\par}\vspace{0.5cm}
 {\bfseries\Large “Propuesta de Desarrollo SIG de una aplicación\\ para ubicar las oficinas del Vicerrectorado”\par}
 \vspace{1.3cm}\raggedright
@@ -535,9 +535,6 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 \chapter*{Capítulo 3: Análisis}
 \addcontentsline{toc}{chapter}{Capítulo 3: Análisis}
 
-Siguiendo el Proceso Unificado (PUDS), el flujo de análisis organiza los casos de uso en paquetes e identifica las clases de análisis («boundary», «control» y «entity») que luego se trazan a las clases y al código del diseño.
-
-
 \section*{3.1. Análisis de la arquitectura}
 \addcontentsline{toc}{section}{3.1. Análisis de la arquitectura}
 
@@ -592,37 +589,10 @@ Siguiendo el Proceso Unificado (PUDS), el flujo de análisis organiza los casos 
 
 \begin{figure}[H]\centering\includegraphics[width=0.78\linewidth,height=0.8\textheight,keepaspectratio]{img/18.png}\end{figure}
 
-\section*{3.2. Clases de análisis}
-\addcontentsline{toc}{section}{3.2. Clases de análisis}
-
-Las clases «boundary» representan las pantallas con las que interactúan los actores, las «control» coordinan cada caso de uso y las «entity» son los datos persistentes de la capa.
-
-
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/19.png}\caption*{\small\itshape Figura 4. Clases de análisis (boundary, control, entity)}\end{figure}
-
-\noindent\textbf{Tabla 1. Trazabilidad de clases de análisis a diseño y código}\par\nopagebreak
-
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.244\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.310\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.280\linewidth-2\tabcolsep\relax}|}\hline
-\rowcolor[HTML]{E8E8E8} \textbf{Clase de análisis} & \textbf{Estereotipo} & \textbf{Clase o módulo de diseño} & \textbf{Evidencia} \\ \hline\endhead
-\textbf{IU\_Portada} & boundary & Portada y tablero & web/portada.js \\ \hline
-\textbf{IU\_Mapa} & boundary & Mapa y buscador & web/app.js \\ \hline
-\textbf{IU\_Ficha} & boundary & Ficha de la oficina & web/ui.js \\ \hline
-\textbf{IU\_Datos} & boundary & Pestaña Datos & web/app.js \\ \hline
-\textbf{IU\_Edicion} & boundary & Acceso del equipo & web/app.js:379 \\ \hline
-\textbf{CtrlBusqueda} & control & GET /api/oficinas & api/main.py:83-108 \\ \hline
-\textbf{CtrlConsultaEspacial} & control & /api/cercana, /api/radio, /api/contenido, servicios-cercanos & api/main.py:110-186 \\ \hline
-\textbf{CtrlEdicion} & control & POST/PATCH/DELETE con token & api/main.py:277-323 \\ \hline
-\textbf{CtrlExportacion} & control & /api/infraestructura, /api/export/* & api/main.py:215-252; api/shapefile\_export.py \\ \hline
-\textbf{Oficina, Dependencia, Edificio, Zona, Via, Punto} & entity & Clases de diseño (4.2.1) y tablas (4.2.3) & db/01\_esquema.sql \\ \hline
-\end{longtable}
-
 \clearpage
 
 \chapter*{Capítulo 4: Diseño}
 \addcontentsline{toc}{chapter}{Capítulo 4: Diseño}
-
-El diseño se presenta con el enfoque ADLI: Arquitectura (despliegue y paquetes en 4 capas), Datos (clases, modelo E-R y mapeo a tablas), Lógica (secuencias por caso de uso y máquinas de estados) e Interfaces (componentes y prototipos de pantallas), conforme a la estructura de descripción del diseño de IEEE 1016. Todos los diagramas se modelaron en Enterprise Architect 17 (archivo docs/informe/ea/SIG\_Grupo16.qea).
-
 
 \section*{4.1. Arquitectura}
 \addcontentsline{toc}{section}{4.1. Arquitectura}
@@ -630,57 +600,12 @@ El diseño se presenta con el enfoque ADLI: Arquitectura (despliegue y paquetes 
 \subsection*{4.1.1. Diagrama de despliegue}
 \addcontentsline{toc}{subsection}{4.1.1. Diagrama de despliegue}
 
-Antes de dibujar el despliegue se verificó en las fuentes del proyecto dónde corre realmente cada elemento:
-
-
-\noindent\textbf{Tabla 2. Evidencia del despliegue}\par\nopagebreak
-
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.332\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.310\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.357\linewidth-2\tabcolsep\relax}|}\hline
-\rowcolor[HTML]{E8E8E8} \textbf{Elemento} & \textbf{Dónde corre realmente} & \textbf{Evidencia (archivo:línea)} \\ \hline\endhead
-\textbf{Aplicación web (index.html, app.js, ui.js, estatico.js)} & Navegador del visitante (celular o computadora) & web/index.html; web/estatico.js \\ \hline
-\textbf{Sitio estático site/ (rama gh-pages)} & GitHub Pages (servicio externo) & scripts/publicar\_estatico.py:1-12 \\ \hline
-\textbf{api.main:app · Uvicorn :8000, publicado :8042} & Contenedor api (python:3.12-slim) en Docker Compose, equipo del grupo (local) & api/Dockerfile:1,7; docker-compose.yml:16-23 \\ \hline
-\textbf{sig · PostgreSQL 16 + PostGIS 3.4 :5432, publicado :5442} & Contenedor db (postgis/postgis:16-3.4), equipo del grupo (local) & docker-compose.yml:2-15 \\ \hline
-\textbf{Token de edición ADMIN\_TOKEN} & Variable de entorno del contenedor api & docker-compose.yml:20; .env.example:1 \\ \hline
-\textbf{Proxy de entrada} & No existe: Uvicorn sirve "/", "/static" y "/api/*" directamente & api/main.py:326-331 \\ \hline
-\textbf{Teselas del mapa base} & OpenStreetMap (externo, HTTPS :443) & web/app.js:73-74 \\ \hline
-\textbf{Leaflet 1.9.4} & cdnjs de Cloudflare (externo, HTTPS :443) & web/index.html:13,220 \\ \hline
-\textbf{Tipografías} & Google Fonts (externo, HTTPS :443) & web/index.html:10-12 \\ \hline
-\textbf{Ruta a pie (Cómo llegar)} & Google Maps (externo, opcional) & web/app.js:189; web/ui.js:121 \\ \hline
-\textbf{Publicación de la versión estática} & Equipo del grupo: lee la API :8042 y hace git push & scripts/publicar\_estatico.py:9-15 \\ \hline
-\end{longtable}
-
-No hay servidor en la nube propio: la API y la base de datos solo corren en el equipo del grupo (local), y la versión pública es estática en GitHub Pages. El celular usa el navegador; no existe una aplicación nativa (APK/IPA).
-
-
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/20.png}\caption*{\small\itshape Figura 5. Diagrama de despliegue (UML 2.5)}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/19.png}\caption*{\small\itshape Figura 4. Diagrama de despliegue (UML 2.5)}\end{figure}
 
 \subsection*{4.1.2. Diagrama de paquetes en 4 capas}
 \addcontentsline{toc}{subsection}{4.1.2. Diagrama de paquetes en 4 capas}
 
-\noindent\textbf{Tabla 3. Evidencia de los paquetes}\par\nopagebreak
-
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.332\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.310\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.357\linewidth-2\tabcolsep\relax}|}\hline
-\rowcolor[HTML]{E8E8E8} \textbf{Elemento} & \textbf{Dónde corre realmente} & \textbf{Evidencia (archivo:línea)} \\ \hline\endhead
-\textbf{Búsqueda de oficinas por trámite} & Capa específica & api/main.py:83; web/app.js:247 \\ \hline
-\textbf{Fichas de oficinas} & Capa específica & api/main.py:102; web/ui.js \\ \hline
-\textbf{Consultas espaciales del campus} & Capa específica & api/main.py:110-186 \\ \hline
-\textbf{Digitalización de la capa VR1} & Capa específica & api/main.py:277-318 \\ \hline
-\textbf{Portada y tablero / Modo estático} & Capa específica & web/portada.js; web/estatico.js \\ \hline
-\textbf{Control de acceso por token} & Capa general & api/main.py:54-56 \\ \hline
-\textbf{Exportación CSV / GeoJSON / Shapefile} & Capa general & api/main.py:232-252; api/shapefile\_export.py \\ \hline
-\textbf{Tabla de infraestructura (reportes)} & Capa general & api/main.py:215 \\ \hline
-\textbf{Publicación estática / Compartir enlace} & Capa general & scripts/publicar\_estatico.py; web/app.js:234 \\ \hline
-\textbf{FastAPI, Uvicorn, psycopg, pyshp (versiones fijas)} & Capa intermedia & api/requirements.txt:1-4 \\ \hline
-\textbf{Pydantic / Leaflet 1.9.4} & Capa intermedia & api/main.py:18; web/index.html:13 \\ \hline
-\textbf{Python 3.12, PostgreSQL 16, PostGIS 3.4, unaccent, Docker} & Capa de software del sistema & api/Dockerfile:1; docker-compose.yml:3; db/01\_esquema.sql \\ \hline
-\textbf{Navegador web, GitHub Pages} & Capa de software del sistema & web/index.html; scripts/publicar\_estatico.py \\ \hline
-\end{longtable}
-
-Las dependencias «use» van siempre de una capa a la inmediata inferior. En Enterprise Architect el estereotipo «subsystem» se muestra con el ícono de subsistema en la esquina del paquete.
-
-
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/21.png}\caption*{\small\itshape Figura 6. Paquetes en 4 capas}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/20.png}\caption*{\small\itshape Figura 5. Paquetes en 4 capas}\end{figure}
 
 \section*{4.2. Datos}
 \addcontentsline{toc}{section}{4.2. Datos}
@@ -688,15 +613,12 @@ Las dependencias «use» van siempre de una capa a la inmediata inferior. En Ent
 \subsection*{4.2.1. Diagrama de clases de diseño}
 \addcontentsline{toc}{subsection}{4.2.1. Diagrama de clases de diseño}
 
-Las capas geográficas heredan de la clase abstracta ElementoGeografico (identificador y geometría WGS 84). Los tipos con valores cerrados se modelan como «enumeration» a partir de las restricciones CHECK del esquema, y los métodos corresponden a los disparadores (calc\_area, calc\_long, asignar\_edificio) y a las operaciones de la API.
-
-
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/22.png}\caption*{\small\itshape Figura 7. Diagrama de clases de diseño}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/21.png}\caption*{\small\itshape Figura 6. Diagrama de clases de diseño}\end{figure}
 
 \subsection*{4.2.2. Modelo entidad-relación}
 \addcontentsline{toc}{subsection}{4.2.2. Modelo entidad-relación}
 
-\begin{figure}[H]\centering\includegraphics[width=0.87\linewidth,height=0.8\textheight,keepaspectratio]{img/23.png}\caption*{\small\itshape Figura 8. Modelo entidad-relación de la base de datos espacial}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.87\linewidth,height=0.8\textheight,keepaspectratio]{img/22.png}\caption*{\small\itshape Figura 7. Modelo entidad-relación de la base de datos espacial}\end{figure}
 
 \subsection*{4.2.3. Mapeo a tablas}
 \addcontentsline{toc}{subsection}{4.2.3. Mapeo a tablas}
@@ -957,58 +879,52 @@ CREATE TRIGGER t_edif BEFORE INSERT OR UPDATE OF geom ON punto   FOR EACH ROW EX
 \subsection*{4.3.1. Diagramas de secuencia por caso de uso}
 \addcontentsline{toc}{subsection}{4.3.1. Diagramas de secuencia por caso de uso}
 
-Cada caso de uso tiene su diagrama de secuencia, construido a partir de las rutas reales de la API y del código del navegador. Los mensajes síncronos tienen flecha llena; las respuestas, línea punteada.
-
-
 \textbf{CU01: Buscar oficina por trámite}
 
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/24.png}\caption*{\small\itshape Figura 9. Secuencia de CU01}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/23.png}\caption*{\small\itshape Figura 8. Secuencia de CU01}\end{figure}
 
 \textbf{CU02: Consultar ficha de la oficina}
 
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/25.png}\caption*{\small\itshape Figura 10. Secuencia de CU02}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/24.png}\caption*{\small\itshape Figura 9. Secuencia de CU02}\end{figure}
 
 \textbf{CU03: Obtener ruta a pie (Cómo llegar)}
 
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/26.png}\caption*{\small\itshape Figura 11. Secuencia de CU03}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/25.png}\caption*{\small\itshape Figura 10. Secuencia de CU03}\end{figure}
 
 \textbf{CU04: Encontrar la oficina más cercana}
 
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/27.png}\caption*{\small\itshape Figura 12. Secuencia de CU04}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/26.png}\caption*{\small\itshape Figura 11. Secuencia de CU04}\end{figure}
 
 \textbf{CU05: Consultar elementos en un radio o edificio}
 
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/28.png}\caption*{\small\itshape Figura 13. Secuencia de CU05}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/27.png}\caption*{\small\itshape Figura 12. Secuencia de CU05}\end{figure}
 
 \textbf{CU06: Digitalizar elementos geográficos}
 
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/29.png}\caption*{\small\itshape Figura 14. Secuencia de CU06}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/28.png}\caption*{\small\itshape Figura 13. Secuencia de CU06}\end{figure}
 
 \textbf{CU07: Editar atributos de una oficina}
 
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/30.png}\caption*{\small\itshape Figura 15. Secuencia de CU07}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/29.png}\caption*{\small\itshape Figura 14. Secuencia de CU07}\end{figure}
 
 \textbf{CU08: Consultar tabla de infraestructura y exportar capas}
 
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/31.png}\caption*{\small\itshape Figura 16. Secuencia de CU08}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/30.png}\caption*{\small\itshape Figura 15. Secuencia de CU08}\end{figure}
 
 \subsection*{4.3.2. Máquinas de estados}
 \addcontentsline{toc}{subsection}{4.3.2. Máquinas de estados}
 
-Oficina y Punto son las entidades con ciclo de vida en el código. La oficina no tiene estado final porque la API no permite eliminarla (solo crear, editar y mover); el punto sí puede eliminarse.
+\begin{figure}[H]\centering\includegraphics[width=0.93\linewidth,height=0.8\textheight,keepaspectratio]{img/31.png}\caption*{\small\itshape Figura 16. Máquina de estados de Oficina}\end{figure}
 
-
-\begin{figure}[H]\centering\includegraphics[width=0.93\linewidth,height=0.8\textheight,keepaspectratio]{img/32.png}\caption*{\small\itshape Figura 17. Máquina de estados de Oficina}\end{figure}
-
-\begin{figure}[H]\centering\includegraphics[width=0.77\linewidth,height=0.8\textheight,keepaspectratio]{img/33.png}\caption*{\small\itshape Figura 18. Máquina de estados de Punto}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.77\linewidth,height=0.8\textheight,keepaspectratio]{img/32.png}\caption*{\small\itshape Figura 17. Máquina de estados de Punto}\end{figure}
 
 \section*{4.4. Interfaces}
 \addcontentsline{toc}{section}{4.4. Interfaces}
@@ -1016,10 +932,7 @@ Oficina y Punto son las entidades con ciclo de vida en el código. La oficina no
 \subsection*{4.4.1. Diagrama de componentes}
 \addcontentsline{toc}{subsection}{4.4.1. Diagrama de componentes}
 
-La aplicación web requiere la interfaz IConsultasREST, que ofrece la API en la versión con servidor y estatico.js en la versión publicada, con el mismo contrato. La API requiere ISQL (PostgreSQL + PostGIS) e IExportarSHP (exportador Shapefile).
-
-
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/34.png}\caption*{\small\itshape Figura 19. Diagrama de componentes con interfaces ofrecidas y requeridas}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/33.png}\caption*{\small\itshape Figura 18. Diagrama de componentes con interfaces ofrecidas y requeridas}\end{figure}
 
 \subsection*{4.4.2. Prototipos de pantallas}
 \addcontentsline{toc}{subsection}{4.4.2. Prototipos de pantallas}
@@ -1027,19 +940,19 @@ La aplicación web requiere la interfaz IConsultasREST, que ofrece la API en la 
 La interfaz sigue la identidad institucional de la UAGRM (guinda y dorado sobre azul noche) y el estilo de los tableros GIS: mapa a pantalla completa con paneles translúcidos. Tiene una portada con el buscador y tres pantallas de trabajo: Explorar, Cerca de mí y Datos.
 
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/35.png}\caption*{\small\itshape Figura 20. Portada en computadora}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/34.png}\caption*{\small\itshape Figura 19. Portada en computadora}\end{figure}
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/36.png}\caption*{\small\itshape Figura 21. Mapa del campus con las oficinas, panel de exploración e indicadores}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/35.png}\caption*{\small\itshape Figura 20. Mapa del campus con las oficinas, panel de exploración e indicadores}\end{figure}
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/37.png}\caption*{\small\itshape Figura 22. Ficha de Registro y Trámites con foto del levantamiento de campo}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/36.png}\caption*{\small\itshape Figura 21. Ficha de Registro y Trámites con foto del levantamiento de campo}\end{figure}
 
 En celulares, el buscador flota sobre el mapa y el panel se convierte en una hoja inferior que se arrastra con el dedo:
 
 
 \begin{figure}[H]\centering
-\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/38.png}\\[2pt]{\small\itshape iPhone · portada}\end{minipage}\hfill
-\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/39.png}\\[2pt]{\small\itshape iPhone · resultados}\end{minipage}\hfill
-\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/40.png}\\[2pt]{\small\itshape iPhone · ficha}\end{minipage}
+\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/37.png}\\[2pt]{\small\itshape iPhone · portada}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/38.png}\\[2pt]{\small\itshape iPhone · resultados}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/39.png}\\[2pt]{\small\itshape iPhone · ficha}\end{minipage}
 \end{figure}
 
 \medskip
@@ -1385,7 +1298,7 @@ PlantUML — Lenguaje para diagramas UML. \textcolor[HTML]{1155CC}{https://plant
 \section*{Anexo B. Prueba en Android}
 \addcontentsline{toc}{section}{Anexo B. Prueba en Android}
 
-\begin{figure}[H]\centering\includegraphics[width=0.43\linewidth,height=0.8\textheight,keepaspectratio]{img/41.jpg}\caption*{\small\itshape Figura 23. Ficha de Registro y Trámites en Chrome para Android}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.43\linewidth,height=0.8\textheight,keepaspectratio]{img/40.jpg}\caption*{\small\itshape Figura 22. Ficha de Registro y Trámites en Chrome para Android}\end{figure}
 
 \section*{Anexo C. Calidad del código (ISO/IEC 25010)}
 \addcontentsline{toc}{section}{Anexo C. Calidad del código (ISO/IEC 25010)}
