@@ -88,7 +88,7 @@ UPDATE edificio SET uso='ADMINISTRATIVO' WHERE id IN (SELECT edificio_id FROM of
 -- Nombres oficiales según el árbol de uagrm.edu.bo; el nombre de Google Maps queda como alterno
 UPDATE oficina SET nombre_alterno='Departamento de Escalafón Docente', nombre='Escalafón Docente' WHERE codigo='VR1-007';
 UPDATE oficina SET nombre_alterno='Departamento de Evaluación y Acreditación', nombre='Evaluación y Acreditación' WHERE codigo='VR1-008';
-UPDATE oficina SET nombre_alterno='Dpto. Admisiones y Registros (OpenStreetMap)', nombre='Registro y Trámites' WHERE codigo='VR1-009';
+UPDATE oficina SET nombre_alterno='Departamento de Admisiones y Registros (OpenStreetMap)', nombre='Registro y Trámites' WHERE codigo='VR1-009';
 UPDATE oficina SET nombre_alterno='Departamento de Trámite, Registro y Títulos', nombre='Títulos' WHERE codigo='VR1-010';
 UPDATE oficina SET nombre_alterno='Dirección de Investigación Científica e Innovación Tecnológica (DICiT)', nombre='Dirección de Investigación, Ciencia, Innovación y Tecnología' WHERE codigo='VR1-011';
 UPDATE oficina SET nombre_alterno='Departamento de Orientación Vocacional', nombre='Orientación Vocacional' WHERE codigo='VR1-012';
