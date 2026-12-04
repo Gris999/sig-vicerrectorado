@@ -950,3 +950,10 @@ html.estatico #link-equipo,html.estatico a[href$='/docs']{display:none}
 .galeria .pista::-webkit-scrollbar{display:none}
 .galeria img{flex:0 0 100%;width:100%;aspect-ratio:16/10;object-fit:cover;scroll-snap-align:center;border-radius:14px;background:#111a30}
 .galeria .cuenta{position:absolute;right:10px;bottom:10px;z-index:1;padding:4px 9px;border-radius:12px;background:rgba(8,12,26,.75);color:#fff;font:600 11.5px/1 var(--texto,system-ui);pointer-events:none}
+
+/* Colisión de marcadores: el pin que choca se vuelve un punto (como Google/Apple Maps) */
+.leaflet-marker-icon.compacto .pin-of svg,.leaflet-marker-icon.compacto .pin-of span,
+.leaflet-marker-icon.compacto .pin-of .haz,.leaflet-marker-icon.compacto .pin-of .base{display:none}
+.leaflet-marker-icon.compacto .pin-of::after{content:'';position:absolute;left:11px;bottom:-5px;width:12px;height:12px;border-radius:50%;
+  background:var(--c);border:2px solid #fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 35%,transparent),0 1px 3px rgba(0,0,0,.5)}
+.leaflet-tooltip.oculta{display:none}

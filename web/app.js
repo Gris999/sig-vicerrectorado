@@ -48,6 +48,7 @@ function seleccionar(id) {
   if (SELECCION && MARCAS[SELECCION]) MARCAS[SELECCION].setIcon(iconoPin(MARCAS[SELECCION].feature.properties));
   SELECCION = id;
   if (id && MARCAS[id]) { MARCAS[id].setIcon(iconoPin(MARCAS[id].feature.properties, true)); MARCAS[id].setZIndexOffset(1000); }
+  requestAnimationFrame(despejar);
 }
 
 // ---------------------------------------------------------------- iconos
@@ -132,6 +133,32 @@ const etiquetasSegunZoom = () => {
   else if (mapa.hasLayer(capas.puntos)) mapa.removeLayer(capas.puntos);
 };
 mapa.on('zoomend', etiquetasSegunZoom);
+// Colisión de marcadores (técnica de Leaflet.LayerGroup.Collision de MazeMap y labelgun de Geovation, como hacen
+// Google/Apple Maps): se recorren las oficinas por prioridad; si un pin choca en pantalla con otro ya colocado se
+// muestra como un punto pequeño, y si solo choca su etiqueta, se oculta la etiqueta. Al acercar, todo reaparece.
+const PRIORIDAD = { DESPACHO: 0, ATENCION: 1, DIRECCION: 2 };   // el visitante busca sobre todo las de atención al público
+function despejar() {
+  const cajas = [], choca = b => cajas.some(c => b.x1 < c.x2 && b.x2 > c.x1 && b.y1 < c.y2 && b.y2 > c.y1);
+  const ls = []; capas.oficinas.eachLayer(l => ls.push(l));
+  const sel = l => l.getElement()?.querySelector('.pin-of.sel') ? -1 : 0;
+  ls.sort((a, b) => sel(a) - sel(b) || (PRIORIDAD[a.feature.properties.clasificacion] ?? 3) - (PRIORIDAD[b.feature.properties.clasificacion] ?? 3));
+  ls.forEach(l => {
+    const el = l.getElement(), tt = l.getTooltip(), te = tt?.isOpen?.() ? tt.getElement() : null;
+    if (!el) return;
+    const p = mapa.latLngToContainerPoint(l.getLatLng());
+    const pin = { x1: p.x - 15, x2: p.x + 15, y1: p.y - 40, y2: p.y };
+    const compacto = choca(pin);
+    el.classList.toggle('compacto', compacto);
+    if (compacto) { cajas.push({ x1: p.x - 6, x2: p.x + 6, y1: p.y - 6, y2: p.y + 6 }); te?.classList.add('oculta'); return; }
+    cajas.push(pin);
+    if (!te) return;
+    te.classList.remove('oculta');
+    const w = te.offsetWidth, h = te.offsetHeight || 22;
+    const lbl = { x1: p.x + 16, x2: p.x + 18 + w, y1: p.y - 26 - h / 2, y2: p.y - 26 + h / 2 };
+    if (choca(lbl) || mapa.getContainer().classList.contains('sin-etiquetas')) te.classList.add('oculta'); else cajas.push(lbl);
+  });
+}
+mapa.on('zoomend', () => requestAnimationFrame(despejar));
 Object.values(capas).forEach(c => c.addTo(mapa));
 L.control.layers({ 'Mapa suave': claro, 'Mapa a color': osm, 'Satélite': sat }, {
   'Oficinas del Vicerrectorado': capas.oficinas, 'Entradas, extintores y servicios': capas.puntos,
@@ -263,7 +290,7 @@ async function verOficina(id) {
   resaltado.clearLayers();
   if (!SIN_MOV) L.circleMarker(ll(f), { radius: 26, color: '#f2b84b', weight: 2, fillColor: '#f2b84b', fillOpacity: .15, className: 'halo', interactive: false }).addTo(resaltado);
   centrar(ll(f));
-  ['extintor', 'entrada', 'Baños'].map(primero).filter(Boolean).forEach(x =>
+  ['extintor', 'entrada', 'Baños'].map(primero).filter(x => x && x.properties.distancia_m <= 150).forEach(x =>
     L.polyline([ll(f), ll(x)], { color: '#f2b84b', weight: 2.5, opacity: .9, dashArray: '2 6', lineCap: 'round', className: 'brillo' }).addTo(resaltado));
 }
 
@@ -581,7 +608,7 @@ async function recargar() {
   deps.forEach(d => $('filtro-dep').add(new Option('  '.repeat(d.nivel) + d.nombre + (d.sigla ? ` (${d.sigla})` : ''), d.id)));
   clas.filter(c => ['DESPACHO', 'DIRECCION', 'ATENCION'].includes(c.codigo)).forEach(c => $('filtro-clas').add(new Option(c.nombre, c.codigo)));
   mapa.invalidateSize();
-  etiquetasSegunZoom();
+  etiquetasSegunZoom(); requestAnimationFrame(despejar);
   const campus = capas.zonas.getLayers().filter(l => l.feature.properties.tipo === 'campus');
   const mg = margenes();
   const marco = campus.length ? L.featureGroup(campus).getBounds() : capas.edificios.getBounds();
