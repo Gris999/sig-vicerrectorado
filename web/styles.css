@@ -879,3 +879,8 @@ html.estatico #link-equipo,html.estatico a[href$='/docs']{display:none}
   .l-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px 0;max-width:340px}
   .l-stats div,.l-stats div+div{border-left:0;justify-content:center;padding:4px 8px}
 }
+
+/* La lista de capas abierta no queda tapada por la leyenda (celular) */
+.leaflet-top.leaflet-right:has(.leaflet-control-layers-expanded){z-index:1001}
+.leaflet-container:has(.leaflet-control-layers-expanded) .leyenda{visibility:hidden}
+.leaflet-control-layers-expanded{max-height:calc(100% - 20px);overflow-y:auto!important}
