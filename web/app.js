@@ -2,12 +2,13 @@
 'use strict';
 
 // ---------------------------------------------------------------- simbología (una sola fuente para mapa y leyenda)
+// Colores institucionales UAGRM (uagrm.edu.bo): granate #880000, azul #00338D, verde #00843D, sobre base clara
 const SIM = {
-  oficina:  { DESPACHO: ['#f2b84b', 'Autoridad (Vicerrectorado)'], DIRECCION: ['#ff5c7c', 'Dirección / departamento'], ATENCION: ['#e9edf7', 'Atención al público (trámites)'] },
-  punto:    { entrada: ['#8a9bc4', 'Entrada / portón'], extintor: ['#ff5c7c', 'Extintor'], servicio: ['#c9d3ea', 'Servicio: baño, comida, salud…'] },
-  via:      { via_interna: ['#6f86c0', 'Vía interna', 2.2], sendero: ['#4b5d8a', 'Sendero peatonal', 1.1], escalera: ['#8a9bc4', 'Escalera', 2] },
-  edificio: { ADMINISTRATIVO: ['#5c1428', 'Edificio con oficinas del Vicerrectorado'], SERVICIO: ['#1f2a48', 'Edificio de servicios'], ACADEMICO: ['#151d33', 'Otros edificios / módulos'] },
-  zona:     { campus: ['#ff5c7c', 'Límite de la Ciudad Universitaria'], cancha: ['#1c3a33', 'Cancha'], jardin: ['#16302b', 'Jardín / área verde'], parqueo: ['#141b2e', 'Parqueo'] },
+  oficina:  { DESPACHO: ['#880000', 'Autoridad (Vicerrectorado)'], DIRECCION: ['#00338d', 'Dirección / departamento'], ATENCION: ['#00843d', 'Atención al público (trámites)'] },
+  punto:    { entrada: ['#5b6b8c', 'Entrada / portón'], extintor: ['#c5221f', 'Extintor'], servicio: ['#6b7686', 'Servicio: baño, comida, salud…'] },
+  via:      { via_interna: ['#a7b0c0', 'Vía interna', 2.4], sendero: ['#b9c0cc', 'Sendero peatonal', 1.2], escalera: ['#a7b0c0', 'Escalera', 2] },
+  edificio: { ADMINISTRATIVO: ['#880000', 'Edificio con oficinas del Vicerrectorado'], SERVICIO: ['#b8bfcc', 'Edificio de servicios'], ACADEMICO: ['#c9ced8', 'Otros edificios / módulos'] },
+  zona:     { campus: ['#880000', 'Límite de la Ciudad Universitaria'], cancha: ['#bcd9c4', 'Cancha'], jardin: ['#d3e6d3', 'Jardín / área verde'], parqueo: ['#e2e4e9', 'Parqueo'] },
 };
 const etiqueta = p => p.nombre.replace(/^(Departamento|Dirección|Oficina)( General)? de /, '').replace(/ \(.*\)$/, '').split(',')[0].slice(0, 24);
 const color = (grupo, k) => (SIM[grupo][k] || ['#888'])[0];
@@ -49,7 +50,7 @@ function iconoPunto(p, dest = false) {
 function iconoPin(p, sel = false) {
   const c = color('oficina', p.clasificacion);
   return L.divIcon({ className: '', iconSize: [34, 42], iconAnchor: [17, 41], tooltipAnchor: [14, -26],
-    html: `<div class="pin-of${sel ? ' sel' : ''}" style="--c:${c}"><i class="haz"></i><i class="base"></i><svg viewBox="0 0 34 42"><path d="M17 1.5C8.4 1.5 1.5 8.3 1.5 16.7 1.5 28 17 40.5 17 40.5s15.5-12.5 15.5-23.8C32.5 8.3 25.6 1.5 17 1.5z" fill="${c}" stroke="#fff" stroke-width="2"/></svg><span class="${corto(p).length > 4 ? 'xs ' : ''}${p.clasificacion === 'DIRECCION' ? '' : 'osc'}">${esc(corto(p))}</span></div>` });
+    html: `<div class="pin-of${sel ? ' sel' : ''}" style="--c:${c}"><i class="haz"></i><i class="base"></i><svg viewBox="0 0 34 42"><path d="M17 1.5C8.4 1.5 1.5 8.3 1.5 16.7 1.5 28 17 40.5 17 40.5s15.5-12.5 15.5-23.8C32.5 8.3 25.6 1.5 17 1.5z" fill="${c}" stroke="#fff" stroke-width="2"/></svg><span class="${corto(p).length > 4 ? 'xs ' : ''}">${esc(corto(p))}</span></div>` });
 }
 let SELECCION = null;
 function seleccionar(id) {
@@ -105,7 +106,7 @@ const capas = {
   }),
   edificios: L.geoJSON(null, {
     pane: 'edificios', renderer: lienzoEdif,
-    style: f => ({ color: f.properties.uso === 'ADMINISTRATIVO' ? '#ff5c7c' : '#7e96c8', weight: .8, opacity: f.properties.uso === 'ACADEMICO' ? .35 : .9, fillColor: color('edificio', f.properties.uso), fillOpacity: .7, className: f.properties.uso === 'ADMINISTRATIVO' ? 'brillo-edif' : '' }),
+    style: f => ({ color: f.properties.uso === 'ADMINISTRATIVO' ? '#880000' : '#9aa3b2', weight: .8, opacity: .9, fillColor: color('edificio', f.properties.uso), fillOpacity: .85, className: f.properties.uso === 'ADMINISTRATIVO' ? 'brillo-edif' : '' }),
     onEachFeature: (f, l) => { l.bindTooltip(f.properties.nombre); l.on('click', () => verContenido('edificio', f)); },
   }),
   vias: L.geoJSON(null, {
@@ -532,7 +533,7 @@ const capa3D = L.layerGroup().addTo(mapa);
 // Técnica de OSM Buildings clásico (github.com/kekscom/osmbuildings, BSD-2): cámara en perspectiva al pie
 // de la pantalla, techo = base alejada de la cámara según la altura, solo paredes visibles (backface culling),
 // dos tonos de pared según su orientación y edificios ordenados de lejos a cerca.
-const CAM_Z = 450, C3D = { techo: '#b02a48', borde: '#ff8fa6', pared: '#5e1527', paredAlt: '#7d1d35' };
+const CAM_Z = 450, C3D = { techo: '#b3343f', borde: '#880000', pared: '#6e0d17', paredAlt: '#8c1621' };
 function dibujar3D() {
   capa3D.clearLayers();
   if (mapa.getZoom() < 16) return;

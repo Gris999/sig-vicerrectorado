@@ -993,3 +993,78 @@ html.estatico #link-equipo,html.estatico a[href$='/docs']{display:none}
 .l-ir{color:var(--tinta-2);font-size:20px}
 .l-cargando{padding:16px;color:var(--tinta-2);font-size:14px}
 .l-pie{margin-top:28px;padding-bottom:28px}
+
+/* ============================================================
+   v2.0 · IDENTIDAD INSTITUCIONAL UAGRM
+   Colores de uagrm.edu.bo: granate #880000, azul #00338D, verde #00843D,
+   fondo claro, tipografía sobria, escudo oficial. Sin brillos ni neón.
+   ============================================================ */
+:root{
+  --uagrm-granate:#880000; --uagrm-rojo:#e30613; --uagrm-azul:#00338d; --uagrm-verde:#00843d;
+  --noche:#f3f4f7; --noche-2:#ffffff; --blanco:#ffffff; --fondo:#f3f4f7; --linea:#dfe3ea;
+  --tinta:#1a2232; --tinta-2:#4a5466; --suave:#687285; --tenue:#9aa2b1;
+  --cian:#880000; --cian-s:rgba(136,0,0,.25); --rosa:#880000; --oro:#00338d; --ambar:#b45309; --acero:#00338d;
+  --vidrio:rgba(255,255,255,.96); --vidrio-fuerte:#ffffff; --vidrio-borde:#dfe3ea; --vidrio-blur:none;
+  --guinda-vidrio:#880000;
+  --azul-50:#f2f5fb; --azul-100:#e1e8f5; --guinda-50:#fbf1f1; --guinda-100:#f3d9d9;
+  --titulos:'Merriweather Sans','Inter',system-ui,sans-serif;
+}
+body,#mapa,.leaflet-container{background:#eef0f3!important}
+.base-suave{filter:saturate(.55) brightness(1.02) contrast(.98)!important}
+.aurora,.l-fondo,.pin-of .haz{display:none!important}
+.brillo,.brillo-edif,.brillo-campus,.neon{filter:none!important}
+.pin-of svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))!important}
+.pin-of .base{background:rgba(0,0,0,.18)!important;box-shadow:none!important;filter:none!important}
+.pin-of span{color:#fff!important}
+.leaflet-tooltip.lbl{background:#fff!important;color:#1a2232!important;border:1px solid #dfe3ea!important;box-shadow:0 1px 3px rgba(16,24,40,.15)!important;font-weight:600}
+.leaflet-tooltip.lbl::before{display:none}
+.leaflet-bar a,.leaflet-control-layers,.leaflet-control-layers-toggle{background-color:#fff!important;color:#1a2232!important;border-color:#dfe3ea!important}
+.ic-serv{box-shadow:0 0 0 1.5px #fff,0 1px 3px rgba(0,0,0,.35)!important}
+
+/* Portada institucional */
+.landing{background:#fff!important;color:var(--tinta)}
+.l-top{border-bottom:4px solid var(--uagrm-granate);background:#fff}
+.l-hero{background:linear-gradient(180deg,#fff,#f6f7f9)}
+.l-hero h1{font-family:var(--titulos);color:#1a2232}
+.l-hero h1 em{color:var(--uagrm-granate);font-style:normal}
+.l-sub{color:var(--tinta-2)}
+.l-escudo{display:block;width:84px;height:118px;margin:0 auto 14px;object-fit:cover;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.l-franja{height:6px;background:linear-gradient(90deg,var(--uagrm-azul) 0 33.3%,var(--uagrm-rojo) 33.3% 66.6%,var(--uagrm-verde) 66.6%)}
+.l-buscar{background:#fff!important;border:1.5px solid #cfd5df!important;box-shadow:0 2px 6px rgba(16,24,40,.06)!important}
+.l-buscar input{color:var(--tinta)!important}
+.l-buscar button{background:var(--uagrm-granate)!important;color:#fff!important;box-shadow:none!important}
+.l-chips button{background:#fff!important;color:var(--tinta-2)!important;border:1px solid #dfe3ea!important}
+.l-chips button:hover{border-color:var(--uagrm-granate)!important;color:var(--uagrm-granate)!important}
+.l-chips .ico{fill:var(--uagrm-granate)!important}
+.l-link{background:#fff!important;color:var(--uagrm-granate)!important;border:1px solid var(--uagrm-granate)!important}
+.l-oficinas{background:#fff!important;border-color:#dfe3ea!important}
+.l-oficinas button:hover{background:#f6f7f9}
+.l-sig{background:var(--c)!important;color:#fff!important;box-shadow:none!important}
+.l-dir-cab h2{color:var(--uagrm-granate)}
+.l-pie{color:var(--suave)}
+.l-top{background:var(--uagrm-granate)!important;border-bottom:0!important}
+.l-top .l-link{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.6)!important}
+.l-buscar svg{fill:var(--suave)!important}
+/* controles del mapa en claro (estilo Google Maps) */
+.leaflet-control-zoom,.norte,.btn-ubic,.leyenda,.leaflet-control-layers{background:#fff!important;color:#1a2232!important;border:1px solid #dfe3ea!important;
+  box-shadow:0 1px 4px rgba(16,24,40,.18)!important;backdrop-filter:none!important}
+.leaflet-control-zoom a{background:#fff!important;color:#1a2232!important}
+.btn-ubic svg,.norte svg,.leaflet-control-zoom a{fill:#1a2232;color:#1a2232}
+.leyenda,.leyenda *{color:#1a2232}
+.leyenda summary,.leyenda h4{color:var(--uagrm-granate)!important}
+.leaflet-control-scale-line,.leaflet-control-attribution{background:rgba(255,255,255,.85)!important;color:#4a5466!important;border-color:#9aa2b1!important;text-shadow:none!important}
+.leaflet-control-attribution a{color:#00338d!important}
+#texto{background:#fff!important;color:#1a2232!important;border:1px solid #dfe3ea!important;box-shadow:0 2px 6px rgba(16,24,40,.12)!important}
+#texto::placeholder{color:#687285!important}
+.buscador svg{fill:#687285}
+#toast{background:#1a2232!important;color:#fff!important}
+.tab{color:#4a5466!important}
+.tab.activo{color:var(--uagrm-granate)!important;border-color:var(--uagrm-granate)!important}
+.hoja,#panel{background:#fff!important;color:#1a2232}
+.accion{background:#fff!important;color:var(--uagrm-azul)!important;border:1px solid #cfd5df!important;box-shadow:none!important}
+.accion svg{fill:currentColor!important;color:currentColor}
+.accion.principal{background:var(--uagrm-granate)!important;color:#fff!important;border-color:var(--uagrm-granate)!important}
+.accion:hover{border-color:var(--uagrm-azul)!important}
+.etq{background:#f3f4f7!important;color:#1a2232!important;border:1px solid #dfe3ea!important}
+.ficha h2 small{color:var(--uagrm-granate)!important}
+.ficha a:not(.accion),.datos a{color:var(--uagrm-azul)!important}
