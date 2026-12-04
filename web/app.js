@@ -751,9 +751,16 @@ async function trazarRuta(destino, nombre, gmaps) {
   const eo = engancharEn(GRAFO, origen), ed = engancharEn(GRAFO, L.latLng(destino));
   const r = eo && ed && caminoMasCorto(GRAFO, eo, ed);
   quitarRuta();
-  const lejos = origen.distanceTo(eo?.q || origen) > 400;
-  const linea = r ? [origen, ...r.camino, L.latLng(destino)] : [origen, L.latLng(destino)];
-  const metros = r ? origen.distanceTo(r.camino[0]) + r.metros + r.camino.at(-1).distanceTo(destino) : origen.distanceTo(destino);
+  const lejos = origen.distanceTo(eo?.q || origen) > 150;
+  let linea = r ? [origen, ...r.camino, L.latLng(destino)] : [origen, L.latLng(destino)];
+  let metros = r ? origen.distanceTo(r.camino[0]) + r.metros + r.camino.at(-1).distanceTo(destino) : origen.distanceTo(destino);
+  // Fuera del campus: tramo por las calles reales (OSRM a pie) hasta la entrada más cercana, y luego los senderos del campus
+  let calles = false;
+  if (lejos && r) try {
+    const a = r.camino[0], u = `https://routing.openstreetmap.de/routed-foot/route/v1/foot/${origen.lng},${origen.lat};${a.lng},${a.lat}?overview=full&geometries=geojson`;
+    const j = await (await fetch(u)).json(), ruta = j.routes?.[0];
+    if (ruta) { linea = [...ruta.geometry.coordinates.map(([x, y]) => L.latLng(y, x)), ...r.camino, L.latLng(destino)]; metros = ruta.distance + r.metros + r.camino.at(-1).distanceTo(destino); calles = true; }
+  } catch (_) {}
   const osc = document.documentElement.classList.contains('oscuro');
   const [borde, tinta] = osc ? ['#2a0d0d', '#f87171'] : ['#fff', '#880000'];
   capaRuta = L.layerGroup([
@@ -765,7 +772,7 @@ async function trazarRuta(destino, nombre, gmaps) {
   $('mapa').classList.add('con-ruta');
   const min = Math.max(1, Math.round(metros / 75));
   const t = document.createElement('div'); t.className = 'tarjeta-ruta'; t.setAttribute('role', 'status');
-  t.innerHTML = `<div><b>${min} min</b> a pie · ${metros < 1000 ? Math.round(metros) + ' m' : (metros / 1000).toFixed(1).replace('.', ',') + ' km'}<small>${lejos ? 'Estás lejos del campus: la ruta es aproximada' : 'Hasta ' + esc(nombre)}</small></div>
+  t.innerHTML = `<div><b>${min} min</b> a pie · ${metros < 1000 ? Math.round(metros) + ' m' : (metros / 1000).toFixed(1).replace('.', ',') + ' km'}<small>${lejos && !calles ? 'Sin conexión al mapa de calles: la ruta es aproximada' : 'Hasta ' + esc(nombre)}</small></div>
     <a href="${gmaps}" target="_blank" rel="noopener">Google Maps</a><button type="button" aria-label="Quitar la ruta">✕</button>`;
   t.querySelector('button').onclick = quitarRuta;
   $('mapa').appendChild(t); L.DomEvent.disableClickPropagation(t);

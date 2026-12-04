@@ -7,8 +7,10 @@ let head = null, cargando = null, caja = null, seguir = 0;
 function texto() {
   const p = window.OFICINA_ACTUAL, abierta = p && document.querySelector('.ficha h2')?.textContent === p.nombre;
   if (!abierta) return 'Hola, soy tu guía del Vicerrectorado. Busca un trámite o toca una oficina en el mapa, y te digo dónde queda y cómo llegar.';
-  const donde = [p.edificio, p.piso].filter(Boolean).join(', ').replace(/ · /g, ', ');
-  return `${p.nombre}${donde ? ' está en ' + donde : ''}. ${p.funcion ? p.funcion.split('.')[0] + '. ' : ''}Toca Cómo llegar y te muestro la ruta a pie desde donde estás.`;
+  let donde = [p.edificio, p.piso].filter(Boolean).join(', ').replace(/ · /g, ', ');
+  if (donde && donde.toLowerCase().includes(p.nombre.toLowerCase())) donde = donde.replace(new RegExp('edificio del ' + p.nombre, 'i'), 'su propio edificio');
+  const que = p.funcion ? p.funcion.split('.')[0].replace(/^(instancia|unidad|oficina|departamento|direcci[oó]n)\b[^,]*? que /i, 'Aquí se ') : '';
+  return `${p.nombre} queda en ${donde || 'el campus'}. ${que ? que + '. ' : ''}Si quieres, te marco la ruta a pie.`;
 }
 
 // Voces de mujer en español por nombre (macOS, Windows, Chrome); nunca las de hombre
@@ -69,7 +71,7 @@ async function abrir() {
       head = new TalkingHead(caja.querySelector('.guia-3d'), { lipsyncModules: ['pt_br'], lipsyncLang: 'pt_br', cameraView: 'upper',
         cameraRotateEnable: false, modelFPS: 30, modelPixelRatio: Math.min(2, devicePixelRatio), avatarMood: 'happy', ttsEndpoint: null });
       await head.showAvatar({ url: BASE + 'brunette.glb', body: 'F', avatarMood: 'happy', lipsyncLang: 'pt_br' });
-      await poleraUagrm();
+      await poleraUagrm(); await rubiaSinLentes();
     })();
     await cargando;
     caja.classList.remove('cargando');
@@ -98,6 +100,22 @@ async function poleraUagrm() {
     x.save(); x.beginPath(); x.ellipse(cx, cy, 96 * k, 140 * k, 0, 0, 7); x.clip(); x.drawImage(e, cx - 117 * k, cy - 170 * k, 234 * k, 328 * k); x.restore(); } catch (_) {}
   const t = new THREE.CanvasTexture(c); t.flipY = mat.map.flipY; t.colorSpace = mat.map.colorSpace; t.wrapS = mat.map.wrapS; t.wrapT = mat.map.wrapT;
   mat.map = t; mat.needsUpdate = true;
+}
+// Pelo rubio y sin lentes
+async function rubiaSinLentes() {
+  const THREE = await import('three'), a = head.armature;
+  const lentes = a?.getObjectByName('Wolf3D_Glasses'); if (lentes) lentes.visible = false;
+  const mat = a?.getObjectByName('Wolf3D_Hair')?.material, img = mat?.map?.image; if (!img) return;
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+  const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+  for (let i = 0; i < p.length; i += 4) {
+    const l = Math.min(1, (p[i] + p[i + 1] + p[i + 2]) / 765 * 2.2 + .35);   // mechas: conserva el brillo relativo
+    p[i] = 232 * l; p[i + 1] = 190 * l; p[i + 2] = 120 * l;
+  }
+  x.putImageData(d, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.flipY = mat.map.flipY; t.colorSpace = mat.map.colorSpace; t.wrapS = mat.map.wrapS; t.wrapT = mat.map.wrapT;
+  mat.map = t; if (mat.color) mat.color.set(0xffffff); mat.needsUpdate = true;
 }
 function cerrar() { speechSynthesis.cancel(); head?.stopSpeaking?.(); head?.stop?.(); cancelAnimationFrame(seguir); if (caja) caja.hidden = true; }
 
