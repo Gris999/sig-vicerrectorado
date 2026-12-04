@@ -1068,3 +1068,42 @@ body,#mapa,.leaflet-container{background:#eef0f3!important}
 .etq{background:#f3f4f7!important;color:#1a2232!important;border:1px solid #dfe3ea!important}
 .ficha h2 small{color:var(--uagrm-granate)!important}
 .ficha a:not(.accion),.datos a{color:var(--uagrm-azul)!important}
+
+/* ============================================================
+   v2.1 · VIDRIO (Apple HIG · Materials) + MARCA DE AGUA
+   Superficies flotantes sobre el mapa = material translúcido con desenfoque.
+   Más grande ⇒ más grueso (más blur y sombra). Nunca vidrio sobre vidrio.
+   ============================================================ */
+:root{
+  --vidrio-grueso:rgba(255,255,255,.74); --vidrio-fino:rgba(255,255,255,.62);
+  --blur-grueso:blur(28px) saturate(180%); --blur-fino:blur(16px) saturate(170%);
+  --filo:inset 0 1px 0 rgba(255,255,255,.7);
+}
+/* hoja inferior (Explorar · Cerca de mí · Datos) */
+.hoja,#panel{background:var(--vidrio-grueso)!important;-webkit-backdrop-filter:var(--blur-grueso);backdrop-filter:var(--blur-grueso);
+  border:1px solid rgba(255,255,255,.55)!important;box-shadow:var(--filo),0 -8px 32px rgba(16,24,40,.16)!important}
+.hoja .cabecera,.segmentos,.hoja .cuerpo{background:transparent!important}
+.segmentos{border-bottom:1px solid rgba(26,34,50,.08)!important}
+.tab{font-weight:600}
+/* controles, leyenda y buscador: vidrio fino */
+.leaflet-control-zoom,.norte,.btn-ubic,.leyenda,.leaflet-control-layers,#texto{background:var(--vidrio-fino)!important;
+  -webkit-backdrop-filter:var(--blur-fino);backdrop-filter:var(--blur-fino);border:1px solid rgba(255,255,255,.6)!important;
+  box-shadow:var(--filo),0 2px 10px rgba(16,24,40,.14)!important}
+.leaflet-control-zoom a{background:transparent!important}
+.leyenda *{font-weight:500}
+/* dentro del vidrio, las tarjetas son sólidas (no vidrio sobre vidrio) */
+.hoja .acceso,.hoja .tarjeta,.hoja .accion,.hoja .precios,.hoja .cerca li{background:rgba(255,255,255,.9)!important}
+
+/* marca de agua: el escudo, tenue y monocromo, como en las páginas de la UAGRM */
+.hoja::after,.l-hero::before{content:'';position:absolute;pointer-events:none;background:url(/static/img/escudo-uagrm.jpg) center/cover no-repeat;
+  border-radius:50%;filter:grayscale(1) contrast(1.4);mix-blend-mode:multiply;opacity:.06}
+.hoja::after{width:190px;height:266px;right:-30px;bottom:-24px;z-index:0}
+.hoja>*{position:relative;z-index:1}
+.l-hero{position:relative;overflow:hidden}
+.l-hero::before{width:360px;height:504px;left:50%;top:50%;transform:translate(-50%,-46%);opacity:.05;z-index:0}
+.l-hero>*{position:relative;z-index:1}
+.l-escudo{display:none}
+
+@media (prefers-reduced-transparency: reduce){
+  .hoja,#panel,.leaflet-control-zoom,.norte,.btn-ubic,.leyenda,.leaflet-control-layers,#texto{background:#fff!important;backdrop-filter:none!important}
+}

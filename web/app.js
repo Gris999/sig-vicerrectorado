@@ -258,10 +258,6 @@ function ficha(p, cercanos = '') {
   const tipoC = color('oficina', p.clasificacion);
   return `<article class="ficha">
     <h2>${esc(p.nombre)}${p.sigla ? ` <small>${esc(p.sigla)}</small>` : ''}</h2>
-    <p class="ruta">${esc(p.depende_de ? p.depende_de + ' › ' : '')}${esc(p.dependencia)}</p>
-    ${p.nombre_alterno ? `<p class="alias">También figura como: ${esc(p.nombre_alterno)}</p>` : ''}
-    <div class="etiquetas"><span class="etq"><i style="background:${tipoC}"></i>${esc(SIM.oficina[p.clasificacion]?.[1] || p.clasificacion_nombre)}</span>
-</div>
     ${galeria(p.foto, p.nombre)}
     <div class="acciones">
       <a class="accion principal" href="${ruta}" target="_blank" rel="noopener">${svg('caminar')}Cómo llegar</a>
@@ -279,7 +275,7 @@ function ficha(p, cercanos = '') {
     ${p.indicaciones ? `<div class="seccion-f aviso"><h3>Ten en cuenta</h3><ul>${p.indicaciones.split(/\.\s+/).filter(Boolean).map(t => `<li>${esc(t.replace(/\.$/, ''))}.</li>`).join('')}</ul></div>` : ''}
     ${tramites}${cercanos}
     <div class="seccion-f"><details class="tec"><summary>Datos técnicos (SIG)</summary><dl>
-      <dt>Código</dt><dd>${esc(p.codigo)}</dd><dt>Clasificación</dt><dd>${esc(p.clasificacion_nombre)}</dd>
+      <dt>Código</dt><dd>${esc(p.codigo)}</dd><dt>Depende de</dt><dd>${esc(p.depende_de ? p.depende_de + ' › ' : '')}${esc(p.dependencia)}</dd>${p.nombre_alterno ? `<dt>También figura como</dt><dd>${esc(p.nombre_alterno)}</dd>` : ''}<dt>Clasificación</dt><dd>${esc(p.clasificacion_nombre)}</dd>
       <dt>Coordenadas</dt><dd>${p.lat}, ${p.lon} (WGS 84)</dd><dt>Precisión</dt><dd>±${p.precision_m ?? '?'} m</dd>
       <dt>Fuente</dt><dd>${esc(p.metodo_captura)}</dd><dt>Fecha</dt><dd>${esc(p.fecha_captura)}</dd>
       ${p.alcance === 'condicional' ? '<dt>Alcance</dt><dd>A confirmar con el docente</dd>' : ''}</dl></details></div>
