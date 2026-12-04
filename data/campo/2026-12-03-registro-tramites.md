@@ -17,6 +17,13 @@ Fotos: `data/campo/fotos/registro-tramites/01.jpg` … `13.jpg` (no se publican 
 | Ventanilla 04 ("caja 4") | -17.777583 | -63.190528 | https://maps.app.goo.gl/M8SQUduMbHoKFqa47 |
 | Ventanilla 05 ("caja 5") | -17.777556 | -63.190528 | https://maps.app.goo.gl/4kGsvxJK5GCiq8MaA |
 | Ventanilla 06 ("caja 6") | -17.777556 | -63.190556 | https://maps.app.goo.gl/wYdCNiK2jvGJ2VGr5 |
+| Ventanilla 07 ("caja 7") | -17.777556 | -63.190556 | https://maps.app.goo.gl/7fopbN3NaCWuT4PB7 |
+| Ventanilla 08 ("caja 8") | -17.777528 | -63.190556 | https://maps.app.goo.gl/VdnbH65UnhwZU5fA9 |
+| Ventanilla 09 ("caja 9") | -17.777528 | -63.190556 | https://maps.app.goo.gl/soUZ9FwcrXBZBLnX6 |
+| Ventanilla 10 ("caja 10") | -17.777500 | -63.190556 | https://maps.app.goo.gl/pJgzjxwbF3FE3xSK8 |
+| Ventanilla 11 ("caja 11") | -17.777500 | -63.190556 | https://maps.app.goo.gl/eGVaHYP2iUNDtqcB9 |
+| Ventanilla 12 ("caja 12") | -17.777500 | -63.190556 | https://maps.app.goo.gl/J9LRhitiiT1LPLEd6 |
+| **Salida de emergencia** | -17.777500 | -63.190528 | https://maps.app.goo.gl/3C37Kw5b4qFtN4x29 |
 
 Precisión: salvo la Secretaría, los puntos se leyeron en grados-minutos-segundos con un decimal (±3 m).
 Los 5 puntos están a menos de 3 m entre sí (son ambientes del mismo edificio) y a 14–18 m de los
@@ -25,9 +32,16 @@ puntos anteriores de *Registro y Trámites* (OSM) y *Títulos* (Google Maps).
 ## Datos de la oficina
 - **Jefa del Departamento:** MSc. Claudia Paola Arnez Ferrel (cartel en la ventanilla 02).
 - **Correo institucional:** registroytramites@uagrm.edu.bo
-- **Atención:** 6 ventanillas numeradas (01 a 06) a lo largo de una galería techada, con bancas de espera.
+- **Atención:** 12 ventanillas numeradas (01 a 12) a lo largo de una galería techada, con bancas de espera.
 - **Entrada del departamento:** puerta con rótulo "Departamento de Registro y Trámites" (acceso solo para personal autorizado); el público se atiende por las ventanillas.
 - La cartelera de trámites y certificados está entre las ventanillas.
+
+## Avisos en las ventanillas
+- Junto a la 07 hay una ventanilla sin número rotulada **"Recepción de recibos de certificaciones"**.
+- Ventanillas 07 y 09: **"Esta ventanilla no es caja para realizar pagos. Caja es el siguiente pabellón"** (con flecha).
+- Ventanilla 11: **"Atención de Certif. No Deudor → Ventanilla #2"**.
+- Ventanilla con rótulo **"Información"** y un QR: *"¿Necesita orientación para realizar un trámite?"* (guías y formularios).
+- **Salida de emergencia** señalizada (puerta de madera con letrero verde).
 
 ## Observaciones
 - Ventanilla con rótulo **"Ventanilla 01 · Dpto. Registro y Trámites U.A.G.R.M."**.
