@@ -6,11 +6,10 @@ let head = null, cargando = null, caja = null, seguir = 0;
 
 function texto() {
   const p = window.OFICINA_ACTUAL, abierta = p && document.querySelector('.ficha h2')?.textContent === p.nombre;
-  if (!abierta) return 'Hola, soy tu guía del Vicerrectorado. Busca un trámite o toca una oficina en el mapa, y te digo dónde queda y cómo llegar.';
+  if (!abierta) return 'Hola. Pregúntame por un trámite y te digo dónde es.';
   let donde = [p.edificio, p.piso].filter(Boolean).join(', ').replace(/ · /g, ', ');
   if (donde && donde.toLowerCase().includes(p.nombre.toLowerCase())) donde = donde.replace(new RegExp('edificio del ' + p.nombre, 'i'), 'su propio edificio');
-  const que = p.funcion ? p.funcion.split('.')[0].replace(/^(instancia|unidad|oficina|departamento|direcci[oó]n)\b[^,]*? que /i, 'Aquí se ') : '';
-  return `${p.nombre} queda en ${donde || 'el campus'}. ${que ? que + '. ' : ''}Si quieres, te marco la ruta a pie.`;
+  return `${p.nombre} queda en ${donde || 'el campus'}. ¿Te marco la ruta?`;
 }
 
 // Voces de mujer en español por nombre (macOS, Windows, Chrome); nunca las de hombre
@@ -135,20 +134,25 @@ function escuchar() {
 }
 async function preguntar(t) {
   globo('“' + t + '”');
+  const p = window.OFICINA_ACTUAL;
+  if (p && /^\s*(s[ií]|dale|ok|claro|por favor|m[aá]rcala|bueno)\b/i.test(t)) {   // responde al «¿Te marco la ruta?»
+    const b = document.getElementById('btn-ruta'), ok = b && await trazarRuta(L.latLng([p.lat, p.lon]), p.nombre, b.dataset.gmaps);
+    hablar(ok ? `Listo. Sigue la línea hasta ${p.nombre}.` : 'Activa tu ubicación para ver la ruta.'); return;
+  }
   const quiereRuta = /llego|llegar|ruta|c[oó]mo voy|ir a|llevar/i.test(t);
   const limpio = t.replace(/[¿?¡!.,]/g, ' ').replace(RELLENO, ' ').replace(/\s+/g, ' ').trim();
   const intentos = [limpio, ...limpio.split(' ').filter(w => w.length > 3).sort((a, b) => b.length - a.length)];
   let of = null;
   for (const q of intentos) { if (!q) continue;
     try { const r = await api('/api/oficinas?texto=' + encodeURIComponent(q)); if (r.features.length) { of = r.features[0]; break; } } catch (_) {} }
-  if (!of) { hablar(`No encontré eso. Prueba preguntando por un trámite, por ejemplo kardex, título, becas o admisión.`); return; }
+  if (!of) { hablar(`No lo encontré. Prueba con kardex, título o becas.`); return; }
   if (!document.getElementById('landing').hidden) entrarAlMapa();
   await verOficina(of.properties.id);
   setTimeout(() => globo(''), 2500);
   if (quiereRuta) {
     const b = document.getElementById('btn-ruta'), ok = b && await trazarRuta(L.latLng([of.geometry.coordinates[1], of.geometry.coordinates[0]]), of.properties.nombre, b.dataset.gmaps);
-    hablar(ok ? `Te marqué la ruta a pie hasta ${of.properties.nombre}. Sigue la línea en el mapa.`
-              : `${of.properties.nombre} es la oficina que buscas. Activa tu ubicación y toca Cómo llegar para ver la ruta.`);
+    hablar(ok ? `Listo. Sigue la línea hasta ${of.properties.nombre}.`
+              : `Es en ${of.properties.nombre}. Activa tu ubicación para ver la ruta.`);
   }
   else hablar(texto());
 }

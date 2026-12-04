@@ -225,6 +225,10 @@ function mostrar(html) {
   $('portada').hidden = true;
   resultado.innerHTML = `<button class="volver" type="button">${svg('volver')}Volver</button>` + html;
   abrirHoja();
+  // Cada sección de información es desplegable: la ficha se ve limpia y cada quien abre lo que necesita
+  resultado.querySelectorAll('.ficha .seccion-f').forEach(sec => { const h = sec.querySelector(':scope > h3'); if (!h) return;
+    const d = document.createElement('details'); d.className = sec.className + ' pleg';
+    const s = document.createElement('summary'); s.innerHTML = h.innerHTML; h.remove(); d.append(s, ...sec.childNodes); sec.replaceWith(d); });
   resultado.querySelector('.volver').onclick = inicio;
   resultado.querySelectorAll('[data-oficina]').forEach(el => el.onclick = () => verOficina(+el.dataset.oficina));
   $('cuerpo').scrollTop = 0;
@@ -260,7 +264,7 @@ function ficha(p, cercanos = '') {
   const dato = (ic, k, v) => v ? `<li>${svg(ic)}<span><span class="k">${k}</span><span class="v">${v}</span></span></li>` : '';   // como Google Maps: un dato que no hay no se muestra
   const lista = p.tramites ? p.tramites.split(/;(?![^(]*\))/).map(t => t.trim()).filter(Boolean) : [];
   const fila = t => { const m = t.match(/^(.*?)\s*\((Bs [^)]*)\)$/); const n = m ? m[1] : t; return `<li><span>${esc(n.charAt(0).toUpperCase() + n.slice(1))}</span>${m ? `<b>${esc(m[2])}</b>` : ''}</li>`; };
-  const VISIBLES = 6;
+  const VISIBLES = 99;   // la sección ya es desplegable
   const tramites = lista.length ? `<div class="seccion-f"><h3>¿Qué trámites hago aquí?${lista.length > 1 ? ` <small>${lista.length}</small>` : ''}</h3>
     <ul class="precios">${lista.slice(0, VISIBLES).map(fila).join('')}</ul>
     ${lista.length > VISIBLES ? `<details class="mas"><summary>Ver los ${lista.length} trámites</summary><ul class="precios">${lista.slice(VISIBLES).map(fila).join('')}</ul></details>` : ''}</div>` : '';

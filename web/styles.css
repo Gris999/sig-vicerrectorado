@@ -1581,3 +1581,17 @@ html.oscuro .guia-preg input{color:#e8edf7}
 /* v2.8.36 · guía: barra de preguntas dentro de la pantalla; avatar más pequeño en celular */
 @media (min-width:601px){.guia{bottom:30px!important}.guia-preg{left:auto;right:0;transform:none;width:280px}}
 @media (max-width:600px){.guia{width:112px!important;height:205px}.guia-x{left:88px;top:44px}.guia-globo{top:0}}
+/* v2.8.42 · secciones desplegables de la ficha */
+details.pleg{padding-top:0}
+details.pleg>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--tinta,#1f2937);padding:14px 0;min-height:44px}
+details.pleg>summary::-webkit-details-marker{display:none}
+details.pleg>summary::after{content:'';margin-left:auto;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);opacity:.5;transition:transform .2s}
+details.pleg[open]>summary::after{transform:rotate(-135deg)}
+details.pleg[open]{padding-bottom:12px}
+details.pleg>summary small{margin-left:4px}
+.oscuro details.pleg>summary{color:#e5e7eb}
+details.pleg.aviso>summary{color:var(--oro)}
+.seccion-f:has(>details.tec){padding-top:0}
+.seccion-f>details.tec>summary{padding:14px 0;min-height:44px;display:flex;align-items:center}
+details.pleg.aviso>summary{color:#a16207}
+.oscuro details.pleg.aviso>summary{color:#fbbf24}
