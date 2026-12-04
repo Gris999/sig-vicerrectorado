@@ -82,6 +82,8 @@ norte.addTo(mapa);
 mapa.createPane('zonas').style.zIndex = 380;
 mapa.createPane('edificios').style.zIndex = 390;
 mapa.createPane('vias').style.zIndex = 395;
+// Rendimiento: ~400 edificios y caminos se dibujan en un lienzo (canvas) en lugar de cientos de nodos SVG
+const lienzoEdif = L.canvas({ pane: 'edificios', padding: .3 }), lienzoVias = L.canvas({ pane: 'vias', padding: .3 });
 
 const capas = {
   zonas: L.geoJSON(null, {
@@ -92,12 +94,12 @@ const capas = {
     onEachFeature: (f, l) => { if (f.properties.tipo !== 'campus') { l.bindTooltip(etiquetaZona(f.properties)); l.on('click', () => verContenido('zona', f)); } },
   }),
   edificios: L.geoJSON(null, {
-    pane: 'edificios',
+    pane: 'edificios', renderer: lienzoEdif,
     style: f => ({ color: f.properties.uso === 'ADMINISTRATIVO' ? '#ff5c7c' : '#7e96c8', weight: .8, opacity: f.properties.uso === 'ACADEMICO' ? .35 : .9, fillColor: color('edificio', f.properties.uso), fillOpacity: .7, className: f.properties.uso === 'ADMINISTRATIVO' ? 'brillo-edif' : '' }),
     onEachFeature: (f, l) => { l.bindTooltip(f.properties.nombre); l.on('click', () => verContenido('edificio', f)); },
   }),
   vias: L.geoJSON(null, {
-    pane: 'vias',
+    pane: 'vias', renderer: lienzoVias,
     style: f => { const [c, , w] = SIM.via[f.properties.tipo] || ['#999', '', 2]; return { color: c, weight: w, opacity: f.properties.tipo === 'sendero' ? .35 : .75, dashArray: f.properties.tipo === 'sendero' ? '2 4' : null, className: f.properties.tipo === 'via_interna' ? 'neon' : '' }; },
     onEachFeature: (f, l) => l.bindTooltip(`${SIM.via[f.properties.tipo]?.[1] || 'Vía'}${f.properties.nombre ? ': ' + f.properties.nombre : ''} · ${Math.round(f.properties.longitud_m)} m`),
   }),

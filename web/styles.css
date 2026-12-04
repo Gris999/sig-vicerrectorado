@@ -855,3 +855,22 @@ html.estatico #link-equipo,html.estatico a[href$='/docs']{display:none}
 .ficha .foto figcaption{font-size:11.5px;color:var(--tenue);padding:6px 10px;background:rgba(255,255,255,.03)}
 .seccion-f.aviso ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--tinta-2);font-size:13px}
 .seccion-f.aviso h3{color:var(--oro)}
+
+/* ============================================================
+   v1.5 · RENDIMIENTO
+   - Edificios y caminos en canvas (sin filtros por figura)
+   - Columnas de luz quietas salvo en la oficina elegida
+   - En celular: sin luces de fondo animadas y desenfoque más liviano
+   ============================================================ */
+.pin-of .haz{animation:none;opacity:.55}
+.pin-of.sel .haz{animation:haz 2.6s ease-in-out infinite}
+.l-glow{animation:none}
+@media (max-width:1024px),(pointer:coarse){
+  :root{--vidrio-blur:saturate(150%) blur(14px)}
+  .aurora{display:none}
+  .l-fondo{-webkit-mask-image:none;mask-image:none;opacity:.6}
+  .l-glow{filter:blur(40px);opacity:.35}
+  .brillo-campus{filter:none}
+  .pin-of svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+  .t-card,.leyenda,.leaflet-bar,.leaflet-control-layers,.norte,.btn-ubic,.leaflet-tooltip.lbl{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(12,18,38,.9)!important}
+}
