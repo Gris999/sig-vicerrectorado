@@ -3,12 +3,13 @@
 
 const landing = $('landing');
 const saltarPortada = ['oficina', 'mapa', 'equipo'].some(k => new URLSearchParams(location.search).has(k));
-if (saltarPortada) landing.classList.add('oculta');
+if (saltarPortada) { landing.classList.add('oculta'); landing.hidden = true; }
 document.body.classList.toggle('en-portada', !saltarPortada);
 
 function entrarAlMapa(q) {
   landing.classList.add('oculta');
   document.body.classList.remove('en-portada');
+  setTimeout(() => { landing.hidden = true; }, SIN_MOV ? 0 : 360);
   setTimeout(() => {
     mapa.invalidateSize();
     if (q) return buscar(q);
@@ -17,7 +18,8 @@ function entrarAlMapa(q) {
   }, SIN_MOV ? 0 : 320);
 }
 function volverAPortada() {
-  landing.classList.remove('oculta');
+  landing.hidden = false;
+  requestAnimationFrame(() => landing.classList.remove('oculta'));
   document.body.classList.add('en-portada');
   history.replaceState(null, '', location.pathname);
   $('l-texto').focus();

@@ -68,7 +68,7 @@ def csv_resp(rows, nombre):
 OF_COLS = """o.id, o.codigo, o.nombre, o.nombre_alterno, o.sigla, o.clasificacion, c.nombre AS clasificacion_nombre, o.funcion, o.tramites,
   o.piso, coalesce(o.responsable, CASE WHEN d.nivel=0 THEN d.responsable END) AS responsable,
   coalesce(o.cargo_responsable, CASE WHEN d.nivel=0 THEN d.cargo END) AS cargo_responsable,
-  o.horario, o.telefono, o.email, o.web, o.foto, o.precision_m::float, o.metodo_captura, o.fecha_captura::text, o.verificado,
+  o.horario, o.telefono, o.email, o.web, o.foto, o.precision_m::float, o.metodo_captura, o.fecha_captura::text, o.verificado, o.verificacion, o.indicaciones,
   d.id AS dependencia_id, d.nombre AS dependencia, d.sigla AS dependencia_sigla, d.alcance,
   p.nombre AS depende_de, e.id AS edificio_id, e.codigo AS edificio_codigo, e.nombre AS edificio,
   round(ST_Y(o.geom)::numeric,7)::float AS lat, round(ST_X(o.geom)::numeric,7)::float AS lon,
@@ -271,7 +271,7 @@ class NuevaOficina(BaseModel):
 
 
 EDITABLES = {"nombre", "nombre_alterno", "sigla", "clasificacion", "funcion", "tramites", "piso", "responsable", "cargo_responsable",
-             "horario", "telefono", "email", "web", "foto", "precision_m", "verificado", "dependencia_id"}
+             "horario", "telefono", "email", "web", "foto", "precision_m", "verificado", "verificacion", "indicaciones", "dependencia_id"}
 
 
 @app.post("/api/puntos", tags=["Edición"], dependencies=[Depends(admin)], summary="Digitalizar un punto (entrada, extintor o servicio)")

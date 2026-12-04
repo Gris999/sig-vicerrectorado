@@ -79,6 +79,8 @@ CREATE TABLE oficina (
   metodo_captura    TEXT NOT NULL,
   fecha_captura     DATE NOT NULL DEFAULT CURRENT_DATE,
   verificado        BOOLEAN NOT NULL DEFAULT false,
+  verificacion      TEXT CHECK (verificacion IN ('campo','grupo')),  -- campo = levantamiento GPS; grupo = confirmada por el grupo
+  indicaciones      TEXT,                      -- avisos útiles para el visitante
   capa              TEXT NOT NULL DEFAULT 'VICERRECTORADO_1',
   geom              geometry(Point, 4326) NOT NULL
 );

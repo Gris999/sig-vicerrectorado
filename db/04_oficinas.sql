@@ -93,3 +93,34 @@ UPDATE oficina SET nombre_alterno='Departamento de Trámite, Registro y Títulos
 UPDATE oficina SET nombre_alterno='Dirección de Investigación Científica e Innovación Tecnológica (DICiT)', nombre='Dirección de Investigación, Ciencia, Innovación y Tecnología' WHERE codigo='VR1-011';
 UPDATE oficina SET nombre_alterno='Departamento de Orientación Vocacional', nombre='Orientación Vocacional' WHERE codigo='VR1-012';
 UPDATE oficina SET nombre_alterno='Oficina de Certificaciones (página de la DGP)', nombre='Dirección General de Posgrado · Certificaciones' WHERE codigo='VR1-013';
+
+-- ===================== LEVANTAMIENTO DE CAMPO 03/12/2026 =====================
+-- Registro y Trámites: datos reales del grupo (ver data/campo/2026-12-03-registro-tramites.md)
+UPDATE oficina SET
+  geom = ST_SetSRID(ST_MakePoint(-63.190528,-17.777556),4326), edificio_id = NULL,
+  responsable = 'MSc. Claudia Paola Arnez Ferrel', cargo_responsable = 'Jefa del Departamento de Registro y Trámites',
+  email = 'registroytramites@uagrm.edu.bo', piso = 'Planta baja · ventanillas 01 a 12',
+  funcion = 'Registro universitario de estudiantes, trámites académicos y emisión de certificados.',
+  tramites = 'Certificado de alumno regular (Bs 10); Duplicado de boleta de inscripción (Bs 10); Certificado de avance académico para trámites (Bs 15); Certificado de notas (Bs 17 por período); Certificado de no deudor (Bs 30); Histórico académico / kardex (Bs 40); Avance académico para modalidad de graduación (Bs 50); Certificado de funcionamiento (Bs 150); Vencimiento del plan de estudio (Bs 220; técnico: gratis la primera vez); Cambio de carrera interfacultad (Bs 300); Readmisión (Bs 150 o 300); Retiro temporal (Bs 25 por semestre); Retiro indefinido (Bs 100); Cambio de residencia entre facultades integrales (Bs 100 o 300); Traspaso de universidades del CEUB (Bs 1000 o 1300); Exención de prueba para profesionales (Bs 1500 o 300); Consolidación de registro de admitidos y bachilleres destacados; Levantamiento de número de registro',
+  indicaciones = 'Primero pide ficha en la Caseta de Informaciones y luego entrega los requisitos en la ventanilla que corresponda. Todo trámite es personal. El certificado de no deudor se atiende en la ventanilla 2. Estas ventanillas no son caja: los pagos se hacen en la caja del pabellón de al lado, en UPagos Web, Luka, Multired, MisCuentas, Farmacorp, Jesús Nazareno o Mercantil Santa Cruz.',
+  foto = 'static/img/fotos/registro-tramites.webp',
+  precision_m = 3, metodo_captura = 'GPS de celular · levantamiento de campo del grupo', fecha_captura = DATE '2026-12-03',
+  verificado = true, verificacion = 'campo'
+WHERE codigo = 'VR1-009';
+
+-- Demás oficinas: el grupo confirma que la ubicación es correcta (conocimiento del lugar), sin levantamiento detallado
+UPDATE oficina SET verificado = true, verificacion = 'grupo' WHERE codigo <> 'VR1-009';
+
+-- Puntos del levantamiento: accesos, salida de emergencia y ventanillas de atención
+INSERT INTO punto (tipo, subtipo, nombre, descripcion, fuente, fecha, geom) VALUES
+ ('entrada','puerta','Departamento de Registro y Trámites','Solo personal autorizado; el público se atiende por ventanillas','Campo 03/12/2026',DATE '2026-12-03',ST_SetSRID(ST_MakePoint(-63.190528,-17.777556),4326)),
+ ('entrada','Salida de emergencia','Salida de emergencia · Registro y Trámites',NULL,'Campo 03/12/2026',DATE '2026-12-03',ST_SetSRID(ST_MakePoint(-63.190528,-17.777500),4326)),
+ ('servicio','Información','Información · Registro y Trámites','QR con guías y formularios de trámites','Campo 03/12/2026',DATE '2026-12-03',ST_SetSRID(ST_MakePoint(-63.190515,-17.777557),4326)),
+ ('servicio','Recepción de recibos','Recepción de recibos de certificaciones',NULL,'Campo 03/12/2026',DATE '2026-12-03',ST_SetSRID(ST_MakePoint(-63.190545,-17.777556),4326));
+INSERT INTO punto (tipo, subtipo, nombre, descripcion, fuente, fecha, geom)
+SELECT 'servicio','Ventanilla', 'Ventanilla ' || lpad(n::text,2,'0') || ' · Registro y Trámites',
+       CASE n WHEN 2 THEN 'Certificado de no deudor' WHEN 7 THEN 'No es caja: la caja está en el pabellón de al lado' WHEN 9 THEN 'No es caja: la caja está en el pabellón de al lado' END,
+       'Campo 03/12/2026', DATE '2026-12-03', ST_SetSRID(ST_MakePoint(lon, lat),4326)
+FROM (VALUES (1,-63.190500,-17.777528),(2,-63.190500,-17.777528),(3,-63.190472,-17.777528),(4,-63.190528,-17.777583),
+             (5,-63.190528,-17.777556),(6,-63.190556,-17.777556),(7,-63.190556,-17.777556),(8,-63.190556,-17.777528),
+             (9,-63.190556,-17.777528),(10,-63.190556,-17.777500),(11,-63.190556,-17.777500),(12,-63.190556,-17.777500)) v(n, lon, lat);

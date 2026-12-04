@@ -31,7 +31,7 @@ function centrar(latlng, metros = 140) {
 // Emoji por tipo de servicio (lenguaje visual universal)
 const EMOJI = { 'Baños': '🚻', 'Comedor / restaurante': '🍽️', 'Patio de comidas': '🍽️', 'Kiosco': '🥤', 'Consultorio médico': '🩺',
   'Biblioteca': '📚', 'Guardería': '🧸', 'Teatro / auditorio': '🎭', 'Fotocopiadora': '🖨️', 'Parqueo de bicicletas': '🚲',
-  'Parqueo de motos': '🏍️', 'Veterinaria': '🐾', 'Estudio (Canal/radio)': '📺' };
+  'Parqueo de motos': '🏍️', 'Veterinaria': '🐾', 'Estudio (Canal/radio)': '📺', 'Ventanilla': '🪟', 'Información': 'ℹ️', 'Recepción de recibos': '🧾' };
 function iconoPunto(p, dest = false) {
   if (p.tipo === 'entrada' && !dest) return L.divIcon({ className: '', iconSize: [12, 12], html: `<div class="ic-serv mini" style="--c:${color('punto', 'entrada')}"></div>` });
   const e = p.tipo === 'extintor' ? '🧯' : p.tipo === 'entrada' ? '🚪' : (EMOJI[p.subtipo] || '📍');
@@ -191,7 +191,8 @@ function ficha(p, cercanos = '') {
     <p class="ruta">${esc(p.depende_de ? p.depende_de + ' › ' : '')}${esc(p.dependencia)}</p>
     ${p.nombre_alterno ? `<p class="alias">También figura como: ${esc(p.nombre_alterno)}</p>` : ''}
     <div class="etiquetas"><span class="etq"><i style="background:${tipoC}"></i>${esc(SIM.oficina[p.clasificacion]?.[1] || p.clasificacion_nombre)}</span>
-      ${p.verificado ? '<span class="etq ok">✓ Verificada en campo</span>' : '<span class="etq pend">Ubicación por confirmar</span>'}</div>
+      ${p.verificacion === 'campo' ? '<span class="etq ok">✓ Verificada en campo</span>' : p.verificacion === 'grupo' ? '<span class="etq conf">✓ Ubicación confirmada por el grupo</span>' : '<span class="etq pend">Ubicación por confirmar</span>'}</div>
+    ${p.foto ? `<figure class="foto"><img src="${esc(p.foto)}" alt="Fachada de ${esc(p.nombre)}" loading="lazy"><figcaption>Foto del levantamiento de campo</figcaption></figure>` : ''}
     <div class="acciones">
       <a class="accion principal" href="${ruta}" target="_blank" rel="noopener">${svg('caminar')}Cómo llegar</a>
       <a class="accion" ${p.telefono ? `href="tel:${esc(p.telefono.replace(/\s/g, ''))}"` : 'aria-disabled="true"'}>${svg('tel')}Llamar</a>
@@ -205,6 +206,7 @@ function ficha(p, cercanos = '') {
       ${p.email ? dato('correo', 'Correo', `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`) : ''}
       ${p.web ? dato('web', 'Sitio web', `<a href="${esc(p.web)}" target="_blank" rel="noopener">uagrm.edu.bo</a>`) : ''}
     </ul>
+    ${p.indicaciones ? `<div class="seccion-f aviso"><h3>Ten en cuenta</h3><ul>${p.indicaciones.split(/\.\s+/).filter(Boolean).map(t => `<li>${esc(t.replace(/\.$/, ''))}.</li>`).join('')}</ul></div>` : ''}
     ${tramites}${cercanos}
     <div class="seccion-f"><details class="tec"><summary>Datos técnicos (SIG)</summary><dl>
       <dt>Código</dt><dd>${esc(p.codigo)}</dd><dt>Clasificación</dt><dd>${esc(p.clasificacion_nombre)}</dd>
@@ -350,7 +352,7 @@ $('link-equipo').onclick = e => { e.preventDefault(); mostrarTab('equipo'); };
 // ---------------------------------------------------------------- tabla de infraestructura
 async function cargarTabla() {
   const [inf, of] = await Promise.all([api('/api/infraestructura'), api('/api/oficinas')]);
-  const verif = of.features.filter(f => f.properties.verificado).length;
+  const verif = of.features.filter(f => f.properties.verificacion === 'campo').length;
   const tot = k => inf.resumen.filter(r => r.capa === k).reduce((a, r) => a + (r.total || 0), 0);
   $('kpis').innerHTML = `<div class="kpi"><b>${inf.cobertura.ubicadas}/${inf.cobertura.unidades}</b><span>unidades ubicadas</span></div>
     <div class="kpi"><b>${verif}/${of.features.length}</b><span>verificadas en campo</span></div>

@@ -847,3 +847,11 @@ input,textarea{caret-color:var(--rosa)}
 .acceso:hover .ic{--c:var(--rosa)!important}
 .ficha .alias{margin:-8px 0 12px;font-size:12px;color:var(--tenue);font-style:italic}
 html.estatico #link-equipo,html.estatico a[href$='/docs']{display:none}
+
+/* v1.4 · datos de campo */
+.etq.conf{background:rgba(126,150,200,.16);color:#c9d6f2;border-color:transparent}
+.ficha .foto{margin:0 0 14px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.ficha .foto img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.ficha .foto figcaption{font-size:11.5px;color:var(--tenue);padding:6px 10px;background:rgba(255,255,255,.03)}
+.seccion-f.aviso ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--tinta-2);font-size:13px}
+.seccion-f.aviso h3{color:var(--oro)}
