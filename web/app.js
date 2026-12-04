@@ -272,7 +272,7 @@ function ficha(p, cercanos = '') {
     <h2>${esc(p.nombre)}</h2>
     ${galeria(p.foto, p.nombre)}
     <div class="acciones">
-      <a class="accion principal" href="${ruta}" target="_blank" rel="noopener">${svg('caminar')}Cómo llegar</a>
+      <button type="button" class="accion principal" id="btn-ruta" data-gmaps="${ruta}">${svg('caminar')}Cómo llegar</button>
       ${p.telefono ? `<a class="accion" href="tel:${esc(p.telefono.replace(/\s/g, ''))}">${svg('tel')}Llamar</a>` : ''}
       <button type="button" class="accion" id="btn-compartir">${svg('compartir')}Compartir</button>
     </div>
@@ -306,6 +306,7 @@ async function verOficina(id) {
   const ps = puntosDe(f);
   mostrar(ficha(f.properties, (ps.length ? `<div class="seccion-f"><h3>Dentro de esta oficina</h3>${planoDentro(ps, f.properties.indicaciones)}</div>` : '') + `<div class="seccion-f"><h3>Lo más cercano a esta oficina</h3><ul class="cerca">${items}</ul></div>`));
   seleccionar(id);
+  $('btn-ruta').onclick = () => trazarRuta(ll(f), f.properties.nombre, $('btn-ruta').dataset.gmaps);
   $('btn-compartir').onclick = async () => {
     const url = `${location.origin}${location.pathname}?oficina=${id}`;
     if (navigator.share) { try { await navigator.share({ title: f.properties.nombre, url }); return; } catch (_) {} }
@@ -660,3 +661,108 @@ async function recargar() {
   if (params.has('equipo')) mostrarTab('equipo');
   if (TOKEN) entrar(TOKEN, true);
 })();
+
+
+// ---------------------------------------------------------------- ruta a pie dentro del campus (como Google Maps)
+// Grafo con los senderos y vías del mapa; camino más corto (Dijkstra) desde tu ubicación hasta la oficina.
+let GRAFO = null, capaRuta = null;
+const DESDE_PRUEBA = new URLSearchParams(location.search).get('desde');   // para pruebas: ?desde=lat,lon
+function armarGrafo() {
+  const nodos = new Map(), ady = [], pos = [];
+  const id = c => { const k = c[0].toFixed(6) + ',' + c[1].toFixed(6); if (!nodos.has(k)) { nodos.set(k, pos.length); pos.push(L.latLng(c[1], c[0])); ady.push([]); } return nodos.get(k); };
+  const tramos = [];
+  capas.vias.eachLayer(l => {
+    const g = l.feature.geometry, lineas = g.type === 'MultiLineString' ? g.coordinates : [g.coordinates];
+    lineas.forEach(cs => { for (let i = 1; i < cs.length; i++) {
+      const a = id(cs[i - 1]), b = id(cs[i]), d = pos[a].distanceTo(pos[b]);
+      ady[a].push([b, d]); ady[b].push([a, d]); tramos.push([a, b]);
+    } });
+  });
+  // Los caminos de OpenStreetMap a veces terminan a pocos metros de otro sin tocarlo: se unen los extremos sueltos
+  const crs = mapa.options.crs, P = pos.map(p => crs.project(p)), base = tramos.slice();
+  pos.forEach((_, i) => {
+    if (ady[i].length !== 1) return;
+    let mejor = null;
+    for (const [a, b] of base) {
+      if (a === i || b === i || a === ady[i][0][0] && b === i) continue;
+      const A = P[a], B = P[b], dx = B.x - A.x, dy = B.y - A.y;
+      const t = Math.max(0, Math.min(1, ((P[i].x - A.x) * dx + (P[i].y - A.y) * dy) / (dx * dx + dy * dy || 1)));
+      const q = crs.unproject(L.point(A.x + t * dx, A.y + t * dy)), d = pos[i].distanceTo(q);
+      if (d > 0.05 && (!mejor || d < mejor.d)) mejor = { d, a, b, q };
+    }
+    if (!mejor || mejor.d > 8) return;
+    const k = pos.length; pos.push(mejor.q); P.push(crs.project(mejor.q)); ady.push([]);
+    [mejor.a, mejor.b, i].forEach(j => { const d = mejor.q.distanceTo(pos[j]); ady[k].push([j, d]); ady[j].push([k, d]); tramos.push([k, j]); });
+  });
+  // Grupos de caminos sin unión en el mapa (plazas o patios abiertos): se cruzan a pie por el punto más cercano
+  const grupo = new Int32Array(pos.length).fill(-1); let ng = 0;
+  for (let i = 0; i < pos.length; i++) { if (grupo[i] >= 0) continue; const pila = [i]; grupo[i] = ng;
+    while (pila.length) { const u = pila.pop(); for (const [v] of ady[u]) if (grupo[v] < 0) { grupo[v] = ng; pila.push(v); } } ng++; }
+  for (let x = 0; x < ng; x++) for (let y = x + 1; y < ng; y++) {
+    let m = null;
+    for (let i = 0; i < pos.length; i++) if (grupo[i] === x) for (let j = 0; j < pos.length; j++) if (grupo[j] === y) {
+      const d = pos[i].distanceTo(pos[j]); if (!m || d < m.d) m = { d, i, j }; }
+    if (m && m.d < 80) { ady[m.i].push([m.j, m.d * 1.2]); ady[m.j].push([m.i, m.d * 1.2]); tramos.push([m.i, m.j]); }
+  }
+  return { pos, ady, tramos };
+}
+// Punto más cercano sobre algún tramo: se agrega como nodo temporal unido a sus dos extremos
+function engancharEn(G, latlng) {
+  const P = mapa.options.crs.project(latlng); let mejor = null;
+  for (const [a, b] of G.tramos) {
+    const A = mapa.options.crs.project(G.pos[a]), B = mapa.options.crs.project(G.pos[b]);
+    const dx = B.x - A.x, dy = B.y - A.y, t = Math.max(0, Math.min(1, ((P.x - A.x) * dx + (P.y - A.y) * dy) / (dx * dx + dy * dy || 1)));
+    const Q = L.point(A.x + t * dx, A.y + t * dy), d = P.distanceTo(Q);
+    if (!mejor || d < mejor.d) mejor = { d, a, b, q: mapa.options.crs.unproject(Q) };
+  }
+  return mejor;
+}
+function caminoMasCorto(G, desde, hasta) {
+  const n = G.pos.length, ady = G.ady.map(x => x.slice()), pos = G.pos.slice();
+  const nuevo = e => { const i = pos.length; pos.push(e.q); ady.push([]);
+    [e.a, e.b].forEach(k => { const d = e.q.distanceTo(pos[k]); ady[i].push([k, d]); ady[k].push([i, d]); }); return i; };
+  const s = nuevo(desde), t = nuevo(hasta);
+  if (desde.a === hasta.a && desde.b === hasta.b) { const d = desde.q.distanceTo(hasta.q); ady[s].push([t, d]); ady[t].push([s, d]); }
+  const dist = new Float64Array(pos.length).fill(Infinity), prev = new Int32Array(pos.length).fill(-1), heap = [[0, s]]; dist[s] = 0;
+  const sube = () => { let i = heap.length - 1; while (i) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
+  const saca = () => { const top = heap[0], ult = heap.pop(); if (heap.length) { heap[0] = ult; let i = 0;
+    for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; [heap[m], heap[i]] = [heap[i], heap[m]]; i = m; } } return top; };
+  while (heap.length) { const [d, u] = saca(); if (u === t) break; if (d > dist[u]) continue;
+    for (const [v, w] of ady[u]) if (d + w < dist[v]) { dist[v] = d + w; prev[v] = u; heap.push([dist[v], v]); sube(); } }
+  if (!isFinite(dist[t])) return null;
+  const camino = []; for (let u = t; u !== -1; u = prev[u]) camino.unshift(pos[u]);
+  return { camino, metros: dist[t] };
+}
+function miUbicacion() {
+  const q = DESDE_PRUEBA;
+  if (q) { const [a, b] = q.split(',').map(Number); return Promise.resolve(L.latLng(a, b)); }
+  return new Promise((ok, mal) => navigator.geolocation
+    ? navigator.geolocation.getCurrentPosition(p => ok(L.latLng(p.coords.latitude, p.coords.longitude)), mal, { enableHighAccuracy: true, timeout: 10000 })
+    : mal());
+}
+function quitarRuta() { if (capaRuta) { capaRuta.remove(); capaRuta = null; } document.querySelector('.tarjeta-ruta')?.remove(); }
+async function trazarRuta(destino, nombre, gmaps) {
+  const btn = $('btn-ruta'); btn?.classList.add('buscando');
+  let origen;
+  try { origen = await miUbicacion(); } catch (_) { btn?.classList.remove('buscando'); toast('Activa la ubicación para ver la ruta'); return; }
+  btn?.classList.remove('buscando');
+  GRAFO ||= armarGrafo();
+  const eo = engancharEn(GRAFO, origen), ed = engancharEn(GRAFO, L.latLng(destino));
+  const r = eo && ed && caminoMasCorto(GRAFO, eo, ed);
+  quitarRuta();
+  const lejos = origen.distanceTo(eo?.q || origen) > 400;
+  const linea = r ? [origen, ...r.camino, L.latLng(destino)] : [origen, L.latLng(destino)];
+  const metros = r ? origen.distanceTo(r.camino[0]) + r.metros + r.camino.at(-1).distanceTo(destino) : origen.distanceTo(destino);
+  capaRuta = L.layerGroup([
+    L.polyline(linea, { color: '#fff', weight: 9, opacity: .9, interactive: false, lineCap: 'round', lineJoin: 'round' }),
+    L.polyline(linea, { color: '#880000', weight: 5, interactive: false, lineCap: 'round', lineJoin: 'round' }),
+    L.marker(origen, { icon: L.divIcon({ className: '', iconSize: [18, 18], html: '<div class="yo"></div>' }), interactive: false, title: 'Estás aquí' }),
+  ]).addTo(mapa);
+  const min = Math.max(1, Math.round(metros / 75));
+  const t = document.createElement('div'); t.className = 'tarjeta-ruta'; t.setAttribute('role', 'status');
+  t.innerHTML = `<div><b>${min} min</b> a pie · ${metros < 1000 ? Math.round(metros) + ' m' : (metros / 1000).toFixed(1).replace('.', ',') + ' km'}<small>${lejos ? 'Estás lejos del campus: la ruta es aproximada' : 'Hasta ' + esc(nombre)}</small></div>
+    <a href="${gmaps}" target="_blank" rel="noopener">Google Maps</a><button type="button" aria-label="Quitar la ruta">✕</button>`;
+  t.querySelector('button').onclick = quitarRuta;
+  $('mapa').appendChild(t); L.DomEvent.disableClickPropagation(t);
+  verEnMapa(L.latLngBounds(linea));
+}
