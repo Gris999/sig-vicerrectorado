@@ -331,3 +331,39 @@ def index():
 
 
 app.mount("/static", StaticFiles(directory=WEB), name="static")
+
+
+# ---------------------------------------------------------------- guía con IA local (opcional)
+# Si hay un Ollama corriendo en la máquina, la guía entiende preguntas libres. La IA solo ELIGE la oficina
+# de la lista real; el texto que se dice sale de la base de datos, así no inventa nada.
+import json, re, urllib.request
+
+OLLAMA = os.environ.get("OLLAMA_URL", "http://host.docker.internal:11434")
+MODELO = os.environ.get("OLLAMA_MODELO", "qwen3:4b-instruct-2507-q4_K_M")
+
+
+class Pregunta(BaseModel):
+    texto: str = Field(min_length=2, max_length=300)
+
+
+@app.post("/api/preguntar", tags=["Guía"], summary="Pregunta libre → oficina que corresponde (IA local con Ollama)")
+def preguntar(pr: Pregunta):
+    filas = q("SELECT id, nombre, coalesce(tramites,'') AS tramites, coalesce(funcion,'') AS funcion FROM oficina ORDER BY id")
+    lista = "\n".join(f"{f['id']}: {f['nombre']} — {f['funcion'][:120]} Trámites: {f['tramites'][:300]}" for f in filas)
+    prompt = (
+        "Eres la guía de las oficinas del Vicerrectorado de la UAGRM. Según la pregunta, elige la oficina correcta de esta lista.\n"
+        f"{lista}\n\nPregunta: {pr.texto}\n\n"
+        'Responde solo JSON: {"id": número o null si ninguna sirve, "ruta": true si pide cómo llegar, '
+        '"frase": una frase muy corta en español que diga qué hacer allí, sin repetir el nombre de la oficina}')
+    cuerpo = json.dumps({"model": MODELO, "prompt": prompt, "stream": False, "format": "json",
+                         "options": {"temperature": 0}, "keep_alive": "30m"}).encode()
+    try:
+        req = urllib.request.Request(f"{OLLAMA}/api/generate", cuerpo, {"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            out = json.loads(json.loads(r.read())["response"])
+    except Exception:
+        raise HTTPException(503, "IA local no disponible")
+    ids = {f["id"] for f in filas}
+    oid = out.get("id") if isinstance(out.get("id"), int) and out.get("id") in ids else None
+    frase = re.sub(r"\s+", " ", str(out.get("frase") or ""))[:160]
+    return {"id": oid, "ruta": bool(out.get("ruta")), "frase": frase}

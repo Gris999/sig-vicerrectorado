@@ -73,3 +73,8 @@ La edición (Acceso del equipo) solo funciona en la versión local con Docker.
 - [TalkingHead](https://github.com/met4citizen/TalkingHead) (MIT, © Mika Suominen), copiado sin cambios en `web/vendor/talkinghead/`.
 - Avatar `brunette.glb` creado en Ready Player Me, uso no comercial bajo [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 - Three.js se carga desde jsDelivr solo cuando alguien abre la guía. La voz es la del navegador (sin claves ni servicios externos).
+
+### Guía con IA local (opcional)
+Si en la máquina corre [Ollama](https://ollama.com) con `qwen3:4b-instruct-2507-q4_K_M`, la guía entiende preguntas libres
+(«perdí mi carnet, ¿a dónde voy?") mediante `POST /api/preguntar`. La IA solo elige la oficina de la lista real; los datos
+salen de la base. Sin Ollama (o en GitHub Pages) la guía usa la búsqueda normal. Modelo y dirección: `OLLAMA_MODELO`, `OLLAMA_URL`.

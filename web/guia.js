@@ -139,6 +139,21 @@ async function preguntar(t) {
     const b = document.getElementById('btn-ruta'), ok = b && await trazarRuta(L.latLng([p.lat, p.lon]), p.nombre, b.dataset.gmaps);
     hablar(ok ? `Listo. Sigue la línea hasta ${p.nombre}.` : 'Activa tu ubicación para ver la ruta.'); return;
   }
+  // Primero la IA local (solo existe si la API corre en esta máquina con Ollama); si no responde, búsqueda normal
+  if (!/github\.io$/.test(location.hostname)) try {
+    globo('Pensando…');
+    const c = new AbortController(); setTimeout(() => c.abort(), 20000);
+    const r = await fetch('/api/preguntar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto: t }), signal: c.signal });
+    if (r.ok) { const ia = await r.json();
+      if (ia.id) {
+        if (!document.getElementById('landing').hidden) entrarAlMapa();
+        await verOficina(ia.id); globo('');
+        const o = window.OFICINA_ACTUAL, b = document.getElementById('btn-ruta');
+        if (ia.ruta && b && await trazarRuta(L.latLng([o.lat, o.lon]), o.nombre, b.dataset.gmaps)) return hablar(`Listo. Sigue la línea hasta ${o.nombre}.`);
+        return hablar(`Ve a ${o.nombre}. ${ia.frase ? ia.frase.replace(/\.?$/, '. ') : ''}¿Te marco la ruta?`);
+      }
+    }
+  } catch (_) {}
   const quiereRuta = /llego|llegar|ruta|c[oó]mo voy|ir a|llevar/i.test(t);
   const limpio = t.replace(/[¿?¡!.,]/g, ' ').replace(RELLENO, ' ').replace(/\s+/g, ' ').trim();
   const intentos = [limpio, ...limpio.split(' ').filter(w => w.length > 3).sort((a, b) => b.length - a.length)];

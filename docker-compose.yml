@@ -19,6 +19,7 @@ services:
       DATABASE_URL: postgresql://sig:sig@db:5432/sig
       ADMIN_TOKEN: ${ADMIN_TOKEN:?Define ADMIN_TOKEN en .env (ver .env.example)}
     ports: ["8042:8000"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
     depends_on:
       db: { condition: service_healthy }
 volumes:
