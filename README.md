@@ -68,3 +68,8 @@ La edición (Acceso del equipo) solo funciona en la versión local con Docker.
 - **Docker:** `.dockerignore` deja fuera `docs/`, `data/` y `.git`, así el build ya no envía unos 150 MB cada vez.
 - **Red:** la API comprime con gzip; por ejemplo, las vías bajan de 103 KB a 16 KB.
 - **Celular:** el efecto vidrio se apaga mientras el mapa se mueve, y la hoja inferior no usa desenfoque. Esto evita tirones en equipos modestos.
+
+## Guía 3D que habla
+- [TalkingHead](https://github.com/met4citizen/TalkingHead) (MIT, © Mika Suominen), copiado sin cambios en `web/vendor/talkinghead/`.
+- Avatar `brunette.glb` creado en Ready Player Me, uso no comercial bajo [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+- Three.js se carga desde jsDelivr solo cuando alguien abre la guía. La voz es la del navegador (sin claves ni servicios externos).

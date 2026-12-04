@@ -305,7 +305,7 @@ async function verOficina(id) {
   }).join('');
   const ps = puntosDe(f);
   mostrar(ficha(f.properties, (ps.length ? `<div class="seccion-f"><h3>Dentro de esta oficina</h3>${planoDentro(ps, f.properties.indicaciones)}</div>` : '') + `<div class="seccion-f"><h3>Lo más cercano a esta oficina</h3><ul class="cerca">${items}</ul></div>`));
-  seleccionar(id);
+  seleccionar(id); window.OFICINA_ACTUAL = f.properties;
   $('btn-ruta').onclick = () => trazarRuta(ll(f), f.properties.nombre, $('btn-ruta').dataset.gmaps);
   $('btn-compartir').onclick = async () => {
     const url = `${location.origin}${location.pathname}?oficina=${id}`;

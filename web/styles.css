@@ -1527,3 +1527,20 @@ body:has(#mapa.con-ruta) #tablero{display:none!important}
 /* v2.8.28 · sin tablero flotante sobre el mapa: las cifras viven en la pestaña Datos */
 #tablero{display:none!important}
 html.oscuro .tarjeta-ruta{border:1px solid rgba(255,255,255,.12)}
+/* v2.8.29 · guía 3D que habla */
+.guia{position:absolute;z-index:1001;top:12px;right:64px;width:260px;border-radius:16px;overflow:hidden;background:#fff;color:#1a2232;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);font:400 13px/1.4 var(--fuente)}
+.guia-3d{position:relative;height:240px;background:radial-gradient(circle at 50% 35%,#f6ecec,#e9d6d6 70%)}
+.guia-3d canvas{display:block}
+.guia-carga{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#880000;font-weight:600;text-align:center;padding:16px}
+.guia-sub{margin:0;padding:10px 14px;max-height:84px;overflow:auto}
+.guia-acc{display:flex;gap:8px;padding:0 10px 10px}
+.guia-acc button{border:1px solid #e5c7c7;background:transparent;color:#880000;border-radius:999px;padding:6px 12px;font-weight:600;cursor:pointer}
+.guia-acc [data-g=cerrar]{margin-left:auto;width:30px;padding:0;border:0;background:#f1f2f4;color:#4b5563}
+html.oscuro .guia{background:#161c27;color:#e8edf7;border:1px solid rgba(255,255,255,.12)}
+html.oscuro .guia-3d{background:radial-gradient(circle at 50% 35%,#3a1d22,#1b1216 70%)}
+html.oscuro .guia-carga{color:#fca5a5}
+html.oscuro .guia-acc button{color:#fca5a5;border-color:rgba(252,165,165,.35)}
+html.oscuro .guia-acc [data-g=cerrar]{background:rgba(255,255,255,.08);color:#cbd5e1}
+@media (max-width:600px){.guia{right:64px;left:12px;width:auto}.guia-3d{height:190px}}
+.btn-guia svg{width:20px;height:20px}
