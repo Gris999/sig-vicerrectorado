@@ -11,11 +11,23 @@ Fotos: `data/campo/fotos/registro-tramites/01.jpg` … `13.jpg` (no se publican 
 | Entrada | -17.777556 | -63.190528 | https://maps.app.goo.gl/xs4EUjZhnRg6nkis9 |
 | Archivos | -17.777556 | -63.190500 | https://maps.app.goo.gl/PriokeCngjpCVCS47 |
 | Área legal | -17.777556 | -63.190500 | https://maps.app.goo.gl/PduQ9wV3WJSLefKj7 |
-| Caja 1 | -17.777528 | -63.190500 | https://maps.app.goo.gl/ZBo1E9ZHsus2kgrS6 |
+| Ventanilla 01 ("caja 1") | -17.777528 | -63.190500 | https://maps.app.goo.gl/ZBo1E9ZHsus2kgrS6 |
+| Ventanilla 02 ("caja 2") | -17.777528 | -63.190500 | https://maps.app.goo.gl/APHBb68GNrntE7dQ7 |
+| Ventanilla 03 ("caja 3") | -17.777528 | -63.190472 | https://maps.app.goo.gl/8fMdu2zvrzfks1Af7 |
+| Ventanilla 04 ("caja 4") | -17.777583 | -63.190528 | https://maps.app.goo.gl/M8SQUduMbHoKFqa47 |
+| Ventanilla 05 ("caja 5") | -17.777556 | -63.190528 | https://maps.app.goo.gl/4kGsvxJK5GCiq8MaA |
+| Ventanilla 06 ("caja 6") | -17.777556 | -63.190556 | https://maps.app.goo.gl/wYdCNiK2jvGJ2VGr5 |
 
-Precisión: los 4 últimos se leyeron en grados-minutos-segundos con un decimal (±3 m).
+Precisión: salvo la Secretaría, los puntos se leyeron en grados-minutos-segundos con un decimal (±3 m).
 Los 5 puntos están a menos de 3 m entre sí (son ambientes del mismo edificio) y a 14–18 m de los
 puntos anteriores de *Registro y Trámites* (OSM) y *Títulos* (Google Maps).
+
+## Datos de la oficina
+- **Jefa del Departamento:** MSc. Claudia Paola Arnez Ferrel (cartel en la ventanilla 02).
+- **Correo institucional:** registroytramites@uagrm.edu.bo
+- **Atención:** 6 ventanillas numeradas (01 a 06) a lo largo de una galería techada, con bancas de espera.
+- **Entrada del departamento:** puerta con rótulo "Departamento de Registro y Trámites" (acceso solo para personal autorizado); el público se atiende por las ventanillas.
+- La cartelera de trámites y certificados está entre las ventanillas.
 
 ## Observaciones
 - Ventanilla con rótulo **"Ventanilla 01 · Dpto. Registro y Trámites U.A.G.R.M."**.
@@ -57,5 +69,4 @@ puntos anteriores de *Registro y Trámites* (OSM) y *Títulos* (Google Maps).
 
 ## Pendiente para esta oficina
 - Horario de atención.
-- Nombre del Jefe de Registro y Trámites.
 - Si **Títulos** funciona en este mismo ambiente o en otro.
