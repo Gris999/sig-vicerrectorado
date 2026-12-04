@@ -71,9 +71,9 @@ const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.ad
 const mapa = L.map('mapa', { zoomSnap: 0.5, zoomControl: false }).setView([-17.7765, -63.1945], 16);
 L.control.zoom({ position: 'topleft', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(mapa);
 // Mapa base OSM atenuado con CSS para que resalten nuestras capas (sin claves de API)
-const claro = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 20, maxNativeZoom: 19, className: 'base-suave', attribution: '© OpenStreetMap contributors' }).addTo(mapa);
-const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 20, maxNativeZoom: 19, attribution: '© OpenStreetMap contributors' });
-const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 20, maxNativeZoom: 19, attribution: 'Imágenes © Esri' });
+const claro = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 22, maxNativeZoom: 19, className: 'base-suave', attribution: '© OpenStreetMap contributors' }).addTo(mapa);
+const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 22, maxNativeZoom: 19, attribution: '© OpenStreetMap contributors' });
+const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 22, maxNativeZoom: 19, attribution: 'Imágenes © Esri' });
 L.control.scale({ imperial: false, maxWidth: 150 }).addTo(mapa);
 const norte = L.control({ position: 'topleft' });
 norte.onAdd = () => Object.assign(L.DomUtil.create('div', 'norte'), { innerHTML: '<div><svg viewBox="0 0 24 24"><path d="M12 2 5 20l7-4 7 4z"/></svg>N</div>', title: 'Norte' });
@@ -531,9 +531,9 @@ function verInterior(id) {
   if (MOVIL()) {
     altoHoja(PARADAS()[1]);
     const visible = innerHeight - PARADAS()[1], arriba = 70;
-    centro = mapa.unproject(mapa.project(centro, 20).add([0, innerHeight / 2 - (arriba + (visible - arriba) / 2)]), 20);
+    centro = mapa.unproject(mapa.project(centro, 22).add([0, innerHeight / 2 - (arriba + (visible - arriba) / 2)]), 22);
   }
-  mapa.flyTo(centro, 20, { duration: SIN_MOV ? 0 : .5 });
+  mapa.flyTo(centro, 22, { duration: SIN_MOV ? 0 : .5 });
 }
 
 // ---------------------------------------------------------------- carga inicial

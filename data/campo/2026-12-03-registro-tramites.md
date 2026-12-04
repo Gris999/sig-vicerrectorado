@@ -87,3 +87,9 @@ puntos anteriores de *Registro y Trámites* (OSM) y *Títulos* (Google Maps).
 ## Títulos (confirmado por el grupo, 04/12/2026)
 - **Títulos** funciona en este mismo ambiente: el trámite de títulos se atiende en las ventanillas de Registro y Trámites.
 - En la base, VR1-010 (Títulos) queda en el mismo punto que VR1-009 (-17.777556, -63.190528). Se mantiene como oficina aparte porque es una unidad oficial de DICAA, y el mapa muestra una sola etiqueta: "Registro y Trámites · Títulos".
+
+## Ajuste a la fachada (04/12/2026)
+Varios puntos GPS cayeron en el mismo lugar (precisión ±3 m), así que las ventanillas se encimaban y quedaban
+fuera del edificio. Se proyectaron sobre la pared más cercana del polígono del edificio y se ordenaron 01→12
+con 1,8 m de separación (01–06 en la fachada sur, 07–12 en la fachada oeste). La **Caseta de Informaciones**
+está frente al edificio (−17.7777065, −63.1906927). SQL: `2026-12-04-ajuste-fachada.sql`.
