@@ -666,6 +666,7 @@ async function recargar() {
 // ---------------------------------------------------------------- ruta a pie dentro del campus (como Google Maps)
 // Grafo con los senderos y vías del mapa; camino más corto (Dijkstra) desde tu ubicación hasta la oficina.
 let GRAFO = null, capaRuta = null;
+mapa.createPane('ruta').style.zIndex = 640;
 const DESDE_PRUEBA = new URLSearchParams(location.search).get('desde');   // para pruebas: ?desde=lat,lon
 function armarGrafo() {
   const nodos = new Map(), ady = [], pos = [];
@@ -740,7 +741,7 @@ function miUbicacion() {
     ? navigator.geolocation.getCurrentPosition(p => ok(L.latLng(p.coords.latitude, p.coords.longitude)), mal, { enableHighAccuracy: true, timeout: 10000 })
     : mal());
 }
-function quitarRuta() { if (capaRuta) { capaRuta.remove(); capaRuta = null; } document.querySelector('.tarjeta-ruta')?.remove(); }
+function quitarRuta() { $('mapa').classList.remove('con-ruta'); if (capaRuta) { capaRuta.remove(); capaRuta = null; } document.querySelector('.tarjeta-ruta')?.remove(); }
 async function trazarRuta(destino, nombre, gmaps) {
   const btn = $('btn-ruta'); btn?.classList.add('buscando');
   let origen;
@@ -753,16 +754,23 @@ async function trazarRuta(destino, nombre, gmaps) {
   const lejos = origen.distanceTo(eo?.q || origen) > 400;
   const linea = r ? [origen, ...r.camino, L.latLng(destino)] : [origen, L.latLng(destino)];
   const metros = r ? origen.distanceTo(r.camino[0]) + r.metros + r.camino.at(-1).distanceTo(destino) : origen.distanceTo(destino);
+  const osc = document.documentElement.classList.contains('oscuro');
+  const [borde, tinta] = osc ? ['#2a0d0d', '#f87171'] : ['#fff', '#880000'];
   capaRuta = L.layerGroup([
-    L.polyline(linea, { color: '#fff', weight: 9, opacity: .9, interactive: false, lineCap: 'round', lineJoin: 'round' }),
-    L.polyline(linea, { color: '#880000', weight: 5, interactive: false, lineCap: 'round', lineJoin: 'round' }),
-    L.marker(origen, { icon: L.divIcon({ className: '', iconSize: [18, 18], html: '<div class="yo"></div>' }), interactive: false, title: 'Estás aquí' }),
+    L.polyline(linea, { color: borde, weight: 10, opacity: .95, interactive: false, lineCap: 'round', lineJoin: 'round' }),
+    L.polyline(linea, { color: tinta, weight: 6, interactive: false, lineCap: 'round', lineJoin: 'round' }),
+    L.marker(origen, { icon: L.divIcon({ className: '', iconSize: [18, 18], html: '<div class="yo"></div>' }), interactive: false, title: 'Estás aquí', pane: 'ruta' }),
+    L.marker(destino, { icon: L.divIcon({ className: '', iconSize: [20, 20], html: `<div class="fin-ruta" style="--c:${tinta}"></div>` }), interactive: false, title: nombre, pane: 'ruta' }),
   ]).addTo(mapa);
+  $('mapa').classList.add('con-ruta');
   const min = Math.max(1, Math.round(metros / 75));
   const t = document.createElement('div'); t.className = 'tarjeta-ruta'; t.setAttribute('role', 'status');
   t.innerHTML = `<div><b>${min} min</b> a pie · ${metros < 1000 ? Math.round(metros) + ' m' : (metros / 1000).toFixed(1).replace('.', ',') + ' km'}<small>${lejos ? 'Estás lejos del campus: la ruta es aproximada' : 'Hasta ' + esc(nombre)}</small></div>
     <a href="${gmaps}" target="_blank" rel="noopener">Google Maps</a><button type="button" aria-label="Quitar la ruta">✕</button>`;
   t.querySelector('button').onclick = quitarRuta;
   $('mapa').appendChild(t); L.DomEvent.disableClickPropagation(t);
-  verEnMapa(L.latLngBounds(linea));
+  // Encuadre con aire para la tarjeta de arriba y los botones de los costados
+  if (MOVIL() && typeof altoHoja === 'function') altoHoja(PARADAS()[1]);
+  requestAnimationFrame(() => { const m = margenes();
+    mapa.fitBounds(L.latLngBounds(linea), { paddingTopLeft: [m.tl[0] + 24, m.tl[1]], paddingBottomRight: [m.br[0] + 24, m.br[1]], maxZoom: 18 }); });
 }

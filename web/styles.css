@@ -1520,3 +1520,6 @@ html.oscuro .landing{background:linear-gradient(180deg,rgba(10,12,16,.4) 0,rgba(
   html.oscuro .landing{background:linear-gradient(180deg,#0a0c10 0,#0a0c10 62%,rgba(10,12,16,.6) 100%)!important}
 }
 body:has(#landing:not([hidden])) .leaflet-control-container,body:has(#landing:not([hidden])) .tarjeta-ruta{visibility:hidden}
+.fin-ruta{width:20px;height:20px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.4)}
+html.oscuro .fin-ruta{border-color:#0a0c10}
+.con-ruta .leaflet-marker-pane{opacity:.35;transition:opacity .2s}
