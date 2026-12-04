@@ -1401,3 +1401,10 @@ html.oscuro .t-card{background:rgba(24,24,27,.92)!important;border-color:rgba(25
 html.oscuro .t-card h3,html.oscuro .barras .barra span{color:#a1a1aa!important}
 html.oscuro .barra i{background:#27272a!important}
 .t-card{background:rgba(255,255,255,.95)}
+/* Datos · tabla de oficinas: Oficina, Edificio y Código (el resto va en las descargas CSV/SHP); sin scroll interno */
+#tabla-oficinas th:nth-child(3),#tabla-oficinas td:nth-child(3),#tabla-oficinas th:nth-child(5),#tabla-oficinas td:nth-child(5){display:none}
+#tabla-oficinas.tabla-scroll{max-height:none!important;overflow:visible!important}
+#tabla-oficinas table{width:100%}
+#tabla-oficinas td:nth-child(4){white-space:nowrap;color:var(--sc-muted-fg);font-variant-numeric:tabular-nums}
+/* ficha · lo más cercano: los recuadros llenan el ancho */
+.cerca{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(0,1fr))!important}
