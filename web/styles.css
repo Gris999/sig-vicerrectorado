@@ -1375,3 +1375,29 @@ html.oscuro .descargas a{background:rgba(255,255,255,.08)!important;color:#fca5a
   .l-oficinas li:nth-child(odd) button{border-right:1px solid var(--sc-border)!important}
   .l-oficinas li:nth-child(odd){border-right:0!important}
 }
+
+/* v2.8 · mapa en computadora */
+/* cabecera del panel: banda granate con el logo blanco (antes: logo blanco sobre blanco = hueco) */
+@media (min-width:641px){
+  .hoja .marca{background:#880000;margin:-17px -16px 12px!important;padding:16px 18px 12px!important;border-radius:16px 16px 0 0;border-bottom:3px solid transparent;
+    border-image:linear-gradient(90deg,#00338d 33%,#e30613 33% 66%,#00843d 66%) 1}
+  .hoja .marca .logo-uagrm{display:block;height:26px;width:auto;filter:none!important;opacity:1!important}
+  .hoja .marca .sobre,html.oscuro .hoja .marca .sobre{color:rgba(255,255,255,.85)!important;margin-top:6px}
+  .hoja .marca h1{display:none}
+}
+/* tablero: sin anillo de "cobertura"; nombres completos; cifras legibles */
+#tablero .t-card:has(#t-anillo){display:none!important}
+#t-km,#t-ha{color:var(--sc-fg)!important;-webkit-text-fill-color:currentColor!important;background:none!important;opacity:1!important}
+.t-mini span{color:var(--sc-muted-fg)!important}
+.barras .barra{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"n v" "b b";row-gap:4px;column-gap:8px;margin-bottom:8px}
+.barras .barra span{grid-area:n;white-space:normal!important;overflow:visible!important;font-size:12px;line-height:1.25;width:auto!important}
+.barras .barra b{grid-area:v;font-size:12px}
+.barras .barra i{grid-area:b;width:auto!important}
+.barra b,html.oscuro .barra b{color:var(--sc-fg)!important}
+.barra i::after{animation:none!important;background:#880000!important;box-shadow:none!important}
+html.oscuro .barra i::after{background:#c2343f!important}
+.barra i{background:var(--sc-muted)!important}
+html.oscuro .t-card{background:rgba(24,24,27,.92)!important;border-color:rgba(255,255,255,.1)!important;color:#fafafa}
+html.oscuro .t-card h3,html.oscuro .barras .barra span{color:#a1a1aa!important}
+html.oscuro .barra i{background:#27272a!important}
+.t-card{background:rgba(255,255,255,.95)}

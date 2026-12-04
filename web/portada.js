@@ -57,7 +57,7 @@ document.addEventListener('datos-listos', async e => {
   // Tablero: oficinas por área (barras)
   const porArea = e.detail.deps.filter(d => d.nivel === 1 || d.nivel === 0).map(d => {
     const hijos = new Set([d.id, ...e.detail.deps.filter(x => x.padre_id === d.id && x.nivel === 2).map(x => x.id)]);
-    return { n: d.sigla || d.nombre.split(' ').slice(-1)[0], v: OFICINAS.filter(f => hijos.has(f.properties.dependencia_id)).length };
+    return { n: d.nombre.replace(/^(Departamento|Dirección)( General| Universitaria)? de /, '').split(',')[0], v: OFICINAS.filter(f => hijos.has(f.properties.dependencia_id)).length };
   }).filter(x => x.v).sort((a, b) => b.v - a.v);
   const max = Math.max(...porArea.map(x => x.v));
   $('t-barras').innerHTML = porArea.map(x => `<div class="barra"><span>${esc(x.n)}</span><i style="--w:${100 * x.v / max}%"></i><b>${x.v}</b></div>`).join('');
