@@ -1,6 +1,6 @@
 # Guía de diagramas para Enterprise Architect 17
 
-Proyecto: `SIG_Grupo16.qea`. Se regenera con `gen.vbs` y después `post.vbs`, que acomoda los fragmentos de las secuencias.
+Proyecto: `SIG_Grupo4.qea`. Se regenera con `gen.vbs` y después `post.vbs`, que acomoda los fragmentos de las secuencias.
 Las imágenes exportadas están en `png/`.
 Cada elemento tiene su evidencia en el informe: tablas 1 a 3 y 11, y el Anexo C.
 

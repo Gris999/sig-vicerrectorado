@@ -1,4 +1,4 @@
-# Plan del proyecto — Grupo 16 · Tema 4: Oficinas Administrativas del Vicerrectorado (1)
+# Plan del proyecto — Grupo 4 · Tema 4: Oficinas Administrativas del Vicerrectorado (1)
 
 **Materia:** Sistemas de Información Geográfica (INF442-SA), 2-2026, UAGRM. Docente: Ing. Franklin Calderón.
 **Versión del plan:** 1.0 (19/11/2026) · **Entrega estimada:** semana del 07/12/2026 (fecha exacta por confirmar).

@@ -5,7 +5,7 @@
 |---|---|
 | Enunciado `enunciado-proyecto-sig-2026.pdf` | Leído completo |
 | Transcripción de la clase 23/10 (TurboScribe, primeros 30 min) | Leída completa |
-| `grupos-proyecto-sig.pdf` | Leído: Grupo 16 |
+| `grupos-proyecto-sig.pdf` | Leído: la lista pone 16, pero en el chat del grupo el líder confirmó que somos el grupo 4 |
 | Audios del 3/11 (2) | Transcritos con Whisper |
 | Chat "Los amigos de SIG" | Leído completo |
 | Chat del curso INF442-SA | Leído completo |

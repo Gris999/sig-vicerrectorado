@@ -1,4 +1,4 @@
-"""API de la capa Oficinas Administrativas del Vicerrectorado (1) — Grupo 16, SIG INF442-SA (UAGRM).
+"""API de la capa Oficinas Administrativas del Vicerrectorado (1) — Grupo 4, SIG INF442-SA (UAGRM).
 
 Toda la información geográfica en WGS 84 (EPSG:4326) y se entrega como GeoJSON (RFC 7946).
 Capas (según el enunciado):
@@ -24,7 +24,7 @@ ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "")
 WEB = Path(__file__).resolve().parent.parent / "web"
 
 app = FastAPI(title="SIG UAGRM · Oficinas del Vicerrectorado (1)", version="0.2.0",
-              description="Grupo 16 · Tema 4 · SIG INF442-SA. Consultas espaciales y alfanuméricas sobre datos en WGS 84.")
+              description="Grupo 4 · Tema 4 · SIG INF442-SA. Consultas espaciales y alfanuméricas sobre datos en WGS 84.")
 
 
 # ----------------------------------------------------------------------------- utilidades

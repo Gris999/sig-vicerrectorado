@@ -1,9 +1,9 @@
-# SIG UAGRM — Grupo 16 · Tema 4: Oficinas Administrativas del Vicerrectorado (1)
+# SIG UAGRM — Grupo 4 · Tema 4: Oficinas Administrativas del Vicerrectorado (1)
 
 Proyecto final de **Sistemas de Información Geográfica (INF442-SA), semestre 2-2026**, UAGRM.
 Docente: Ing. Franklin Calderón.
 
-## Grupo 16
+## Grupo 4
 | Integrante | Rol |
 |---|---|
 | Otsubo Alurralde Carlos Diego | Líder / Product Owner / Analista |

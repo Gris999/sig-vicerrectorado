@@ -85,5 +85,5 @@ def a_zip(nombre: str, geojson: dict) -> bytes:
         z.writestr(f"{nombre}.dbf", dbf.getvalue()); z.writestr(f"{nombre}.prj", PRJ_WGS84)
         z.writestr(f"{nombre}.cpg", "UTF-8")
         z.writestr(f"{nombre}_campos.txt", "\n".join(f"{n:<10} = {p}" for p, n, *_ in campos) +
-                   f"\n\nSistema de referencia: WGS 84 (EPSG:4326). Exportado {date.today()} — Grupo 16, SIG INF442-SA.\n")
+                   f"\n\nSistema de referencia: WGS 84 (EPSG:4326). Exportado {date.today()} — Grupo 4, SIG INF442-SA.\n")
     return buf.getvalue()

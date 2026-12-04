@@ -180,7 +180,7 @@ Chk "CreateObject"
 r.OpenFile "C:\sig\sig.qea"
 Chk "OpenFile"
 Set raiz = r.Models.GetAt(0)
-raiz.Name = "SIG Vicerrectorado (1) - Grupo 16"
+raiz.Name = "SIG Vicerrectorado (1) - Grupo 4"
 raiz.Update
 Set pi = r.GetProjectInterface()
 Log "inicio"

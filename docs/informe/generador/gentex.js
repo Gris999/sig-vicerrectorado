@@ -68,7 +68,7 @@ const caratula = String.raw`\begin{titlepage}\centering
 {\fontspec{Times New Roman}\bfseries\large “UNIVERSIDAD AUTÓNOMA GABRIEL RENÉ MORENO”\\[2pt]
 FACULTAD DE INGENIERÍA DE CIENCIAS DE LA COMPUTACIÓN Y\\ TELECOMUNICACIONES\par}
 \vspace{0.8cm}\includegraphics[width=6.2cm]{${copia(path.join(W, 'escudo-ficct.png'))}}\par\vspace{0.7cm}
-{\bfseries\Large GRUPO 16\par}\vspace{0.5cm}
+{\bfseries\Large GRUPO 4\par}\vspace{0.5cm}
 {\bfseries\Large “Propuesta de Desarrollo SIG de una aplicación\\ para ubicar las oficinas del Vicerrectorado”\par}
 \vspace{1.3cm}\raggedright
 \textbf{MATERIA:} Sistemas de Información Geográfica - INF442-SA\\[4pt]

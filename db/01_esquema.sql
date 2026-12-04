@@ -1,4 +1,4 @@
--- Esquema de la capa "Oficinas Administrativas del Vicerrectorado (1)" — Grupo 16 · SIG INF442-SA
+-- Esquema de la capa "Oficinas Administrativas del Vicerrectorado (1)" — Grupo 4 · SIG INF442-SA
 -- Sistema de referencia: WGS 84 (EPSG:4326). Áreas y longitudes en metros vía geography.
 CREATE EXTENSION IF NOT EXISTS postgis;
 CREATE EXTENSION IF NOT EXISTS unaccent;  -- búsquedas sin importar tildes

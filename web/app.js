@@ -1,4 +1,4 @@
-// ¿Dónde queda? · Oficinas del Vicerrectorado (1) — Grupo 16 · SIG INF442-SA
+// ¿Dónde queda? · Oficinas del Vicerrectorado (1) — Grupo 4 · SIG INF442-SA
 'use strict';
 
 // ---------------------------------------------------------------- simbología (una sola fuente para mapa y leyenda)

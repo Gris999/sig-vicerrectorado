@@ -1,4 +1,4 @@
-// Genera el informe del proyecto SIG (Grupo 16) con la estructura del documento modelo de la materia.
+// Genera el informe del proyecto SIG (Grupo 4) con la estructura del documento modelo de la materia.
 const fs = require('fs');
 const path = require('path');
 const d = require('./node_modules/docx');
@@ -143,7 +143,7 @@ const CU = [
       'El mapa dibuja el círculo del radio o resalta el contorno del polígono consultado.'],
     post: 'El visitante obtiene la respuesta espacial en texto y en el mapa.',
     exc: ['No hay elementos dentro del radio o del polígono → el sistema lo informa con un mensaje.'] },
-  { id: 'CU06', nombre: 'Digitalizar elementos geográficos', actor: 'Administrador SIG (equipo del Grupo 16)', prioridad: 'Media',
+  { id: 'CU06', nombre: 'Digitalizar elementos geográficos', actor: 'Administrador SIG (equipo del Grupo 4)', prioridad: 'Media',
     proposito: 'Incorporar a la base espacial nuevas oficinas, entradas, extintores o servicios relevados en campo.',
     descripcion: 'Digitalización de puntos sobre el mapa con sus atributos; la geometría se guarda en WGS 84 (EPSG:4326).',
     pre: 'El usuario ingresó al "Acceso del equipo" con un token de edición válido (versión con servidor).',
@@ -217,7 +217,7 @@ add(centro('“UNIVERSIDAD AUTÓNOMA GABRIEL RENÉ MORENO”'),
   centro('FACULTAD DE INGENIERÍA DE CIENCIAS DE LA COMPUTACIÓN Y'),
   centro('TELECOMUNICACIONES', { after: 300 }),
   imagen(path.join(W, 'logo-000.png'), 190),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 200, after: 200 }, children: [new TextRun({ text: 'GRUPO 16', font: FUENTE, size: 32, bold: true })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 200, after: 200 }, children: [new TextRun({ text: 'GRUPO 4', font: FUENTE, size: 32, bold: true })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 500 }, children: [new TextRun({ text: '“Propuesta de Desarrollo SIG: Mapa de las Oficinas Administrativas del Vicerrectorado (1) de la UAGRM”', font: FUENTE, size: 30, bold: true })] }),
   P([t('MATERIA: ', { bold: true }), t('Sistemas de Información Geográfica - INF442-SA')], { align: AlignmentType.LEFT, after: 80 }),
   P([t('DOCENTE: ', { bold: true }), t('Ing. Franklin Calderón Flores')], { align: AlignmentType.LEFT, after: 80 }),
@@ -566,7 +566,7 @@ add(H1('Conclusión'),
 );
 
 const doc = new Document({
-  creator: 'Grupo 16 · SIG INF442-SA', title: 'Proyecto SIG · Oficinas del Vicerrectorado (1)',
+  creator: 'Grupo 4 · SIG INF442-SA', title: 'Proyecto SIG · Oficinas del Vicerrectorado (1)',
   features: { updateFields: true },
   styles: {
     default: { document: { run: { font: FUENTE, size: 22 } } },
@@ -586,5 +586,5 @@ const doc = new Document({
     children: contenido,
   }],
 });
-const salida = path.join(PROY, 'docs/informe/Proyecto_SIG_Grupo16_Vicerrectorado.docx');
+const salida = path.join(PROY, 'docs/informe/Proyecto_SIG_Grupo4_Vicerrectorado.docx');
 Packer.toBuffer(doc).then(b => { fs.writeFileSync(salida, b); console.log('OK', salida, (b.length / 1024 / 1024).toFixed(1) + ' MB'); });
