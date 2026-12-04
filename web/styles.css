@@ -1523,3 +1523,4 @@ body:has(#landing:not([hidden])) .leaflet-control-container,body:has(#landing:no
 .fin-ruta{width:20px;height:20px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.4)}
 html.oscuro .fin-ruta{border-color:#0a0c10}
 .con-ruta .leaflet-marker-pane{opacity:.35;transition:opacity .2s}
+body:has(#mapa.con-ruta) #tablero{display:none!important}
