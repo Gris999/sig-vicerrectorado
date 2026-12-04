@@ -1,0 +1,95 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam linetype ortho
+hide circle
+skinparam class {
+ BackgroundColor #FFFFFF
+ BorderColor #333
+}
+entity clasificacion {
+ + codigo : TEXT <<PK>>
+ --
+ nombre : TEXT
+ descripcion : TEXT
+}
+entity dependencia {
+ + id : SERIAL <<PK>>
+ --
+ nombre : TEXT
+ sigla : TEXT
+ nivel : SMALLINT
+ padre_id : INT <<FK>>
+ alcance : TEXT
+ responsable : TEXT
+ cargo : TEXT
+}
+entity edificio {
+ + id : SERIAL <<PK>>
+ --
+ codigo : TEXT
+ nombre : TEXT
+ uso : TEXT <<FK>>
+ sede : TEXT
+ nro_pisos : SMALLINT
+ area_m2 : NUMERIC
+ fuente : TEXT
+ geom : POLYGON(4326)
+}
+entity oficina {
+ + id : SERIAL <<PK>>
+ --
+ codigo : TEXT
+ nombre : TEXT
+ nombre_alterno : TEXT
+ sigla : TEXT
+ clasificacion : TEXT <<FK>>
+ dependencia_id : INT <<FK>>
+ edificio_id : INT <<FK>>
+ funcion, tramites, indicaciones : TEXT
+ responsable, cargo_responsable : TEXT
+ horario, telefono, email, web, foto : TEXT
+ piso : TEXT
+ precision_m : NUMERIC
+ metodo_captura : TEXT
+ fecha_captura : DATE
+ geom : POINT(4326)
+}
+entity punto {
+ + id : SERIAL <<PK>>
+ --
+ tipo : TEXT
+ subtipo : TEXT
+ nombre : TEXT
+ descripcion : TEXT
+ edificio_id : INT <<FK>>
+ fuente : TEXT
+ fecha : DATE
+ geom : POINT(4326)
+}
+entity zona {
+ + id : SERIAL <<PK>>
+ --
+ tipo : TEXT
+ nombre : TEXT
+ detalle : TEXT
+ area_m2 : NUMERIC
+ fuente : TEXT
+ geom : POLYGON(4326)
+}
+entity via {
+ + id : SERIAL <<PK>>
+ --
+ tipo : TEXT
+ nombre : TEXT
+ superficie : TEXT
+ longitud_m : NUMERIC
+ fuente : TEXT
+ geom : LINESTRING(4326)
+}
+dependencia |o--o{ dependencia : padre
+dependencia ||--o{ oficina
+clasificacion ||--o{ oficina
+clasificacion ||--o{ edificio
+edificio |o--o{ oficina
+edificio |o--o{ punto
+@enduml

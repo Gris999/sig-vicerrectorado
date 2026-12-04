@@ -111,6 +111,15 @@ WHERE codigo = 'VR1-009';
 -- Demás oficinas: el grupo confirma que la ubicación es correcta (conocimiento del lugar), sin levantamiento detallado
 UPDATE oficina SET verificado = true, verificacion = 'grupo' WHERE codigo <> 'VR1-009';
 
+-- Títulos: el grupo confirma que se atiende en el mismo ambiente que Registro y Trámites (mismas ventanillas)
+UPDATE oficina SET
+  geom = ST_SetSRID(ST_MakePoint(-63.190528,-17.777556),4326), edificio_id = NULL,
+  piso = 'Planta baja · ventanillas de Registro y Trámites',
+  email = 'registroytramites@uagrm.edu.bo',
+  indicaciones = 'Funciona en el mismo lugar que Registro y Trámites: el trámite de títulos se atiende en sus ventanillas. Primero pide ficha en la Caseta de Informaciones. Todo trámite es personal.',
+  precision_m = 3, metodo_captura = 'Confirmado por el grupo · mismo ambiente que Registro y Trámites', fecha_captura = DATE '2026-12-04'
+WHERE codigo = 'VR1-010';
+
 -- Puntos del levantamiento: accesos, salida de emergencia y ventanillas de atención
 INSERT INTO punto (tipo, subtipo, nombre, descripcion, fuente, fecha, geom) VALUES
  ('entrada','puerta','Departamento de Registro y Trámites','Solo personal autorizado; el público se atiende por ventanillas','Campo 03/12/2026',DATE '2026-12-03',ST_SetSRID(ST_MakePoint(-63.190528,-17.777556),4326)),

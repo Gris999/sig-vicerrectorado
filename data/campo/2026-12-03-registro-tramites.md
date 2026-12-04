@@ -83,4 +83,7 @@ puntos anteriores de *Registro y Trámites* (OSM) y *Títulos* (Google Maps).
 
 ## Pendiente para esta oficina
 - Horario de atención.
-- Si **Títulos** funciona en este mismo ambiente o en otro.
+
+## Títulos (confirmado por el grupo, 04/12/2026)
+- **Títulos** funciona en este mismo ambiente: el trámite de títulos se atiende en las ventanillas de Registro y Trámites.
+- En la base, VR1-010 (Títulos) queda en el mismo punto que VR1-009 (-17.777556, -63.190528). Se mantiene como oficina aparte porque es una unidad oficial de DICAA, y el mapa muestra una sola etiqueta: "Registro y Trámites · Títulos".

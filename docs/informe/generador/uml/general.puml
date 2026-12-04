@@ -1,0 +1,45 @@
+@startuml
+skinparam shadowing true
+skinparam defaultFontName Arial
+skinparam usecase {
+ BackgroundColor #D6E9F8-#9CC7EC
+ BorderColor #4A7DB5
+ FontSize 12
+}
+skinparam actor {
+ BackgroundColor #FCE9C4
+ BorderColor #8A6D3B
+}
+skinparam package {
+ BackgroundColor #F8EEE9
+ BorderColor #8C6A5D
+}
+skinparam rectangle {
+ BorderColor #555
+}
+skinparam ArrowColor #555
+left to right direction
+
+actor "Visitante" as V
+actor "Administrador SIG" as AD
+actor "Docente" as D
+rectangle "Sistema SIG · Oficinas del Vicerrectorado (1)" {
+usecase "Buscar oficina por trámite" as CU01
+usecase "Consultar ficha de la oficina" as CU02
+usecase "Obtener ruta a pie (Cómo llegar)" as CU03
+usecase "Encontrar la oficina más cercana" as CU04
+usecase "Consultar elementos en un radio o edificio" as CU05
+usecase "Digitalizar elementos geográficos" as CU06
+usecase "Editar atributos de una oficina" as CU07
+usecase "Consultar tabla de infraestructura y exportar capas" as CU08
+}
+V -- CU01
+V -- CU02
+V -- CU03
+V -- CU04
+V -- CU05
+AD -- CU06
+AD -- CU07
+AD -- CU08
+D -- CU08
+@enduml

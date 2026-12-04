@@ -13,6 +13,7 @@ const etiqueta = p => p.sigla || p.nombre.replace(/^(Departamento|Dirección|Ofi
 const color = (grupo, k) => (SIM[grupo][k] || ['#888'])[0];
 const corto = p => (p.sigla || p.nombre.replace(/\s*\(.*\)\s*/g, '').replace(/^(Departamento|Dirección|Oficina)( General)? de /, '').split(/[ ,]+/).filter(w => w.length > 2).map(w => w[0]).join('')).slice(0, 5).toUpperCase();
 const MARCAS = {};
+let MISMO_PUNTO = {};
 const MOVIL = () => innerWidth <= 640;
 const SIN_MOV = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Espacio que tapa la interfaz, para encuadrar el mapa en la parte visible
@@ -109,7 +110,18 @@ const capas = {
   }),
   oficinas: L.geoJSON(null, {
     pointToLayer: (f, ll) => L.marker(ll, { icon: iconoPin(f.properties), riseOnHover: true, title: f.properties.nombre, keyboard: true }),
-    onEachFeature: (f, l) => { l.bindTooltip(etiqueta(f.properties), { permanent: true, direction: 'right', className: 'lbl', offset: [2, 0] }); l.on('click', () => verOficina(f.properties.id)); MARCAS[f.properties.id] = l; },
+    onEachFeature: (f, l) => {
+      // Oficinas en el mismo punto (p. ej. Títulos se atiende en Registro y Trámites): una sola etiqueta combinada
+      const clave = f.geometry.coordinates.join(','), previa = MISMO_PUNTO[clave];
+      if (previa) {
+        previa.setTooltipContent(`${previa.getTooltip().getContent()} · ${etiqueta(f.properties)}`);
+        l.bindTooltip(etiqueta(f.properties), { direction: 'right', className: 'lbl', offset: [2, 0] });
+      } else {
+        l.bindTooltip(etiqueta(f.properties), { permanent: true, direction: 'right', className: 'lbl', offset: [2, 0] });
+        MISMO_PUNTO[clave] = l;
+      }
+      l.on('click', () => verOficina(f.properties.id)); MARCAS[f.properties.id] = l;
+    },
   }),
 };
 const resaltado = L.layerGroup().addTo(mapa);
@@ -316,7 +328,7 @@ async function filtrar() {
   const dep = $('filtro-dep').value, clas = $('filtro-clas').value, p = new URLSearchParams();
   if (dep) p.set('dependencia', dep); if (clas) p.set('clasificacion', clas);
   const r = await api('/api/oficinas?' + p);
-  capas.oficinas.clearLayers().addData(r);
+  (MISMO_PUNTO = {}, capas.oficinas.clearLayers()).addData(r);
   listaOficinas(r.features, [dep && $('filtro-dep').selectedOptions[0].text, clas && $('filtro-clas').selectedOptions[0].text].filter(Boolean).join(' · ') || 'Todas las oficinas');
 }
 $('filtro-dep').onchange = filtrar;
@@ -446,7 +458,7 @@ $('btn-digitalizar').onclick = () => {
 async function recargar() {
   const [z, e, v, p, o] = await Promise.all(['zonas', 'edificios', 'vias', 'puntos', 'oficinas'].map(c => api('/api/' + c)));
   capas.zonas.clearLayers().addData(z); capas.edificios.clearLayers().addData(e); capas.vias.clearLayers().addData(v);
-  capas.puntos.clearLayers().addData(p); capas.oficinas.clearLayers().addData(o);
+  capas.puntos.clearLayers().addData(p); (MISMO_PUNTO = {}, capas.oficinas.clearLayers()).addData(o);
   OFICINAS = o.features; PUNTOS = p.features;
   const opts = '<option value="">Elige una oficina…</option>' + o.features.map(f => `<option value="${f.properties.id}">${esc(f.properties.sigla || f.properties.nombre)}</option>`).join('');
   $('dist-a').innerHTML = opts; $('dist-b').innerHTML = opts;

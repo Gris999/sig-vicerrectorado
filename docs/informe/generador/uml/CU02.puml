@@ -1,0 +1,28 @@
+@startuml
+skinparam shadowing true
+skinparam defaultFontName Arial
+skinparam usecase {
+ BackgroundColor #D6E9F8-#9CC7EC
+ BorderColor #4A7DB5
+ FontSize 12
+}
+skinparam actor {
+ BackgroundColor #FCE9C4
+ BorderColor #8A6D3B
+}
+skinparam package {
+ BackgroundColor #F8EEE9
+ BorderColor #8C6A5D
+}
+skinparam rectangle {
+ BorderColor #555
+}
+skinparam ArrowColor #555
+left to right direction
+
+rectangle "uc CU02: Consultar ficha de la oficina" {
+actor "Visitante" as A0
+usecase "Consultar ficha de la oficina" as U
+A0 -- U
+}
+@enduml
