@@ -1107,3 +1107,18 @@ body,#mapa,.leaflet-container{background:#eef0f3!important}
 @media (prefers-reduced-transparency: reduce){
   .hoja,#panel,.leaflet-control-zoom,.norte,.btn-ubic,.leyenda,.leaflet-control-layers,#texto{background:#fff!important;backdrop-filter:none!important}
 }
+
+/* v2.2 · vidrio real según css.glass (miketromba/css.glass): fondo blanco 20–45 %, blur corto, borde blanco 30 % */
+:root{--vidrio-grueso:rgba(255,255,255,.42);--vidrio-fino:rgba(255,255,255,.38);--blur-grueso:blur(12px) saturate(160%);--blur-fino:blur(8px) saturate(160%)}
+.hoja,#panel{border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 4px 30px rgba(0,0,0,.12)!important}
+.hoja .acceso,.hoja .tarjeta,.hoja .precios,.hoja .cerca li,.hoja .of,.hoja #texto,.hoja .tarjeta-accion{background:rgba(255,255,255,.55)!important;border-color:rgba(255,255,255,.5)!important}
+.hoja .accion{background:rgba(255,255,255,.55)!important}
+.hoja .accion.principal{background:var(--uagrm-granate)!important;color:#fff!important}
+/* legibilidad sobre vidrio (vibrancy): texto más oscuro y un poco más pesado */
+.hoja{color:#111827}
+.hoja .k,.hoja small,.hoja .desc,.hoja p{color:#2b3343!important}
+.hoja .tab{color:#2b3343!important;font-weight:600}
+.hoja::after{display:none}
+.hoja::before{background:rgba(255,255,255,.42)!important;background-image:none!important;-webkit-backdrop-filter:blur(12px) saturate(160%)!important;backdrop-filter:blur(12px) saturate(160%)!important}
+.hoja,#panel{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.cabecera::after{display:none!important}
