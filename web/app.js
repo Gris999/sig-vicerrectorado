@@ -127,7 +127,7 @@ const capas = {
         previa.setTooltipContent(`${previa.getTooltip().getContent()} · ${etiqueta(f.properties)}`);
         l.bindTooltip(etiqueta(f.properties), { direction: 'right', className: 'lbl', offset: [2, 0] });
       } else {
-        l.bindTooltip(etiqueta(f.properties), { permanent: true, direction: 'right', className: 'lbl', offset: [2, 0] });
+        l.bindTooltip(etiqueta(f.properties), { permanent: true, direction: 'right', className: 'lbl lbl-' + f.properties.clasificacion, offset: [2, 0] });
         MISMO_PUNTO[clave] = l;
       }
       l.on('click', () => verOficina(f.properties.id)); MARCAS[f.properties.id] = l;
@@ -301,7 +301,7 @@ async function verOficina(id) {
   };
   history.replaceState(null, '', `?oficina=${id}`);
   resaltado.clearLayers();
-  if (!SIN_MOV) L.circleMarker(ll(f), { radius: 26, color: '#f2b84b', weight: 2, fillColor: '#f2b84b', fillOpacity: .15, className: 'halo', interactive: false }).addTo(resaltado);
+  if (!SIN_MOV) L.circleMarker(ll(f), { radius: 26, color: '#880000', weight: 1.5, fillColor: '#880000', fillOpacity: .08, className: 'halo', interactive: false }).addTo(resaltado);
   centrar(ll(f));
   // Sin líneas a baños/extintores: cruzaban edificios; lo más cercano se lista en la ficha (como Google Maps)
 }
@@ -529,7 +529,7 @@ const capa3D = L.layerGroup().addTo(mapa);
 // Técnica de OSM Buildings clásico (github.com/kekscom/osmbuildings, BSD-2): cámara en perspectiva al pie
 // de la pantalla, techo = base alejada de la cámara según la altura, solo paredes visibles (backface culling),
 // dos tonos de pared según su orientación y edificios ordenados de lejos a cerca.
-const CAM_Z = 450, C3D = { techo: '#b3343f', borde: '#880000', pared: '#6e0d17', paredAlt: '#8c1621' };
+const CAM_Z = 450, C3D = { techo: '#f1e4e4', borde: '#c79a9a', pared: '#d6bcbc', paredAlt: '#e3cfcf' };   // claros y sutiles, como Apple/Google Maps
 function dibujar3D() {
   capa3D.clearLayers();
   if (mapa.getZoom() < 16) return;

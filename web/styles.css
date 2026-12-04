@@ -1122,3 +1122,23 @@ body,#mapa,.leaflet-container{background:#eef0f3!important}
 .hoja::before{background:rgba(255,255,255,.42)!important;background-image:none!important;-webkit-backdrop-filter:blur(12px) saturate(160%)!important;backdrop-filter:blur(12px) saturate(160%)!important}
 .hoja,#panel{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .cabecera::after{display:none!important}
+
+/* ============================================================
+   v2.3 · Cartografía al estilo Mapbox/Google/Apple Maps
+   Etiquetas = texto con halo (sin cápsulas). 3D claro y sutil. Pines sin anillos.
+   ============================================================ */
+.leaflet-tooltip.lbl{background:none!important;border:0!important;box-shadow:none!important;padding:0 2px!important;
+  font:700 13px/1.2 var(--fuente)!important;letter-spacing:-.01em;color:#1a2232!important;
+  text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff!important}
+.leaflet-tooltip.lbl-DESPACHO{color:#880000!important}
+.leaflet-tooltip.lbl-DIRECCION{color:#00338d!important}
+.leaflet-tooltip.lbl-ATENCION{color:#006b31!important}
+.pin-of .base{display:none!important}
+.pin-of::before{content:'';position:absolute;left:50%;bottom:-3px;width:14px;height:5px;transform:translateX(-50%);border-radius:50%;background:rgba(0,0,0,.28);filter:blur(1px)}
+.pin-of svg{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.3))!important}
+/* hoja: vidrio más evidente; tarjetas internas casi opacas para leer bien */
+.hoja::before{background:rgba(255,255,255,.28)!important;-webkit-backdrop-filter:blur(10px) saturate(190%)!important;backdrop-filter:blur(10px) saturate(190%)!important}
+.hoja .segmentos{background:rgba(255,255,255,.35)!important;border-radius:12px}
+.hoja .ficha,.hoja #portada,.hoja .lista,.hoja .contenido>*{background:transparent}
+.hoja .datos,.hoja .desc,.hoja .precios,.hoja .seccion-f{background:rgba(255,255,255,.72)!important;border-radius:14px;padding:12px 14px!important}
+.hoja .desc{margin:0 0 10px!important}
