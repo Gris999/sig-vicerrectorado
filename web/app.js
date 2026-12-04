@@ -195,7 +195,7 @@ function tarjeta(p) {
 }
 function ficha(p, cercanos = '') {
   const dato = (ic, k, v) => `<li>${svg(ic)}<span><span class="k">${k}</span><span class="v">${v || '<span class="falta">Sin dato aún</span>'}</span></span></li>`;
-  const tramites = p.tramites ? `<div class="seccion-f"><h3>¿Qué trámites hago aquí?</h3><div class="tramites">${p.tramites.split(';').map(t => `<span class="tramite">${esc(t.trim())}</span>`).join('')}</div></div>` : '';
+  const tramites = p.tramites ? `<div class="seccion-f"><h3>¿Qué trámites hago aquí?</h3><div class="tramites">${p.tramites.split(/;(?![^(]*\))/).map(t => `<span class="tramite">${esc(t.trim())}</span>`).join('')}</div></div>` : '';
   const dir = p.metodo_captura?.match(/\((.*)\)/)?.[1];
   const donde = [p.edificio || (dir ? dir.replace(/,? ?\d+\.º piso$/, '') : ''), p.piso].filter(Boolean).map(esc).join(' · ');
   const ruta = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&travelmode=walking`;
@@ -237,7 +237,7 @@ async function verOficina(id) {
   const primero = t => cerca.features.find(x => x.properties.tipo === t || x.properties.subtipo === t);
   const items = [['entrada', '🚪', 'Entrada'], ['Baños', '🚻', 'Baño'], ['extintor', '🧯', 'Extintor']].map(([t, e, n]) => {
     const x = primero(t);
-    return `<li><span class="e">${e}</span><b>${x ? mts(x.properties.distancia_m) : '—'}</b>${n}${x ? '' : ' · sin dato'}</li>`;
+    return `<li${x ? ` data-accion="punto:${x.properties.id}" title="Ver en el mapa"` : ' class="sin"'}><span class="e">${e}</span><b>${x ? mts(x.properties.distancia_m) : '—'}</b>${n}${x ? '' : ' · sin dato'}</li>`;
   }).join('');
   const ps = puntosDe(f);
   mostrar(ficha(f.properties, (ps.length ? `<div class="seccion-f"><h3>Dentro de esta oficina</h3><div class="tramites">${resumenDentro(ps)}</div></div>` : '') + `<div class="seccion-f"><h3>Lo más cercano a esta oficina</h3><ul class="cerca">${items}</ul></div>`));
@@ -369,12 +369,12 @@ async function cargarTabla() {
   const [inf, of] = await Promise.all([api('/api/infraestructura'), api('/api/oficinas')]);
   const verif = of.features.filter(f => f.properties.verificacion === 'campo').length;
   const tot = k => inf.resumen.filter(r => r.capa === k).reduce((a, r) => a + (r.total || 0), 0);
-  $('kpis').innerHTML = `<div class="kpi"><b>${inf.cobertura.ubicadas}/${inf.cobertura.unidades}</b><span>unidades ubicadas</span></div>
-    <div class="kpi"><b>${of.features.length}</b><span>oficinas en el mapa</span></div>
-    <div class="kpi"><b>${((tot('Senderos') + tot('Vías internas')) / 1000).toFixed(1).replace('.', ',')} km</b><span>de caminos</span></div>`;
+  $('kpis').innerHTML = `<div class="kpi" data-accion="directorio"><b>${inf.cobertura.ubicadas}/${inf.cobertura.unidades}</b><span>unidades ubicadas</span></div>
+    <div class="kpi" data-accion="todas"><b>${of.features.length}</b><span>oficinas en el mapa</span></div>
+    <div class="kpi" data-accion="capa:vias"><b>${((tot('Senderos') + tot('Vías internas')) / 1000).toFixed(1).replace('.', ',')} km</b><span>de caminos</span></div>`;
   $('resumen').innerHTML = `
     <table><tr><th>Tipo</th><th>Capa</th><th>Cant.</th><th>Total</th></tr>${inf.resumen.map(r =>
-      `<tr><td>${r.geometria}</td><td>${esc(r.capa)}</td><td class="num">${r.cantidad}</td><td class="num">${r.total == null ? '—' : Math.round(r.total).toLocaleString('es-BO') + ' ' + r.unidad}</td></tr>`).join('')}</table>`;
+      `<tr${CAPA_DE[r.capa] && r.cantidad ? ` class="fila-clic" data-accion="capa:${CAPA_DE[r.capa]}" title="Ver en el mapa"` : ''}><td>${r.geometria}</td><td>${esc(r.capa)}</td><td class="num">${r.cantidad}</td><td class="num">${r.total == null ? '—' : Math.round(r.total).toLocaleString('es-BO') + ' ' + r.unidad}</td></tr>`).join('')}</table>`;
   $('tabla-oficinas').innerHTML = `<table><tr><th>Código</th><th>Oficina</th><th>Área</th><th>Edificio</th><th>Lat, Lon</th></tr>${of.features.map(({ properties: p }) =>
     `<tr data-oficina="${p.id}" class="fila-clic"><td>${p.codigo}</td><td>${esc(p.nombre)}</td><td>${esc(p.dependencia_sigla || p.dependencia)}</td><td>${esc(p.edificio || '—')}</td><td class="num">${p.lat}, ${p.lon}</td></tr>`).join('')}</table>`;
   $('tabla-oficinas').querySelectorAll('[data-oficina]').forEach(el => el.onclick = () => verOficina(+el.dataset.oficina));

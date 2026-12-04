@@ -158,3 +158,57 @@ ctlUbic.onAdd = () => {
   return b;
 };
 ctlUbic.addTo(mapa);
+
+// ---------------------------------------------------------------- todo lo que parece tocable, responde
+// Un solo manejador para los elementos con data-accion (portada, ficha, datos). Se pueden usar con el dedo,
+// el ratón o el teclado (Enter / espacio).
+const CAPA_DE = {
+  'Oficinas del Vicerrectorado (1)': 'oficinas', 'Entradas': 'puntos:entrada', 'Extintores': 'puntos:extintor', 'Servicios': 'puntos:servicio',
+  'Senderos': 'vias:sendero', 'Escaleras': 'vias:escalera', 'Vías internas': 'vias:via_interna', 'Edificios': 'edificios',
+  'Parqueos': 'zonas:parqueo', 'Canchas': 'zonas:cancha', 'Límite del campus': 'zonas:campus', 'Jardines y áreas verdes': 'zonas:jardin',
+};
+const enPortada = () => !$('landing').hidden;
+function verCapa(clave) {
+  const [nombre, tipo] = clave.split(':'), capa = capas[nombre];
+  if (!capa) return;
+  if (!mapa.hasLayer(capa)) capa.addTo(mapa);
+  const fs = (nombre === 'puntos' ? PUNTOS : capa.toGeoJSON().features).filter(f => !tipo || f.properties.tipo === tipo);
+  if (!fs.length) return toast('No hay elementos de esa capa');
+  resaltado.clearLayers();
+  const g = L.geoJSON({ type: 'FeatureCollection', features: fs }, {
+    style: { color: '#f2b84b', weight: 3, fillColor: '#f2b84b', fillOpacity: .25, className: 'brillo' },
+    pointToLayer: (f, p) => L.circleMarker(p, { radius: 7, color: '#f2b84b', weight: 2, fillOpacity: .6 }),
+    interactive: false }).addTo(resaltado);
+  const m = margenes();
+  mapa.fitBounds(g.getBounds(), { paddingTopLeft: m.tl, paddingBottomRight: m.br, maxZoom: 18 });
+  if (MOVIL()) altoHoja(PARADAS()[0]);
+  toast(`${fs.length} ${fs.length === 1 ? 'elemento' : 'elementos'} resaltados en el mapa`);
+}
+function accion(a) {
+  const [tipo, ...resto] = a.split(':'), v = resto.join(':');
+  const enMapa = fn => { if (enPortada()) { entrarAlMapa(); setTimeout(fn, SIN_MOV ? 0 : 420); } else fn(); };
+  switch (tipo) {
+    case 'buscar': return enPortada() ? entrarAlMapa(v) : (mostrarTab('inicio'), buscar(v));
+    case 'todas': return enMapa(() => { mostrarTab('inicio'); buscar(''); });
+    case 'cerca': return enMapa(() => { mostrarTab('cerca'); abrirHoja(1); });
+    case 'directorio': return enMapa(() => { inicio(); mostrarTab('inicio'); abrirHoja(2); setTimeout(() => $('directorio').scrollIntoView({ behavior: SIN_MOV ? 'auto' : 'smooth' }), 200); });
+    case 'foco-buscar': { const t = enPortada() ? $('l-texto') : $('texto'); t.focus(); t.select(); return; }
+    case 'capa': return enMapa(() => verCapa(v));
+    case 'punto': { const f = PUNTOS.find(x => x.properties.id === +v); return f && verPunto(f); }
+  }
+}
+function prepararAcciones(raiz = document) {
+  raiz.querySelectorAll('[data-accion]:not([tabindex])').forEach(el => {
+    if (!/^(BUTTON|A)$/.test(el.tagName)) { el.tabIndex = 0; el.setAttribute('role', 'button'); }
+  });
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-accion]');
+  if (el) { e.preventDefault(); accion(el.dataset.accion); }
+});
+document.addEventListener('keydown', e => {
+  const el = e.target.closest?.('[data-accion]');
+  if (el && (e.key === 'Enter' || e.key === ' ') && el.tagName !== 'BUTTON') { e.preventDefault(); accion(el.dataset.accion); }
+});
+new MutationObserver(() => prepararAcciones()).observe(document.body, { childList: true, subtree: true });
+prepararAcciones();

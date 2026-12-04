@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather+Sans:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="/static/styles.css?v=1.5.9">
+<link rel="stylesheet" href="/static/styles.css?v=1.6.0">
 </head>
 <body>
 <!-- ============ PORTADA ============ -->
@@ -34,16 +34,16 @@
       <button data-q="becas"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Becas</button><button data-q="posgrado"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg>Posgrado</button><button data-q="vocacional"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.9c-.61 0-1.1.49-1.1 1.1s.49 1.1 1.1 1.1c.61 0 1.1-.49 1.1-1.1s-.49-1.1-1.1-1.1zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm2.19 12.19L6 18l3.81-8.19L18 6l-3.81 8.19z"/></svg>Test vocacional</button>
     </div>
     <dl class="l-stats" id="l-stats">
-      <div><dt>Oficinas</dt><dd data-k="oficinas">—</dd></div>
-      <div><dt>Unidades</dt><dd data-k="unidades">—</dd></div>
-      <div><dt>Edificios</dt><dd data-k="edificios">—</dd></div>
-      <div><dt>Km de caminos</dt><dd data-k="km">—</dd></div>
+      <div data-accion="todas" title="Ver todas las oficinas"><dt>Oficinas</dt><dd data-k="oficinas">—</dd></div>
+      <div data-accion="directorio" title="Ver el directorio de unidades"><dt>Unidades</dt><dd data-k="unidades">—</dd></div>
+      <div data-accion="capa:edificios" title="Ver los edificios en el mapa"><dt>Edificios</dt><dd data-k="edificios">—</dd></div>
+      <div data-accion="capa:vias" title="Ver los caminos en el mapa"><dt>Km de caminos</dt><dd data-k="km">—</dd></div>
     </dl>
   </main>
   <ol class="l-flujo" aria-label="Cómo funciona">
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg><span><b>Busca</b> el trámite o elige un atajo</span></li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span><b>Ubica</b> la oficina y mira qué atiende</span></li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3A7.3 7.3 0 0 0 19 13v-2a5 5 0 0 1-4.3-2.4l-1-1.6a2 2 0 0 0-1.7-1c-.3 0-.5.1-.8.1L6 8.3V13h2V9.6z"/></svg><span><b>Llega</b> con la ruta a pie en tu celular</span></li>
+    <li data-accion="foco-buscar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg><span><b>Busca</b> el trámite o elige un atajo</span></li>
+    <li data-accion="todas"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span><b>Ubica</b> la oficina y mira qué atiende</span></li>
+    <li data-accion="cerca"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3A7.3 7.3 0 0 0 19 13v-2a5 5 0 0 1-4.3-2.4l-1-1.6a2 2 0 0 0-1.7-1c-.3 0-.5.1-.8.1L6 8.3V13h2V9.6z"/></svg><span><b>Llega</b> con la ruta a pie en tu celular</span></li>
   </ol>
   <footer class="l-pie">SIG INF442-SA · Grupo 4 · Datos en WGS 84 · Base © OpenStreetMap contributors</footer>
 </section>
@@ -91,9 +91,9 @@
         <section class="bienvenida" aria-labelledby="bv-titulo">
           <h2 id="bv-titulo">¿A qué oficina del Vicerrectorado necesitas ir?</h2>
           <ol class="pasos">
-            <li><span>1</span><div><b>Elige un trámite</b> abajo o escríbelo en el buscador</div></li>
-            <li><span>2</span><div><b>Toca la oficina</b> para ver horario, contacto y qué trámites atiende</div></li>
-            <li><span>3</span><div><b>Pulsa “Cómo llegar”</b> y el celular te guía a pie</div></li>
+            <li data-accion="foco-buscar"><span>1</span><div><b>Elige un trámite</b> abajo o escríbelo en el buscador</div></li>
+            <li data-accion="todas"><span>2</span><div><b>Toca la oficina</b> para ver horario, contacto y qué trámites atiende</div></li>
+            <li data-accion="cerca"><span>3</span><div><b>Pulsa “Cómo llegar”</b> y el celular te guía a pie</div></li>
           </ol>
         </section>
         <h2 class="titulo-seccion">1 · Elige qué necesitas hacer</h2>
@@ -218,8 +218,8 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="/static/app.js?v=1.5.9"></script>
-<script src="/static/portada.js?v=1.5.9"></script>
-<script src="/static/ui.js?v=1.5.9"></script>
+<script src="/static/app.js?v=1.6.0"></script>
+<script src="/static/portada.js?v=1.6.0"></script>
+<script src="/static/ui.js?v=1.6.0"></script>
 </body>
 </html>

@@ -885,3 +885,26 @@ html.estatico #link-equipo,html.estatico a[href$='/docs']{display:none}
 .leaflet-container:has(.leaflet-control-layers-expanded) .leyenda{visibility:hidden}
 .leaflet-control-layers-expanded{max-height:calc(100% - 20px);overflow-y:auto!important}
 
+
+/* ---------- Interacción: todo lo tocable se ve y se siente tocable ---------- */
+[data-accion]{cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .16s cubic-bezier(.2,.8,.2,1),background-color .16s,box-shadow .16s,border-color .16s}
+[data-accion]:active{transform:scale(.97)}
+[data-accion]:focus-visible{outline:2px solid #f2b84b;outline-offset:2px}
+@media (hover:hover){
+  .l-stats>[data-accion]:hover,.l-flujo [data-accion]:hover,.pasos [data-accion]:hover{background:rgba(255,255,255,.06)}
+  .tramite[data-accion]:hover{border-color:#ff5c7c;box-shadow:0 0 0 1px #ff5c7c inset}
+  .cerca li[data-accion]:hover,.kpi[data-accion]:hover{box-shadow:0 0 0 1px #f2b84b inset}
+}
+/* Indicadores de la portada: área de toque cómoda y una flecha discreta */
+.l-stats>[data-accion]{border-radius:12px;padding:6px 10px;margin:-6px -10px}
+.l-flujo [data-accion],.pasos [data-accion]{border-radius:12px;position:relative;padding-right:30px}
+.l-flujo [data-accion]::after,.pasos [data-accion]::after{content:'›';position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:20px;opacity:.45}
+.pasos [data-accion]{padding:6px 30px 6px 6px;margin:0 -6px}
+/* Trámites: chips con flecha que buscan ese trámite */
+.tramite[data-accion]::after{content:' ›';opacity:.55}
+.cerca li[data-accion]{position:relative}
+.cerca li.sin{opacity:.55}
+.kpi[data-accion]{position:relative}
+.kpi[data-accion]::after{content:'›';position:absolute;right:10px;top:8px;opacity:.4;font-size:16px}
+@media (prefers-reduced-motion:reduce){[data-accion]{transition:none}[data-accion]:active{transform:none}}
