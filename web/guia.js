@@ -77,7 +77,8 @@ async function abrir() {
     hablar(texto());
   } catch (e) { console.error(e); cargando = null; cerrar(); }
 }
-// Polera institucional: la textura original pasa a granate UAGRM (con sus pliegues), hombros y ribetes blancos, y "UAGRM" en el pecho
+// Polera institucional: blanca, con cuello y ribetes granate, y el escudo de la UAGRM al lado derecho del pecho
+const cargarImg = src => new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = src; });
 async function poleraUagrm() {
   const THREE = await import('three');
   const malla = head.armature?.getObjectByName('Wolf3D_Outfit_Top'), mat = malla?.material, img = mat?.map?.image;
@@ -86,15 +87,20 @@ async function poleraUagrm() {
   const x = c.getContext('2d'); x.drawImage(img, 0, 0);
   const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
   for (let i = 0; i < p.length; i += 4) {
-    const r = p[i], g = p[i + 1], b = p[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 510, sat = mx ? (mx - mn) / mx : 0;
-    if (r > 180 && g > 120 && b < 110) { p[i] = p[i + 1] = p[i + 2] = 245; }                       // ribete dorado → blanco
-    else if (sat < .1 && l > .45) { const v = Math.min(255, l * 290); p[i] = p[i + 1] = p[i + 2] = v; } // hombros grises → blanco
-    else { const k = Math.min(.62, .3 + l * 1.3); p[i] = 136 * k; p[i + 1] = 4 * k; p[i + 2] = 10 * k; }   // azul → granate
+    const r = p[i], g = p[i + 1], b = p[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 510;
+    if (r > 180 && g > 120 && b < 110) { p[i] = 120; p[i + 1] = 0; p[i + 2] = 6; }            // ribetes → granate
+    else { const v = Math.min(255, 150 + l * 160); p[i] = p[i + 1] = p[i + 2] = v; }             // tela → blanca, conserva los pliegues
   }
   x.putImageData(d, 0, 0);
   const s = c.width / 1024;
-  x.fillStyle = '#fff'; x.font = `700 ${Math.round(46 * s)}px Arial, Helvetica, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.fillText('UAGRM', 790 * s, 330 * s);
+  // Cuello: banda granate en el escote, tapeta con dos botones
+  x.strokeStyle = '#780006'; x.lineCap = 'round'; x.lineJoin = 'round';
+  x.lineWidth = 24 * s; x.beginPath(); x.moveTo(722 * s, 150 * s); x.lineTo(760 * s, 145 * s); x.lineTo(790 * s, 200 * s); x.lineTo(820 * s, 145 * s); x.lineTo(858 * s, 150 * s); x.stroke();
+  x.lineWidth = 5 * s; x.beginPath(); x.moveTo(790 * s, 200 * s); x.lineTo(790 * s, 270 * s); x.stroke();
+  x.fillStyle = '#780006'; [225, 255].forEach(y => { x.beginPath(); x.arc(800 * s, y * s, 4 * s, 0, 7); x.fill(); });
+  // Escudo de la UAGRM, lado derecho de quien la viste
+  try { const e = await cargarImg(new URL('../../img/escudo-uagrm.jpg', BASE).href); const w = 58 * s, h = w * e.height / e.width, cx = 735 * s, cy = 300 * s;
+    x.save(); x.beginPath(); x.ellipse(cx, cy, w * .42, h * .44, 0, 0, 7); x.clip(); x.drawImage(e, cx - w / 2, cy - h / 2, w, h); x.restore(); } catch (_) {}
   const t = new THREE.CanvasTexture(c); t.flipY = mat.map.flipY; t.colorSpace = mat.map.colorSpace; t.wrapS = mat.map.wrapS; t.wrapT = mat.map.wrapT;
   mat.map = t; mat.needsUpdate = true;
 }
