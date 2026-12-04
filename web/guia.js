@@ -4,12 +4,23 @@
 const BASE = new URL('./vendor/talkinghead/', import.meta.url).href;
 let head = null, cargando = null, caja = null, seguir = 0;
 
+// Trámites por ventanilla: primero la Caseta de Informaciones, que dice a qué ventanilla ir
+const CASETA = { lat: -17.7777065, lon: -63.1906927, nombre: 'la Caseta de Informaciones' };
+const pideCaseta = o => /caseta de informaciones/i.test(o?.indicaciones || '');
+const consejo = o => pideCaseta(o) ? 'Primero pasa por la Caseta de Informaciones, ahí te dicen a qué ventanilla ir. ' : '';
+const preguntaRuta = o => pideCaseta(o) ? '¿Te marco la ruta a la caseta?' : '¿Te marco la ruta?';
+async function rutaA(o) {   // a la caseta si el trámite empieza ahí; si no, a la oficina
+  const d = pideCaseta(o) ? CASETA : o, b = document.getElementById('btn-ruta');
+  const ok = await trazarRuta(L.latLng([d.lat, d.lon]), d.nombre, `https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lon}&travelmode=walking`);
+  return hablar(ok ? `Listo. Sigue la línea hasta ${d.nombre}.` : 'Activa tu ubicación para ver la ruta.');
+}
+
 function texto() {
   const p = window.OFICINA_ACTUAL, abierta = p && document.querySelector('.ficha h2')?.textContent === p.nombre;
   if (!abierta) return 'Hola. Pregúntame por un trámite y te digo dónde es.';
   let donde = [p.edificio, p.piso].filter(Boolean).join(', ').replace(/ · /g, ', ');
-  if (donde && donde.toLowerCase().includes(p.nombre.toLowerCase())) donde = donde.replace(new RegExp('edificio del ' + p.nombre, 'i'), 'su propio edificio');
-  return `${p.nombre} queda en ${donde || 'el campus'}. ¿Te marco la ruta?`;
+  if (donde && donde.toLowerCase().includes(p.nombre.toLowerCase())) donde = donde.replace(new RegExp('(edificio del )?' + p.nombre, 'i'), 'su propio edificio');
+  return `${p.nombre} queda en ${donde || 'el campus'}. ${consejo(p)}${preguntaRuta(p)}`;
 }
 
 // Voces de mujer en español por nombre (macOS, Windows, Chrome); nunca las de hombre
@@ -135,9 +146,8 @@ function escuchar() {
 async function preguntar(t) {
   globo('“' + t + '”');
   const p = window.OFICINA_ACTUAL;
-  if (p && /^\s*(s[ií]|dale|ok|claro|por favor|m[aá]rcala|bueno)\b/i.test(t)) {   // responde al «¿Te marco la ruta?»
-    const b = document.getElementById('btn-ruta'), ok = b && await trazarRuta(L.latLng([p.lat, p.lon]), p.nombre, b.dataset.gmaps);
-    hablar(ok ? `Listo. Sigue la línea hasta ${p.nombre}.` : 'Activa tu ubicación para ver la ruta.'); return;
+  if (p && /^\s*(s[ií]|dale|ok|claro|por favor|m[aá]rcala|bueno)(?=[\s,.!]|$)/i.test(t)) {   // responde al «¿Te marco la ruta?»
+    return rutaA(p);
   }
   // Primero la IA local (solo existe si la API corre en esta máquina con Ollama); si no responde, búsqueda normal
   if (!/github\.io$/.test(location.hostname)) try {
@@ -149,8 +159,8 @@ async function preguntar(t) {
         if (!document.getElementById('landing').hidden) entrarAlMapa();
         await verOficina(ia.id); globo('');
         const o = window.OFICINA_ACTUAL, b = document.getElementById('btn-ruta');
-        if (ia.ruta && b && await trazarRuta(L.latLng([o.lat, o.lon]), o.nombre, b.dataset.gmaps)) return hablar(`Listo. Sigue la línea hasta ${o.nombre}.`);
-        return hablar(`Ve a ${o.nombre}. ${ia.frase ? ia.frase.replace(/\.?$/, '. ') : ''}¿Te marco la ruta?`);
+        if (ia.ruta) return rutaA(o);
+        return hablar(`Ve a ${o.nombre}. ${ia.frase ? ia.frase.replace(/\.?$/, '. ') : ''}${consejo(o)}${preguntaRuta(o)}`);
       }
     }
   } catch (_) {}
@@ -164,11 +174,7 @@ async function preguntar(t) {
   if (!document.getElementById('landing').hidden) entrarAlMapa();
   await verOficina(of.properties.id);
   setTimeout(() => globo(''), 2500);
-  if (quiereRuta) {
-    const b = document.getElementById('btn-ruta'), ok = b && await trazarRuta(L.latLng([of.geometry.coordinates[1], of.geometry.coordinates[0]]), of.properties.nombre, b.dataset.gmaps);
-    hablar(ok ? `Listo. Sigue la línea hasta ${of.properties.nombre}.`
-              : `Es en ${of.properties.nombre}. Activa tu ubicación para ver la ruta.`);
-  }
+  if (quiereRuta) return rutaA(window.OFICINA_ACTUAL);
   else hablar(texto());
 }
 
