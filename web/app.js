@@ -454,11 +454,36 @@ $('btn-digitalizar').onclick = () => {
   });
 };
 
+// ---------------------------------------------------------------- edificio en 3D (extrusión 2.5D)
+// Se levanta el polígono real del edificio: paredes y techo desplazado hacia arriba según la altura en metros
+const EN_3D = { 'Dpto. Admisiones y Registros': 6 };   // nombre del edificio → altura (m)
+let EDIF_3D = [];
+mapa.createPane('edif3d').style.zIndex = 396;
+const capa3D = L.layerGroup().addTo(mapa);
+function dibujar3D() {
+  capa3D.clearLayers();
+  if (mapa.getZoom() < 16) return;
+  EDIF_3D.forEach(f => {
+    const base = f.geometry.coordinates[0].map(([x, y]) => L.latLng(y, x));
+    const c = base[0], m = mapa.latLngToContainerPoint(c), m2 = mapa.latLngToContainerPoint(L.latLng(c.lat + 0.0001, c.lng));
+    const h = EN_3D[f.properties.nombre] * (m.y - m2.y) / 11.1;   // metros → píxeles
+    const techo = base.map(ll => mapa.containerPointToLatLng(mapa.latLngToContainerPoint(ll).subtract([0, h])));
+    const paredes = [];
+    for (let i = 0; i < base.length - 1; i++) paredes.push([base[i], base[i + 1], techo[i + 1], techo[i]]);
+    paredes.sort((p, q) => Math.min(p[0].lat, p[1].lat) < Math.min(q[0].lat, q[1].lat) ? 1 : -1);   // primero las del fondo
+    paredes.forEach((w, i) => L.polygon(w, { pane: 'edif3d', color: '#ff5c7c', weight: .8, fillColor: i % 2 ? '#7a1a33' : '#5c1428', fillOpacity: .95, interactive: false }).addTo(capa3D));
+    L.polygon(techo, { pane: 'edif3d', color: '#ff8aa0', weight: 1.2, fillColor: '#a3243f', fillOpacity: .95 })
+      .bindTooltip(f.properties.nombre + ' (3D)').on('click', () => verContenido('edificio', f)).addTo(capa3D);
+  });
+}
+mapa.on('zoomend', dibujar3D);
+
 // ---------------------------------------------------------------- carga inicial
 async function recargar() {
   const [z, e, v, p, o] = await Promise.all(['zonas', 'edificios', 'vias', 'puntos', 'oficinas'].map(c => api('/api/' + c)));
   capas.zonas.clearLayers().addData(z); capas.edificios.clearLayers().addData(e); capas.vias.clearLayers().addData(v);
   capas.puntos.clearLayers().addData(p); (MISMO_PUNTO = {}, capas.oficinas.clearLayers()).addData(o);
+  EDIF_3D = e.features.filter(f => EN_3D[f.properties.nombre]); dibujar3D();
   OFICINAS = o.features; PUNTOS = p.features;
   const opts = '<option value="">Elige una oficina…</option>' + o.features.map(f => `<option value="${f.properties.id}">${esc(f.properties.sigla || f.properties.nombre)}</option>`).join('');
   $('dist-a').innerHTML = opts; $('dist-b').innerHTML = opts;
