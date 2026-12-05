@@ -727,18 +727,20 @@ Msg "s2a", "s2a", "mostrar ''Ten en cuenta''", False
 Fragmento "f2", R0 & "|CU02", 1, "indicaciones no vacías", 10, 10, 0, 0, 1
 Fin gD, "sq2"
 ' CU03
-Elem "s3x", R0 & "|CU03", "Sequence", ":Google Maps", "", "", ""
 SeqDia "CU03", "Secuencia CU03: Obtener ruta a pie"
 Life "V", "", "", "Actor", 0, 0
-Life "s3a", R0 & "|CU03", ":IU_Ficha", "", 1, 420
-Obj gD, "s3x", 530, 40, 160, 420
+Life "s3a", R0 & "|CU03", ":IU_Ficha", "", 1, 600
+Life "s3b", R0 & "|CU03", ":CtrlRuta", "", 2, 600
+Life "s3x", R0 & "|CU03", ":OSRM (rutas OpenStreetMap)", "", 3, 600
 Msg "V", "s3a", "pulsar ''Cómo llegar''", False
-Msg "s3a", "s3a", "url = /maps/dir/?destination=lat,lon&travelmode=walking", False
-Msg "s3a", "s3x", "abrir(url) HTTPS", False
-Msg "s3x", "V", "ruta peatonal", True
-Msg "V", "s3a", "Compartir", False
-Msg "s3a", "s3a", "navigator.share(url)", False
-Fragmento "f3", R0 & "|CU03", 1, "el usuario comparte", 5, 6, 0, 0, 1
+Msg "s3a", "s3b", "trazarRuta(destino)", False
+Msg "s3b", "s3b", "getCurrentPosition() (GPS)", False
+Msg "s3b", "s3b", "armarGrafo(vías) y Dijkstra hasta la oficina", False
+Msg "s3b", "s3x", "GET /route/v1/foot (origen, entrada del campus)", False
+Msg "s3x", "s3b", "tramo por calles + metros", True
+Msg "s3b", "s3a", "ruta, minutos y metros", True
+Msg "s3a", "V", "dibujar ruta y tarjeta (Google Maps como alternativa)", True
+Fragmento "f3", R0 & "|CU03", 1, "visitante fuera del campus", 5, 6, 0, 2, 3
 Fin gD, "sq3"
 ' CU04
 Elem "s4g", R0 & "|CU04", "Sequence", ":Geolocalización (navegador)", "", "", ""

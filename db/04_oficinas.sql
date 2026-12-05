@@ -155,3 +155,8 @@ UPDATE oficina o SET geom=ST_PointOnSurface(e.geom), edificio_id=e.id, precision
   indicaciones='Entra por la 2.ª entrada del campus (bajando en la pasarela) y pasa las Cajas del Campus; es el edificio de una planta color salmón.'
   FROM edificio e WHERE e.fuente='OSM way 314806596' AND o.codigo='VR1-012';
 UPDATE oficina o SET edificio_id=e.id FROM edificio e WHERE e.id=33 AND o.codigo='VR1-006';
+
+-- Fotos de campo (4/12/2026); los rostros de transeúntes se difuminaron
+UPDATE oficina SET foto = 'static/img/fotos/orientacion-vocacional.jpg' WHERE nombre = 'Orientación Vocacional';
+UPDATE oficina SET foto = 'static/img/fotos/bienestar-social.jpg;static/img/fotos/bienestar-social-consultorio.jpg' WHERE nombre = 'Dirección Universitaria de Bienestar Social';
+UPDATE oficina SET foto = 'static/img/fotos/vicerrectorado.jpg' WHERE nombre = 'Vicerrectorado';
