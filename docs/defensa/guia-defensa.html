@@ -84,7 +84,7 @@ td{border-bottom:1px solid #e3dcda;padding:1.6mm 2mm;vertical-align:top}
 <p><b>Respuesta corta:</b> "Los cinco: hardware, software, datos, personas y métodos."</p>
 <table>
 <tr><th style="width:17%">Componente</th><th>En nuestro sistema</th><th style="width:30%">Dónde mostrarlo</th></tr>
-<tr><td><b>Hardware</b></td><td>La computadora que corre la base de datos y la API; el celular del visitante y su GPS</td><td>GPS: <code>web/app.js</code> línea 371</td></tr>
+<tr><td><b>Hardware</b></td><td>La computadora que corre la base de datos y la API; el celular del visitante y su GPS</td><td>GPS: <code>web/app.js</code> línea 372</td></tr>
 <tr><td><b>Software</b></td><td>PostgreSQL + PostGIS, Python con FastAPI, Leaflet; ArcMap o QGIS para el Shapefile</td><td><code>docker-compose.yml</code>, <code>api/requirements.txt</code></td></tr>
 <tr><td><b>Datos</b></td><td>Espaciales (puntos, líneas, polígonos) y alfanuméricos (horario, responsable, trámites, costos)</td><td>Carpeta <code>db/</code> y la ficha de cada oficina</td></tr>
 <tr><td><b>Personas</b></td><td>Visitante, Administrador SIG (el grupo) y Docente</td><td>Informe, sección 2.3 (Actores)</td></tr>
@@ -100,7 +100,7 @@ td{border-bottom:1px solid #e3dcda;padding:1.6mm 2mm;vertical-align:top}
 <tr><td>¿Cómo hallan la oficina más cercana?</td><td>Con el operador <code>&lt;-&gt;</code> de PostGIS (vecino más cercano).</td><td><code>api/main.py</code> 121–125</td></tr>
 <tr><td>¿Cómo buscan lo que hay en un radio?</td><td>Con <code>ST_DWithin</code> en metros.</td><td><code>api/main.py</code> 128–135</td></tr>
 <tr><td>¿Qué hay dentro de un edificio?</td><td>Lo que está dentro o a menos de 3 m del borde, con <code>ST_DWithin</code> (el GPS deja las oficinas en la puerta); su área con <code>ST_Area</code>.</td><td><code>api/main.py</code> 170–172</td></tr>
-<tr><td>¿Cómo calcula la ruta a pie?</td><td>Convierte los senderos en un grafo y busca el camino más corto con Dijkstra. Fuera del campus usa las calles de OpenStreetMap (OSRM).</td><td><code>web/app.js</code> 690 y 740</td></tr>
+<tr><td>¿Cómo calcula la ruta a pie?</td><td>Convierte los senderos en un grafo y busca el camino más corto con Dijkstra. Fuera del campus usa las calles de OpenStreetMap (OSRM).</td><td><code>web/app.js</code> 691 y 741</td></tr>
 <tr><td>¿Cómo sabe en qué edificio está una oficina?</td><td>Un trigger busca el polígono que la contiene al guardar el punto.</td><td><code>db/01_esquema.sql</code> 118–128</td></tr>
 <tr><td>¿Qué es un Shapefile?</td><td>El formato de ArcMap: .shp (forma), .dbf (atributos), .shx (índice), .prj (referencia).</td><td><code>api/shapefile_export.py</code></td></tr>
 <tr><td>¿De dónde sacaron los datos?</td><td>OpenStreetMap, el sitio de la UAGRM, imagen satelital y levantamiento de campo con GPS en Registro y Trámites.</td><td>Informe cap. 1 y Anexo A</td></tr>

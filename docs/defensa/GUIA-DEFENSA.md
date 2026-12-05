@@ -40,7 +40,7 @@ Todo está en **WGS 84 (EPSG:4326)**. Los datos son **vectoriales**; el mapa de 
 | Elemento | Qué es en nuestro sistema | Mostrar en el código | Qué hacemos con él |
 |---|---|---|---|
 | **Punto** | Oficinas (13) y puntos de interés: entradas (31) y servicios (35); la capa de extintores está creada, pero aún sin registros | `db/01_esquema.sql:85` y `:98` → `geometry(Point, 4326)` | Oficina más cercana (`<->`), qué hay en un radio (`ST_DWithin`), edificio automático (trigger) |
-| **Línea** | Senderos y vías internas (325 tramos, 22,2 km) | `db/01_esquema.sql:55` → `geometry(LineString, 4326)` | Longitud con `ST_Length` (`:114`) y **ruta a pie** (Dijkstra, `web/app.js:690` arma el grafo y `:740` lo recorre) |
+| **Línea** | Senderos y vías internas (325 tramos, 22,2 km) | `db/01_esquema.sql:55` → `geometry(LineString, 4326)` | Longitud con `ST_Length` (`:114`) y **ruta a pie** (Dijkstra, `web/app.js:691` arma el grafo y `:741` lo recorre) |
 | **Polígono** | Edificios (76) y zonas: campus, canchas, jardines, parqueos (52) | `db/01_esquema.sql:34` y `:44` → `geometry(Polygon, 4326)` | Superficie con `ST_Area` (`:109`) y "¿qué hay dentro?" con `ST_DWithin` y tolerancia de borde: 3 m en edificios, 0,5 m en zonas (`api/main.py:170-172`) |
 
 En el mapa cada capa se dibuja con `L.geoJSON` (`web/app.js:107-144`).
@@ -49,7 +49,7 @@ En el mapa cada capa se dibuja con `L.geoJSON` (`web/app.js:107-144`).
 
 | Componente | En nuestro sistema | Dónde mostrarlo |
 |---|---|---|
-| **Hardware** | Computadora del grupo (Docker, base de datos, API). Celular o computadora del visitante. **GPS** del celular (levantamiento y "Cerca de mí") | GPS: `web/app.js:371` (`getCurrentPosition`) |
+| **Hardware** | Computadora del grupo (Docker, base de datos, API). Celular o computadora del visitante. **GPS** del celular (levantamiento y "Cerca de mí") | GPS: `web/app.js:372` (`getCurrentPosition`) |
 | **Software** | PostgreSQL + **PostGIS**, Python/**FastAPI**, **Leaflet**, ArcMap/QGIS (abren el Shapefile) | `docker-compose.yml`, `api/requirements.txt`, `web/index.html` |
 | **Datos** | Espaciales (puntos, líneas, polígonos de OpenStreetMap, satélite y levantamiento GPS) + alfanuméricos (horario, responsable, trámites y costos, ventanillas) | `db/02…05_*.sql`; ficha de cada oficina |
 | **Personas** | Visitante (consulta), Administrador SIG (digitaliza y edita), Docente (descarga capas) | Casos de uso CU01–CU09 (CU09 es la guía que habla) del informe |
@@ -61,7 +61,7 @@ En el mapa cada capa se dibuja con `L.geoJSON` (`web/app.js:107-144`).
 |---|---|---|
 | **Entrada** | GPS en campo y digitalización sobre el mapa con token | `api/main.py:307` (POST /api/puntos) |
 | **Almacenamiento** | Tablas espaciales con índice **GIST** | `db/01_esquema.sql:101-105` |
-| **Análisis** | Más cercano (`<->`), radio (`ST_DWithin`), contención (`ST_DWithin` con tolerancia de borde, `ST_Intersects`), distancia (`ST_Distance`), área, longitud y **ruta más corta** | `api/main.py:121-176`; `web/app.js:686-763` |
+| **Análisis** | Más cercano (`<->`), radio (`ST_DWithin`), contención (`ST_DWithin` con tolerancia de borde, `ST_Intersects`), distancia (`ST_Distance`), área, longitud y **ruta más corta** | `api/main.py:121-176`; `web/app.js:688-764` |
 | **Salida** | Mapa web, fichas, ruta dibujada, guía que habla, tabla y exportación **CSV / GeoJSON / Shapefile** | `api/main.py:243-280` (incluye `/api/export/todo.zip`); `api/shapefile_export.py` |
 
 ---
@@ -77,7 +77,7 @@ En el mapa cada capa se dibuja con `L.geoJSON` (`web/app.js:107-144`).
   - *Contención (punto en polígono):* dentro o a menos de 3 m del borde del edificio con `ST_DWithin` (`api/main.py:170-172`). Se usa tolerancia porque el GPS deja las oficinas en la puerta, apenas fuera del polígono; con `ST_Contains` puro Registro y Trámites quedaba fuera de su propio edificio.
   - *Medición:* `ST_Distance`, `ST_Area`, `ST_Length`.
 - **Topología y triggers:** al guardar una oficina, un trigger le asigna el edificio que la contiene o el más cercano a menos de 5 m (`db/01_esquema.sql:118-128`).
-- **Análisis de redes (ruta más corta):** la capa de senderos se convierte en un **grafo** (cada vértice es un nodo, cada tramo una arista con su largo en metros) y se busca el camino más corto con **Dijkstra** (`web/app.js:690` arma el grafo, `:740` lo recorre). Fuera del campus, el tramo por calles lo da OSRM (rutas de OpenStreetMap).
+- **Análisis de redes (ruta más corta):** la capa de senderos se convierte en un **grafo** (cada vértice es un nodo, cada tramo una arista con su largo en metros) y se busca el camino más corto con **Dijkstra** (`web/app.js:691` arma el grafo, `:741` lo recorre). Fuera del campus, el tramo por calles lo da OSRM (rutas de OpenStreetMap).
 - **Formatos de intercambio:** **GeoJSON** (texto, web) y **Shapefile** (ArcMap): `.shp` geometría, `.dbf` atributos, `.shx` índice, `.prj` sistema de referencia (`api/shapefile_export.py`).
 - **Datos alfanuméricos:** búsqueda sin importar tildes con `unaccent` (`api/main.py:90`).
 

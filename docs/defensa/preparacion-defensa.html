@@ -53,7 +53,7 @@ td{border-bottom:1px solid #e3dcda;padding:1.6mm 2mm;vertical-align:top}
 <tr><td><code>db/01_esquema.sql</code></td><td>Tablas espaciales, índices y triggers</td><td>34 y 44 polígonos · 55 línea · 85 y 98 puntos · 101-105 GIST · 108-115 área y longitud · 118-128 edificio automático</td></tr>
 <tr><td><code>api/main.py</code></td><td>API: búsqueda y consultas espaciales</td><td>90 unaccent · 121-125 más cercana (<code>&lt;-&gt;</code>) · 128-135 radio (<code>ST_DWithin</code>) · 163-176 qué hay dentro · 243-280 exportar · 307 digitalizar</td></tr>
 <tr><td><code>api/shapefile_export.py</code></td><td>Arma el Shapefile (.shp, .dbf, .shx, .prj)</td><td>todo el archivo</td></tr>
-<tr><td><code>web/app.js</code></td><td>Mapa Leaflet, capas, fichas, ruta</td><td>107-144 capas <code>L.geoJSON</code> · 195 control de capas · 371 GPS · 690 grafo · 740 Dijkstra</td></tr>
+<tr><td><code>web/app.js</code></td><td>Mapa Leaflet, capas, fichas, ruta</td><td>107-144 capas <code>L.geoJSON</code> · 195 control de capas · 372 GPS · 691 grafo · 741 Dijkstra</td></tr>
 <tr><td><code>web/guia.js</code></td><td>Guía que habla</td><td>168 IA (Ollama) · 237 búsqueda por trámite</td></tr>
 <tr><td><code>web/sinred.js</code> y <code>web/sw.js</code></td><td>Sin internet: IA y oído en el navegador; guardado de la web</td><td>todo el archivo (son cortos)</td></tr>
 </table>
@@ -105,7 +105,7 @@ td{border-bottom:1px solid #e3dcda;padding:1.6mm 2mm;vertical-align:top}
 <h3>Web, ruta y exportación</h3>
 <table>
 <tr><th style="width:38%">Pregunta</th><th>Respuesta</th></tr>
-<tr><td>¿Cómo calcula la ruta?</td><td>Los senderos se vuelven un grafo (nodos = vértices, aristas = tramos con su largo) y aplico Dijkstra (<code>app.js</code> 690 y 740). Fuera del campus, OSRM.</td></tr>
+<tr><td>¿Cómo calcula la ruta?</td><td>Los senderos se vuelven un grafo (nodos = vértices, aristas = tramos con su largo) y aplico Dijkstra (<code>app.js</code> 691 y 741). Fuera del campus, OSRM.</td></tr>
 <tr><td>¿Qué es GeoJSON?</td><td>Formato de texto para geometrías en la web; la API lo envía y Leaflet lo dibuja.</td></tr>
 <tr><td>¿Qué es un Shapefile?</td><td>El formato de ArcMap: .shp geometría, .dbf atributos, .shx índice, .prj sistema de referencia.</td></tr>
 <tr><td>¿Por qué hay dos versiones?</td><td>Con servidor (Docker + PostGIS, permite editar) y la pública en GitHub Pages (solo consulta; el navegador repite las consultas).</td></tr>
