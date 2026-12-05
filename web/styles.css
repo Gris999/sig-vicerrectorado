@@ -1622,3 +1622,14 @@ html.oscuro .guia-red.lista{background:#880000;color:#fff}
 .capas-tit{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin:2px 2px 2px}
 /* iPhone: Safari hace zoom al escribir en campos con letra menor a 16 px; con 16 px no hay zoom */
 @media (pointer:coarse){input,textarea,select{font-size:16px!important}}
+/* Revisión de solapes */
+/* Escritorio: la escala del mapa queda a la derecha del panel, no debajo */
+@media (min-width:641px){.leaflet-bottom.leaflet-left{left:calc(var(--panel) + 28px)}}
+@media (max-width:640px){
+  /* Capas abiertas: se esconden los botones que quedaban encima del zoom */
+  .leaflet-container:has(.leaflet-control-layers-expanded) :is(.leaflet-control-zoom,.norte,.btn-guia,.btn-tema,.btn-ubic){visibility:hidden}
+  /* Leyenda abierta: se esconden zoom, norte y escala, que quedaban debajo */
+  .leaflet-container:has(.leyenda details[open]) :is(.leaflet-control-zoom,.norte,.leaflet-control-scale){visibility:hidden}
+  /* Guía abierta: la escala y los créditos no chocan con el avatar ni con el chat */
+  html:has(.guia:not([hidden])) :is(.leaflet-control-scale,.leaflet-control-attribution){visibility:hidden}
+}
