@@ -1,0 +1,67 @@
+﻿id,tipo,subtipo,nombre,descripcion,fuente
+17,entrada,porton,Portón,,OSM node 997617363
+18,entrada,porton,Portón,,OSM node 2570825992
+19,entrada,porton,Portón,,OSM node 2570825995
+20,entrada,porton,Portón,,OSM node 2570826058
+21,entrada,porton,Portón,,OSM node 2570826063
+22,entrada,porton,Portón,,OSM node 2570826067
+23,entrada,porton,Portón,,OSM node 2571129267
+24,entrada,porton,Portón,,OSM node 2571129269
+25,entrada,porton,Portón,,OSM node 2571129279
+26,entrada,porton,Portón,,OSM node 2571129285
+27,entrada,porton,Portón,,OSM node 2571129325
+28,entrada,porton,Portón,,OSM node 2571129329
+29,entrada,porton,Portón,,OSM node 2571129333
+30,entrada,porton,Portón,,OSM node 2571129340
+31,entrada,porton,Portón,,OSM node 3155745910
+33,entrada,puerta,Entrada,,OSM node 3220197825
+34,entrada,porton,Portón,,OSM node 3882291423
+35,entrada,porton,Portón,,OSM node 3882291424
+36,entrada,porton,Portón,,OSM node 3882291426
+45,entrada,porton,Portón,,OSM node 4123941795
+46,entrada,porton,Portón,,OSM node 4123941816
+49,entrada,porton,Portón,,OSM node 4138749231
+57,entrada,porton,Portón,,OSM node 5526337162
+58,entrada,porton,Portón,,OSM node 5526337163
+59,entrada,porton,Portón,,OSM node 5526337164
+60,entrada,porton,Portón,,OSM node 5526337165
+61,entrada,porton,Portón,,OSM node 5796668028
+67,entrada,porton,Portón,,OSM node 11081404981
+68,entrada,porton,Portón,,OSM node 11218462705
+72,entrada,puerta,Departamento de Registro y Trámites,Solo personal autorizado; el público se atiende por ventanillas,Campo 03/12/2026
+73,entrada,Salida de emergencia,Salida de emergencia · Registro y Trámites,,Campo 03/12/2026
+32,servicio,Consultorio médico,Análisis Clínico FCSH,,OSM node 3215072717
+38,servicio,Biblioteca,Biblioteca Tecnología,,OSM node 4062511755
+39,servicio,Estudio (Canal/radio),Canal 11,,OSM node 4062511756
+40,servicio,Patio de comidas,Comedor Universitario,,OSM node 4062511757
+41,servicio,Veterinaria,Hospital Veterinario,,OSM node 4062511766
+42,servicio,Fotocopiadora,Imprenta,,OSM node 4062511767
+43,servicio,Kiosco,Snack,,OSM node 4062511775
+44,servicio,Teatro / auditorio,Auditorio Facultad Politécnica,,OSM node 4063591221
+47,servicio,Biblioteca,Sala de Lectura,Mo-Fr 09:00-18:00,OSM node 4138749213
+48,servicio,Parqueo de motos,Parqueo de motos,,OSM node 4138749227
+50,servicio,Guardería,Guardería Universitaria Gabrielito,,OSM node 4188717389
+51,servicio,Comedor / restaurante,Cafecito,,OSM node 4289910072
+52,servicio,Biblioteca,PostGrado Derecho,,OSM node 4289910077
+56,servicio,Biblioteca,Biblioteca de Humanidades,,OSM node 5526337159
+69,servicio,Teatro / auditorio,Teatro / auditorio,,OSM way 250866247
+70,servicio,Baños,Baños Campus,,OSM way 315893209
+71,servicio,Baños,Baños,,OSM way 315975110
+74,servicio,Información,Caseta de Informaciones · Registro y Trámites,QR con guías y formularios de trámites,Campo 03/12/2026
+75,servicio,Recepción de recibos,Recepción de recibos de certificaciones,Junto a la ventanilla 07,Campo 03/12/2026
+76,servicio,Ventanilla,Ventanilla 01 · Registro y Trámites,,Campo 03/12/2026
+77,servicio,Ventanilla,Ventanilla 02 · Registro y Trámites,Certificado de no deudor,Campo 03/12/2026
+78,servicio,Ventanilla,Ventanilla 03 · Registro y Trámites,,Campo 03/12/2026
+79,servicio,Ventanilla,Ventanilla 04 · Registro y Trámites,,Campo 03/12/2026
+80,servicio,Ventanilla,Ventanilla 05 · Registro y Trámites,,Campo 03/12/2026
+81,servicio,Ventanilla,Ventanilla 06 · Registro y Trámites,,Campo 03/12/2026
+82,servicio,Ventanilla,Ventanilla 07 · Registro y Trámites,No es caja: la caja está en el pabellón de al lado,Campo 03/12/2026
+83,servicio,Ventanilla,Ventanilla 08 · Registro y Trámites,,Campo 03/12/2026
+84,servicio,Ventanilla,Ventanilla 09 · Registro y Trámites,No es caja: la caja está en el pabellón de al lado,Campo 03/12/2026
+85,servicio,Ventanilla,Ventanilla 10 · Registro y Trámites,,Campo 03/12/2026
+86,servicio,Ventanilla,Ventanilla 11 · Registro y Trámites,,Campo 03/12/2026
+87,servicio,Ventanilla,Ventanilla 12 · Registro y Trámites,,Campo 03/12/2026
+88,servicio,Ambiente interno,Oficina del Jefe del Departamento · Registro y Trámites,Acceso solo para personal autorizado,Campo 03/12/2026
+89,servicio,Ambiente interno,Secretaría · Registro y Trámites,Acceso solo para personal autorizado,Campo 03/12/2026
+90,servicio,Ambiente interno,Archivos · Registro y Trámites,Acceso solo para personal autorizado,Campo 03/12/2026
+91,servicio,Ambiente interno,Área Legal · Registro y Trámites,Acceso solo para personal autorizado,Campo 03/12/2026
