@@ -285,6 +285,7 @@ function ficha(p, cercanos = '') {
     ${lista.length > VISIBLES ? `<details class="mas"><summary>Ver los ${lista.length} trámites</summary><ul class="precios">${lista.slice(VISIBLES).map(fila).join('')}</ul></details>` : ''}</div>` : '';
   const dir = p.metodo_captura?.match(/\((.*)\)/)?.[1];
   const donde = [p.edificio || (dir ? dir.replace(/,? ?\d+\.º piso$/, '') : ''), p.piso].filter(Boolean).map(esc).join(' · ');
+  const superficie = p.edificio_area_m2 ? `<br><small>Superficie del edificio: ${m2(p.edificio_area_m2)} (calculada con ST_Area)</small>` : '';
   const ruta = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&travelmode=walking`;
   const tipoC = color('oficina', p.clasificacion);
   return `<article class="ficha">
@@ -297,7 +298,7 @@ function ficha(p, cercanos = '') {
     </div>
     ${p.funcion ? `<p class="desc">${esc(p.funcion)}</p>` : ''}
     <ul class="datos">
-      ${dato('pin', 'Dónde', donde)}${dato('reloj', 'Horario de atención', esc(p.horario))}
+      ${dato('pin', 'Dónde', donde + superficie)}${dato('reloj', 'Horario de atención', esc(p.horario))}
       ${dato('persona', 'Responsable', esc([p.responsable, p.cargo_responsable].filter(Boolean).join(' · ')))}
       ${p.telefono ? dato('tel', 'Teléfono', `<a href="tel:${esc(p.telefono.replace(/\s/g, ''))}">${esc(p.telefono)}</a>`) : ''}
       ${p.email ? dato('correo', 'Correo', `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`) : ''}
@@ -358,7 +359,7 @@ async function verContenido(capa, f) {
     : '<p class="ayuda">Aquí no hay oficinas del Vicerrectorado.</p>';
   if (r.puntos.features.length) html += `<h3>También aquí</h3><ul>${r.puntos.features.map(x => `<li>${esc(nombrePunto(x.properties))}</li>`).join('')}</ul>`;
   if (r.edificios.length) html += `<h3>Edificios dentro (${r.edificios.length})</h3><ul>${r.edificios.map(e => `<li>${esc(e.nombre)} · ${m2(e.area_m2)}</li>`).join('')}</ul>`;
-  html += `<details class="tec"><summary>Consulta SIG</summary>Contenido del polígono con <code>ST_Contains</code> / <code>ST_Intersects</code>; superficie con <code>ST_Area</code> sobre <code>geography</code>.</details>`;
+  html += `<details class="tec"><summary>Consulta SIG</summary>Contenido del polígono con <code>ST_DWithin</code> (tolerancia de borde) / <code>ST_Intersects</code>; superficie con <code>ST_Area</code> sobre <code>geography</code>.</details>`;
   mostrar(html);
   resaltado.clearLayers();
   L.geoJSON(f, { style: { color: '#e74c3c', weight: 3, fill: false } }).addTo(resaltado);

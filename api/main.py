@@ -72,7 +72,7 @@ OF_COLS = """o.id, o.codigo, o.nombre, o.nombre_alterno, o.sigla, o.clasificacio
   coalesce(o.cargo_responsable, CASE WHEN d.nivel=0 THEN d.cargo END) AS cargo_responsable,
   o.horario, o.telefono, o.email, o.web, o.foto, o.precision_m::float, o.metodo_captura, o.fecha_captura::text, o.verificado, o.verificacion, o.indicaciones,
   d.id AS dependencia_id, d.nombre AS dependencia, d.sigla AS dependencia_sigla, d.alcance,
-  p.nombre AS depende_de, e.id AS edificio_id, e.codigo AS edificio_codigo, e.nombre AS edificio,
+  p.nombre AS depende_de, e.id AS edificio_id, e.codigo AS edificio_codigo, e.nombre AS edificio, e.area_m2::float AS edificio_area_m2,
   round(ST_Y(o.geom)::numeric,7)::float AS lat, round(ST_X(o.geom)::numeric,7)::float AS lon,
   ST_AsGeoJSON(o.geom)::json AS geometry"""
 OF_FROM = """FROM oficina o JOIN dependencia d ON d.id=o.dependencia_id LEFT JOIN dependencia p ON p.id=d.padre_id
