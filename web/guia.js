@@ -70,6 +70,7 @@ async function abrir() {
     caja = document.createElement('section'); caja.className = 'guia'; caja.setAttribute('aria-label', 'Guía');
     caja.innerHTML = `<div class="guia-3d"></div><p class="guia-sub visualmente-oculto" aria-live="polite"></p>
       <button type="button" class="guia-x" aria-label="Cerrar la guía">✕</button>
+      <button type="button" class="guia-red" aria-label="Preparar la guía para usar sin internet" title="Usar sin internet">${NUBE}</button>
       <p class="guia-globo" hidden></p>
       <form class="guia-preg"><button type="button" class="guia-mic" aria-label="Pregúntame hablando">${MIC}</button>
         <input type="text" placeholder="Pregúntame: ¿dónde saco mi kardex?" aria-label="Escribe tu pregunta" enterkeyhint="send"></form>`;
@@ -80,6 +81,8 @@ async function abrir() {
     const f = caja.querySelector('.guia-preg');
     f.onsubmit = e => { e.preventDefault(); const t = f.querySelector('input').value.trim(); if (t) { f.querySelector('input').value = ''; preguntar(t); } };
     f.querySelector('.guia-mic').onclick = escuchar;
+    caja.querySelector('.guia-red').onclick = prepararSinRed;
+    estadoSinRed();
   }
   caja.hidden = false; caja.classList.add('cargando'); cancelAnimationFrame(seguir); ubicar();
   try {
@@ -142,50 +145,101 @@ const RELLENO = /\b(d[oó]nde|queda|est[aá]|quiero|quisiera|necesito|puedo|saca
 function globo(t) { const g = caja.querySelector('.guia-globo'); g.textContent = t; g.hidden = !t; }
 function escuchar() {
   const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (sinRedLista() && (!navigator.onLine || !R)) return escucharSinRed();
   if (!R) { caja.querySelector('.guia-preg input').focus(); globo('Escribe tu pregunta abajo'); return; }
   const r = new R(); r.lang = 'es-BO'; r.interimResults = true; r.maxAlternatives = 1;
   const b = caja.querySelector('.guia-mic'); b.classList.add('oyendo'); speechSynthesis.cancel(); globo('Te escucho…');
   r.onresult = e => { const t = [...e.results].map(x => x[0].transcript).join(''); globo('“' + t + '”'); if (e.results[e.results.length - 1].isFinal) preguntar(t); };
-  r.onerror = () => globo('No te escuché bien. Puedes escribir abajo.');
+  r.onerror = e => { if (e.error === 'network' && sinRedLista()) { b.classList.remove('oyendo'); return escucharSinRed(); } globo('No te escuché bien. Puedes escribir abajo.'); };
   r.onend = () => b.classList.remove('oyendo');
   r.start();
 }
 // IA local: en localhost la pide la API; en la web publicada el navegador habla directo con Ollama de esta computadora
 const MODELO_IA = 'qwen3:4b-instruct-2507-q4_K_M';
 let sinIA = false, LISTA_IA = null;
+async function promptIA(t) {
+  await oficinasIA();
+  const lista = LISTA_IA.map(o => `${o.id}: ${o.nombre} — ${(o.funcion || '').slice(0, 120)} Trámites: ${o.tramites || ''}`).join('\n');
+  return `Eres la guía de las oficinas del Vicerrectorado de la UAGRM. Según la pregunta, elige la oficina correcta de esta lista.\n${lista}\n\nPregunta: ${t}\n\n` +
+    'Si no estás segura, usa id null. No adivines. Responde solo JSON: {"id": número o null si ninguna sirve, "ruta": true si pide cómo llegar, "frase": una frase muy corta en español que diga qué hacer allí, sin repetir el nombre de la oficina}';
+}
+const limpiarIA = o => { const ids = new Set(LISTA_IA.map(x => x.id)), id = Number(o?.id);
+  return { id: ids.has(id) ? id : null, ruta: !!o?.ruta, frase: String(o?.frase || '').slice(0, 160) }; };
 async function pedirIA(t) {
-  if (sinIA) return null;
-  const c = new AbortController(); setTimeout(() => c.abort(), 20000);
+  // 1) Ollama en esta computadora (API local o directo desde la web publicada)
+  if (!sinIA && navigator.onLine) {
+    const c = new AbortController(); setTimeout(() => c.abort(), 20000);
+    try {
+      if (!/github\.io$/.test(location.hostname)) {
+        const r = await fetch('/api/preguntar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto: t }), signal: c.signal });
+        if (r.ok) return r.json();
+        throw new Error('sin IA en la API');
+      }
+      const r = await fetch('http://localhost:11434/api/generate', { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: MODELO_IA, prompt: await promptIA(t), stream: false, format: 'json', options: { temperature: 0 }, keep_alive: '30m' }) });
+      return limpiarIA(JSON.parse((await r.json()).response));
+    } catch (_) { sinIA = true; }   // sin Ollama: no se vuelve a intentar
+  }
+  // 2) IA dentro del navegador (descargada antes con «Usar sin internet»)
+  if (sinRedLista()) {
+    try { const sr = await sinred(); if (sr.hayWebGPU()) { globo('Pensando sin internet…'); return limpiarIA(await sr.elegirOficina(await promptIA(t))); } } catch (e) { console.warn(e); }
+  }
+  return null;   // búsqueda normal
+}
+
+// ---------------------------------------------------------------- guía sin internet (IA y oído en el navegador)
+const NUBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 9.5a4.5 4.5 0 0 1-.5 8.5H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v6m0 0-2.5-2.5M12 16l2.5-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const sinred = () => import(new URL('./sinred.js', import.meta.url).href);
+let LISTA_SINRED = false;
+const sinRedLista = () => LISTA_SINRED || (() => { try { return localStorage.getItem('guia-sin-internet') === '1'; } catch (_) { return false; } })();
+function estadoSinRed() {
+  const b = caja?.querySelector('.guia-red'); if (!b) return;
+  b.classList.toggle('lista', sinRedLista());
+  b.title = sinRedLista() ? 'Lista para usar sin internet' : 'Usar sin internet (descarga única, unos 340 MB)';
+}
+async function prepararSinRed() {
+  if (sinRedLista()) { globo(''); return hablar('Ya estoy lista para ayudarte sin internet.'); }
+  if (!navigator.onLine) return hablar('Para prepararme sin internet, primero conéctate a una red wifi una sola vez.');
+  const b = caja.querySelector('.guia-red'); b.disabled = true; b.classList.add('bajando');
+  const avance = {}; const mostrar = (q, x) => { avance[q] = x; globo('Preparando la guía sin internet: ' + Object.entries(avance).map(([k, v]) => `${k} ${Math.round(v * 100)} %`).join(' · ')); };
   try {
-    if (!/github\.io$/.test(location.hostname)) {
-      const r = await fetch('/api/preguntar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto: t }), signal: c.signal });
-      return r.ok ? r.json() : null;
-    }
-    await oficinasIA();
-    const lista = LISTA_IA.map(o => `${o.id}: ${o.nombre} — ${(o.funcion || '').slice(0, 120)} Trámites: ${o.tramites || ''}`).join('\n');
-    const prompt = `Eres la guía de las oficinas del Vicerrectorado de la UAGRM. Según la pregunta, elige la oficina correcta de esta lista.\n${lista}\n\nPregunta: ${t}\n\n` +
-      'Si no estás segura, usa id null. No adivines. Responde solo JSON: {"id": número o null si ninguna sirve, "ruta": true si pide cómo llegar, "frase": una frase muy corta en español que diga qué hacer allí, sin repetir el nombre de la oficina}';
-    const r = await fetch('http://localhost:11434/api/generate', { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: MODELO_IA, prompt, stream: false, format: 'json', options: { temperature: 0 }, keep_alive: '30m' }) });
-    const o = JSON.parse((await r.json()).response), ids = new Set(LISTA_IA.map(x => x.id));
-    return { id: ids.has(o.id) ? o.id : null, ruta: !!o.ruta, frase: String(o.frase || '').slice(0, 160) };
-  } catch (_) { sinIA = true; return null; }   // sin Ollama: no se vuelve a intentar, búsqueda normal
+    const sr = await sinred(), r = await sr.descargarTodo(mostrar);
+    LISTA_SINRED = true; globo('');
+    hablar(r.ia ? 'Listo. Ya puedo escucharte y responderte sin internet.' : 'Listo. Ya puedo escucharte sin internet. Este teléfono no puede correr la inteligencia, pero igual busco tus trámites en el mapa.');
+  } catch (e) { console.error(e); globo(''); hablar('No pude descargar la guía sin internet. Prueba con wifi.'); }
+  b.disabled = false; b.classList.remove('bajando'); estadoSinRed();
+}
+async function escucharSinRed() {
+  const b = caja.querySelector('.guia-mic'); speechSynthesis.cancel();
+  try {
+    const sr = await sinred();
+    const audio = await sr.grabar(() => { b.classList.add('oyendo'); globo('Te escucho…'); });
+    b.classList.remove('oyendo'); globo('Entendiendo…');
+    const t = await sr.transcribir(audio);
+    if (!t) return globo('No te escuché bien. Puedes escribir abajo.');
+    window.__oido = t; globo('“' + t + '”'); preguntar(t);
+  } catch (e) { console.error(e); b.classList.remove('oyendo'); globo('No pude usar el micrófono. Puedes escribir abajo.'); }
 }
 // ---------------------------------------------------------------- búsqueda por trámite (sin IA, exacta)
 // Compara las palabras de la pregunta con cada trámite de cada oficina. Las palabras raras pesan más
 // («deudor» está en un solo trámite; «certificado» en muchos), así «no deudor» no se confunde con escalafón.
-const VACIAS = new Set('donde queda esta quiero quisiera necesito puedo sacar hacer tramitar pedir obtener como llego llegar para tramite oficina favor hola tengo saber cual cuales quien hago sale cuesta precio esto este algo sobre pago pagar pagan saco tramito universidad universitario universitaria'.split(' '));
-const fichas = s => [...palabras(s)].filter(w => !VACIAS.has(w)).map(w => w.replace(/^inscrib\w*/, 'inscripcion').replace(/(es|s)$/, ''));
+const VACIAS = new Set('siento hablar ayuda ayudar donde queda esta quiero quisiera necesito puedo sacar hacer tramitar pedir obtener como llego llegar para tramite oficina favor hola tengo saber cual cuales quien hago sale cuesta precio esto este algo sobre pago pagar pagan saco tramito universidad universitario universitaria'.split(' '));
+// Sinónimos: la gente pregunta con sus palabras («médico», «qué carrera elijo»); el trámite está escrito de otra forma
+const SINONIMOS = [[/^(medic|doctor|enferm|dentist|odontolog|psicolog|consultori)/, 'salud'], [/^(elegir|eleccion|vocacion|orientacion)$/, 'vocacional'],
+  [/^(profesor|docencia|catedratic)/, 'docente'], [/^inscrib/, 'admision'], [/^(comedor|comida|almuerzo|alimentacion)/, 'beca']];
+const sinonimo = w => (SINONIMOS.find(([r]) => r.test(w)) || [0, w])[1];
+const fichas = (s, pregunta) => [...palabras(s)].filter(w => !VACIAS.has(w)).map(w => (pregunta ? sinonimo(w) : w.replace(/^inscrib\w*/, 'inscripcion')).replace(/(es|s)$/, ''));
 async function oficinasIA() { return LISTA_IA ||= (await api('/api/oficinas')).features.map(f => f.properties); }
 async function porTramite(t) {
-  const q = fichas(t); if (!q.length) return null;
+  const q = fichas(t, true); if (!q.length) return null;
   const items = (await oficinasIA()).flatMap(o => [o.nombre, o.nombre_alterno, ...(o.tramites || '').split(/;(?![^(]*\))/)]
     .filter(Boolean).map(x => ({ o, x: x.trim(), w: new Set(fichas(x)) })));
   const df = w => new Set(items.filter(i => i.w.has(w)).map(i => i.o.id)).size;
   let mejor = null, empate = false;
   for (const i of items) {
     const hit = q.filter(w => i.w.has(w)); if (!hit.length) continue;
-    const s = hit.reduce((a, w) => a + 1 / df(w), 0) + hit.length / (i.w.size + 1) * .2 + (/\(Bs/.test(i.x) ? .06 : 0);   // palabra rara = más peso; el trámite con costo es el principal
+    const enNombre = hit.filter(w => fichas(i.o.nombre).includes(w)).length * .3;   // desempate: la palabra está en el nombre de la oficina
+    const s = enNombre + hit.reduce((a, w) => a + 1 / df(w), 0) + hit.length / (i.w.size + 1) * .2 + (/\(Bs/.test(i.x) ? .06 : 0);   // palabra rara = más peso; el trámite con costo es el principal
     if (!mejor || s > mejor.s + .01) { empate = mejor && mejor.o.id !== i.o.id && s - mejor.s < .15; mejor = { ...i, s, hit }; }
     else if (Math.abs(s - mejor.s) <= .01 && i.o.id !== mejor.o.id) empate = true;
   }
@@ -228,7 +282,7 @@ async function preguntar(t) {
     globo('Pensando…');
     const ia = await pedirIA(t);
     if (ia && ia.id) {   // la IA debe apoyarse en algo de la pregunta; si no, no se arriesga
-      const o = (await oficinasIA()).find(x => x.id === ia.id), q = fichas(t);
+      const o = (await oficinasIA()).find(x => x.id === ia.id), q = fichas(t, true);
       const base = new Set(fichas([o?.nombre, o?.nombre_alterno, o?.tramites, o?.funcion].join(' ')));
       if (!o || !q.some(w => base.has(w))) ia.id = null;
     }

@@ -39,5 +39,13 @@ _v = (_re.search(r'static/app\.js\?v=([\d.]+)', html) or [None, '0'])[1]
 html = html.replace('<script src="static/app.js', f'<script src="static/estatico.js?v={_v}"></script>\n<script src="static/app.js', 1)
 (SITE / "index.html").write_text(html, encoding="utf-8")
 (SITE / ".nojekyll").write_text("")
+# Service worker: guarda todo el SIG en el celular para usarlo sin internet
+_pre = ["./"] + sorted(str(p.relative_to(SITE)).replace("\\", "/") for p in SITE.rglob("*")
+                       if p.is_file() and p.suffix != ".zip" and p.name not in ("sw.js", ".nojekyll") and "descargas" not in p.parts)
+_pre += ["https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js",
+         "https://cdn.jsdelivr.net/npm/three@0.186/build/three.module.js/+esm"]
+sw = (RAIZ / "web" / "sw.js").read_text(encoding="utf-8").replace("__VERSION__", _v).replace("__PRECARGA__", json.dumps(_pre, ensure_ascii=False))
+(SITE / "sw.js").write_text(sw, encoding="utf-8")
+(SITE / "static" / "sw.js").unlink(missing_ok=True)
 ofs = json.loads((SITE / "datos" / "oficinas.json").read_text())["features"]
 print(f"Sitio generado en {SITE} · {len(ofs)} oficinas")

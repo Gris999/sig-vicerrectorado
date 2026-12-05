@@ -118,4 +118,6 @@
     catch (e) { return new Response(JSON.stringify({ detail: e.detail || String(e) }), { status: e.status || 500 }); }
   };
   document.documentElement.classList.add('estatico');
+  // Web instalable que funciona sin internet (solo en la versión publicada)
+  if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 })();

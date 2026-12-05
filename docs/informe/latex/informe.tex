@@ -13,7 +13,7 @@
 \begin{titlepage}\centering
 {\fontspec{Times New Roman}\bfseries\large “UNIVERSIDAD AUTÓNOMA GABRIEL RENÉ MORENO”\\[2pt]
 FACULTAD DE INGENIERÍA DE CIENCIAS DE LA COMPUTACIÓN Y\\ TELECOMUNICACIONES\par}
-\vspace{0.8cm}\includegraphics[width=6.2cm]{img/50.png}\par\vspace{0.7cm}
+\vspace{0.8cm}\includegraphics[width=6.2cm]{img/52.png}\par\vspace{0.7cm}
 {\bfseries\Large GRUPO 4\par}\vspace{0.5cm}
 {\bfseries\Large “Sistema de Información Geográfica web para\\ localizar y consultar las Oficinas Administrativas\\ del Vicerrectorado de la UAGRM”\par}
 \vspace{1.3cm}\raggedright
@@ -277,11 +277,11 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
   \item \textbf{RNF-01 Precisión: }todas las geometrías en WGS 84 (EPSG:4326); error de posición de hasta 5 m en los puntos levantados con GPS en campo y de hasta 15 m en los digitalizados sobre OpenStreetMap e imagen satelital; en ambos casos suficiente para identificar el edificio correcto (cada punto guarda su error en precision\_m).
   \item \textbf{RNF-02 Rendimiento: }carga inicial menor a 3 segundos (la versión pública pesa menos de 1 MB; la guía 3D se descarga solo cuando se abre) y respuesta de las consultas espaciales menor a 1 segundo.
   \item \textbf{RNF-03 Compatibilidad: }la aplicación debe funcionar en navegadores modernos de computadora y en celulares Android e iOS, con diseño adaptable (responsive).
-  \item \textbf{RNF-04 Disponibilidad: }la versión pública se sirve desde la red de distribución de GitHub Pages, sin servidor propio.
+  \item \textbf{RNF-04 Disponibilidad: }la versión pública se sirve desde la red de distribución de GitHub Pages, sin servidor propio, y se puede instalar en el celular para usarla sin internet (mapa, consultas, ruta y guía con IA).
   \item \textbf{RNF-05 Interoperabilidad: }intercambio en GeoJSON (RFC 7946) y Shapefile para integrarse con las demás capas del plano universitario y con ArcMap o QGIS.
   \item \textbf{RNF-06 Usabilidad: }uso en tres pasos (buscar, ubicar, llegar), lenguaje simple y búsqueda tolerante a tildes.
   \item \textbf{RNF-07 Seguridad: }la edición de datos requiere un token; la versión pública es de solo lectura.
-  \item \textbf{RNF-08 Privacidad: }no se publican datos personales de terceros (listas de estudiantes, conversaciones ni fotografías con rostros).
+  \item \textbf{RNF-08 Privacidad: }no se publican datos personales de terceros (listas de estudiantes, conversaciones ni fotografías con rostros); la voz y las preguntas a la guía se procesan en el propio equipo, sin enviarse a servicios externos.
 \end{itemize}
 
 \Needspace{7\baselineskip}
@@ -1378,8 +1378,31 @@ Se probaron preguntas reales, escritas como las dice un estudiante, en la comput
 \end{longtable}
 
 \Needspace{7\baselineskip}
-\subsection*{C.5. Errores corregidos durante las pruebas}
-\addcontentsline{toc}{subsection}{C.5. Errores corregidos durante las pruebas}
+\subsection*{C.5. Guía sin internet (IA dentro del celular)}
+\addcontentsline{toc}{subsection}{C.5. Guía sin internet (IA dentro del celular)}
+
+La web publicada se puede instalar en el celular y funciona en modo avión. La primera vez, con wifi, el botón de la nube de la guía descarga una sola vez la IA y el oído; después todo corre en el propio teléfono, sin servidor y sin enviar la voz a nadie.
+
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.277\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.535\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.188\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
+\rowcolor[HTML]{E8E8E8} \textbf{Pieza} & \textbf{Cómo funciona sin internet} & \textbf{Tamaño} \\ \hline\endhead
+\textbf{Mapa y datos del SIG} & Service worker (web/\allowbreak{}sw.js): guarda la página, las capas GeoJSON, las fotos y las teselas ya vistas & unos 7 MB \\ \hline
+\textbf{Consultas espaciales y ruta} & Se calculan en el navegador (web/\allowbreak{}estatico.js y Dijkstra en web/\allowbreak{}app.js) & \mbox{—} \\ \hline
+\textbf{IA que elige la oficina} & Qwen2.5 0,\allowbreak{}5B con WebLLM sobre WebGPU (web/\allowbreak{}sinred.js) & unos 300 MB \\ \hline
+\textbf{Oído (voz a texto)} & Whisper tiny con transformers.js (WebAssembly) & unos 40 MB \\ \hline
+\textbf{Voz de la guía} & La voz Paulina que ya trae el teléfono & \mbox{—} \\ \hline
+\end{longtable}
+
+Como el modelo del celular es pequeño, la búsqueda por trámites se reforzó con sinónimos (médico → salud, profesor → docente, inscribirme → admisión) y con un desempate por el nombre de la oficina. Prueba en modo avión: 17 preguntas reales respondidas correctamente, con el mapa, las fotos, el avatar y la ruta funcionando sin conexión.
+
+
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/50.png}\caption*{\small\itshape Figura 28. Web publicada en modo avión: mapa, ficha con foto y guía funcionando sin conexión}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=0.43\linewidth,height=0.8\textheight,keepaspectratio]{img/51.png}\caption*{\small\itshape Figura 29. Guía lista para usar sin internet en el celular (botón de la nube)}\end{figure}
+
+\Needspace{7\baselineskip}
+\subsection*{C.6. Errores corregidos durante las pruebas}
+\addcontentsline{toc}{subsection}{C.6. Errores corregidos durante las pruebas}
 
 \begin{itemize}
   \item \textbf{Oficina equivocada: }«certificado de no deudor» enviaba a Escalafón Docente; se corrigió buscando primero el trámite exacto en la base.

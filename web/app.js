@@ -81,6 +81,9 @@ const IC = {
 };
 const svg = (n, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('ver'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('ver'), 2200); };
+// Sin internet: el mapa sigue con las capas del SIG guardadas (oficinas, edificios, senderos, zonas) y la ruta se calcula en el teléfono
+addEventListener('offline', () => toast('Sin internet: el mapa usa los datos guardados del SIG'));
+addEventListener('online', () => toast('De nuevo con internet'));
 
 // ---------------------------------------------------------------- mapa base
 const mapa = L.map('mapa', { zoomSnap: 0.5, zoomControl: false }).setView([-17.7765, -63.1945], 16);

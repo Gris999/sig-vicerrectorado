@@ -1603,3 +1603,13 @@ details.pleg.aviso>summary{color:#a16207}
 .btn-todo{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 6px;text-decoration:none;background:#880000!important;border-color:#880000!important;color:#fff!important}
 .btn-todo:hover{background:#6d0000!important}
 .btn-todo svg{width:18px;height:18px}
+/* botón «Usar sin internet» de la guía: debajo de la X */
+.guia-red{position:absolute;top:156px;right:6px;width:28px;height:28px;border-radius:50%;border:0;pointer-events:auto;cursor:pointer;display:grid;place-items:center;
+  background:rgba(255,255,255,.92);color:#880000;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.guia-red svg{width:17px;height:17px}
+.guia-red.lista{background:#880000;color:#fff}
+.guia-red.bajando{animation:oir 1s ease-in-out infinite}
+.guia-red:disabled{cursor:progress}
+html.oscuro .guia-red{background:rgba(22,28,39,.9);color:#fca5a5}
+html.oscuro .guia-red.lista{background:#880000;color:#fff}
+@media (max-width:600px){.guia-red{right:auto;left:88px;top:80px}}

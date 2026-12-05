@@ -92,6 +92,7 @@ En el mapa cada capa se dibuja con `L.geoJSON` (`web/app.js:105-126`).
 | ¿Qué hace la guía que habla? | Busca primero el trámite exacto en la base (por ejemplo, no deudor → ventanilla 2, 30 Bs); si la pregunta es libre, una IA local (Ollama) solo elige la oficina, y los datos siempre salen de la base. |
 | ¿Por qué usan ST_DWithin y no ST_Contains para «qué hay dentro»? | Los puntos GPS quedan en la puerta, a centímetros fuera del polígono. Con 3 m de tolerancia (0,5 m en zonas) la oficina sí aparece en su edificio, y la versión pública da el mismo resultado (128 polígonos comparados, 0 diferencias). |
 | ¿Cómo exporto todo para ArcMap? | Pestaña Datos → «Exportar todo para ArcMap (ZIP)»: las 5 capas en Shapefile, GeoJSON y CSV (`api/main.py`, `/api/export/todo.zip`). |
+| ¿Funciona sin internet? | Sí. La web publicada se instala en el celular (service worker, `web/sw.js`). Con el botón de la nube de la guía se descarga una vez la IA (Qwen 0,5B con WebLLM, unos 300 MB) y el oído (Whisper tiny, unos 40 MB); luego todo corre en el teléfono en modo avión (`web/sinred.js`). |
 | ¿Por qué hay dos versiones? | Con servidor (Docker + PostGIS, permite editar) y pública en GitHub Pages (solo lectura; el navegador repite las consultas espaciales). |
 | ¿Cuál es la precisión? | Hasta 5 m con GPS en campo (Registro y Trámites) y hasta 15 m en lo digitalizado; cada punto guarda su error en `precision_m`. Basta para identificar el edificio. |
 
