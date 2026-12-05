@@ -1,11 +1,11 @@
 // Guía sin internet: la IA y el oído corren DENTRO del navegador (WebGPU / WebAssembly).
 // Se descargan una sola vez (con wifi) y quedan guardados en el celular; después funcionan en modo avión.
 //  · IA: Qwen2.5 0,5B (MLC) con WebLLM: solo elige la oficina; los datos siguen saliendo de la base.
-//  · Oído: Whisper tiny con transformers.js: pasa la voz a texto sin enviar el audio a ningún servidor.
+//  · Oído: Whisper base con transformers.js: pasa la voz a texto sin enviar el audio a ningún servidor.
 const WEBLLM = 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/+esm';
 const TRANSFORMERS = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/+esm';
 export const MODELO = 'Qwen2.5-0.5B-Instruct-q4f16_1-MLC';
-const OIDO = 'Xenova/whisper-tiny';
+const OIDO = 'Xenova/whisper-base';
 const CLAVE = 'guia-sin-internet';
 
 let motor = null, oido = null;

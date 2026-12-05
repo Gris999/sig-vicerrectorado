@@ -56,7 +56,7 @@ td{border-bottom:1px solid #e3dcda;padding:1.6mm 2mm;vertical-align:top}
 <li>El PDF del informe abierto (<code>docs/informe/latex/informe.pdf</code>) (el ingeniero lo revisa mientras presentamos)</li>
 </ul>
 
-<h2>3. Demostración (2 minutos, en este orden)</h2>
+<h2>3. Demostración (3 minutos, en este orden)</h2>
 <table>
 <tr><th style="width:6%">#</th><th style="width:44%">Qué hacer</th><th>Qué decir</th></tr>
 <tr><td>1</td><td>Portada → buscar <b>kardex</b> → abrir Registro y Trámites</td><td>"Buscamos por trámite y el sistema dice qué oficina lo atiende."</td></tr>
@@ -64,7 +64,8 @@ td{border-bottom:1px solid #e3dcda;padding:1.6mm 2mm;vertical-align:top}
 <tr><td>3</td><td>Pulsar <b>Cómo llegar</b></td><td>"La ruta a pie se calcula sobre la capa de senderos con Dijkstra."</td></tr>
 <tr><td>4</td><td>Abrir la guía y preguntar <b>certificado de no deudor</b></td><td>"Responde la ventanilla y el costo sacándolos de la base de datos."</td></tr>
 <tr><td>5</td><td>Tocar un edificio</td><td>"Consulta espacial: qué hay dentro del polígono y su superficie."</td></tr>
-<tr><td>6</td><td>Pestaña <b>Datos</b> → descargar Shapefile</td><td>"Se exporta para abrir en ArcMap o QGIS."</td></tr>
+<tr><td>6</td><td>Pestaña <b>Datos</b> → <b>Exportar todo para ArcMap (ZIP)</b></td><td>"Las 5 capas en Shapefile, GeoJSON y CSV, listas para ArcMap o QGIS."</td></tr>
+<tr><td>7</td><td>Poner el celular en <b>modo avión</b> y preguntar a la guía por voz</td><td>"Todo el SIG y la IA corren dentro del teléfono, sin internet."</td></tr>
 </table>
 
 <h2 class="salto">4. Las dos preguntas seguras</h2>
@@ -105,6 +106,7 @@ td{border-bottom:1px solid #e3dcda;padding:1.6mm 2mm;vertical-align:top}
 <tr><td>¿De dónde sacaron los datos?</td><td>OpenStreetMap, el sitio de la UAGRM, imagen satelital y levantamiento de campo con GPS en Registro y Trámites.</td><td>Informe cap. 1 y Anexo A</td></tr>
 <tr><td>¿Cuál es la precisión?</td><td>Hasta 5 m con GPS en campo y hasta 15 m en lo digitalizado; cada punto guarda su error en <code>precision_m</code>.</td><td><code>db/04_oficinas.sql</code></td></tr>
 <tr><td>¿Cómo exporto todo para ArcMap?</td><td>Pestaña Datos → «Exportar todo para ArcMap (ZIP)»: 5 capas en Shapefile, GeoJSON y CSV.</td><td><code>api/main.py</code> /api/export/todo.zip</td></tr>
+<tr><td>¿Funciona sin internet?</td><td>Sí. La web se instala en el celular. Con el botón de la nube de la guía se descarga una vez la IA (Qwen 0,5B, unos 300 MB) y el oído (Whisper base, unos 80 MB); luego todo corre en el teléfono en modo avión.</td><td><code>web/sw.js</code>, <code>web/sinred.js</code></td></tr>
 <tr><td>¿Cómo funciona la guía que habla?</td><td>Busca el trámite exacto en la base (no deudor → ventanilla 2, 30 Bs). Si la pregunta es libre, una IA local solo elige la oficina; los datos salen de la base.</td><td><code>web/guia.js</code> 155 y 179</td></tr>
 </table>
 

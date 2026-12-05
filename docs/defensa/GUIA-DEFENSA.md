@@ -19,15 +19,17 @@
 - [ ] Ollama encendido (para la guía con IA): `OLLAMA_ORIGINS=https://gris999.github.io ollama serve`
 - [ ] Web pública abierta como respaldo: https://gris999.github.io/sig-vicerrectorado/
 - [ ] VS Code abierto con `db/01_esquema.sql`, `api/main.py`, `web/app.js` y `web/guia.js`
+- [ ] Guía preparada sin internet en el celular (botón de la nube, una vez con wifi)
 - [ ] Ubicación permitida en el navegador (para "Cómo llegar" y "Cerca de mí")
 
-## Demostración en 2 minutos (en este orden)
+## Demostración en 3 minutos (en este orden)
 
 1. **Portada** → buscar "kardex" → abrir Registro y Trámites (ficha con secciones desplegables).
 2. **Cómo llegar** → se dibuja la ruta a pie por los senderos.
 3. **Guía que habla** → preguntar "¿dónde saco mi certificado de no deudor?" → responde ventanilla 2 y 30 bolivianos.
 4. **Clic en un edificio** → qué contiene y su superficie.
-5. **Pestaña Datos** → tabla de infraestructura y descarga en Shapefile.
+5. **Pestaña Datos** → «Exportar todo para ArcMap (ZIP)»: las 5 capas en Shapefile, GeoJSON y CSV.
+6. **Modo avión** → con la guía ya preparada (botón de la nube), preguntar por voz: todo responde sin internet.
 
 ---
 
@@ -92,7 +94,7 @@ En el mapa cada capa se dibuja con `L.geoJSON` (`web/app.js:105-126`).
 | ¿Qué hace la guía que habla? | Busca primero el trámite exacto en la base (por ejemplo, no deudor → ventanilla 2, 30 Bs); si la pregunta es libre, una IA local (Ollama) solo elige la oficina, y los datos siempre salen de la base. |
 | ¿Por qué usan ST_DWithin y no ST_Contains para «qué hay dentro»? | Los puntos GPS quedan en la puerta, a centímetros fuera del polígono. Con 3 m de tolerancia (0,5 m en zonas) la oficina sí aparece en su edificio, y la versión pública da el mismo resultado (128 polígonos comparados, 0 diferencias). |
 | ¿Cómo exporto todo para ArcMap? | Pestaña Datos → «Exportar todo para ArcMap (ZIP)»: las 5 capas en Shapefile, GeoJSON y CSV (`api/main.py`, `/api/export/todo.zip`). |
-| ¿Funciona sin internet? | Sí. La web publicada se instala en el celular (service worker, `web/sw.js`). Con el botón de la nube de la guía se descarga una vez la IA (Qwen 0,5B con WebLLM, unos 300 MB) y el oído (Whisper tiny, unos 40 MB); luego todo corre en el teléfono en modo avión (`web/sinred.js`). |
+| ¿Funciona sin internet? | Sí. La web publicada se instala en el celular (service worker, `web/sw.js`). Con el botón de la nube de la guía se descarga una vez la IA (Qwen 0,5B con WebLLM, unos 300 MB) y el oído (Whisper base, unos 80 MB, con corrector de palabras del campus); luego todo corre en el teléfono en modo avión (`web/sinred.js`). |
 | ¿Por qué hay dos versiones? | Con servidor (Docker + PostGIS, permite editar) y pública en GitHub Pages (solo lectura; el navegador repite las consultas espaciales). |
 | ¿Cuál es la precisión? | Hasta 5 m con GPS en campo (Registro y Trámites) y hasta 15 m en lo digitalizado; cada punto guarda su error en `precision_m`. Basta para identificar el edificio. |
 

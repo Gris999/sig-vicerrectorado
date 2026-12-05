@@ -195,7 +195,7 @@ const sinRedLista = () => LISTA_SINRED || (() => { try { return localStorage.get
 function estadoSinRed() {
   const b = caja?.querySelector('.guia-red'); if (!b) return;
   b.classList.toggle('lista', sinRedLista());
-  b.title = sinRedLista() ? 'Lista para usar sin internet' : 'Usar sin internet (descarga única, unos 340 MB)';
+  b.title = sinRedLista() ? 'Lista para usar sin internet' : 'Usar sin internet (descarga única, unos 380 MB)';
 }
 async function prepararSinRed() {
   if (sinRedLista()) { globo(''); return hablar('Ya estoy lista para ayudarte sin internet.'); }
@@ -209,13 +209,17 @@ async function prepararSinRed() {
   } catch (e) { console.error(e); globo(''); hablar('No pude descargar la guía sin internet. Prueba con wifi.'); }
   b.disabled = false; b.classList.remove('bajando'); estadoSinRed();
 }
+// Palabras del campus que el oído suele escribir mal
+const CORRECCIONES = [[/\bc[aá]rdex\b/gi, 'kardex'], [/\bbien ?estar\b/gi, 'bienestar'], [/\bno de ?udor\b/gi, 'no deudor'], [/\bde udor\b/gi, 'deudor'],
+  [/\bvice ?rrector/gi, 'vicerrector'], [/\bpos ?grado\b/gi, 'posgrado'], [/\bescala f[oó]n\b/gi, 'escalafón'], [/\bp\.? ?s\.? ?a\b/gi, 'PSA']];
+const corregirOido = t => CORRECCIONES.reduce((x, [r, b]) => x.replace(r, b), t);
 async function escucharSinRed() {
   const b = caja.querySelector('.guia-mic'); speechSynthesis.cancel();
   try {
     const sr = await sinred();
     const audio = await sr.grabar(() => { b.classList.add('oyendo'); globo('Te escucho…'); });
     b.classList.remove('oyendo'); globo('Entendiendo…');
-    const t = await sr.transcribir(audio);
+    const t = corregirOido(await sr.transcribir(audio));
     if (!t) return globo('No te escuché bien. Puedes escribir abajo.');
     window.__oido = t; globo('“' + t + '”'); preguntar(t);
   } catch (e) { console.error(e); b.classList.remove('oyendo'); globo('No pude usar el micrófono. Puedes escribir abajo.'); }

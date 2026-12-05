@@ -1389,11 +1389,11 @@ La web publicada se puede instalar en el celular y funciona en modo avión. La p
 \textbf{Mapa y datos del SIG} & Service worker (web/\allowbreak{}sw.js): guarda la página, las capas GeoJSON, las fotos y las teselas ya vistas & unos 7 MB \\ \hline
 \textbf{Consultas espaciales y ruta} & Se calculan en el navegador (web/\allowbreak{}estatico.js y Dijkstra en web/\allowbreak{}app.js) & \mbox{—} \\ \hline
 \textbf{IA que elige la oficina} & Qwen2.5 0,\allowbreak{}5B con WebLLM sobre WebGPU (web/\allowbreak{}sinred.js) & unos 300 MB \\ \hline
-\textbf{Oído (voz a texto)} & Whisper tiny con transformers.js (WebAssembly) & unos 40 MB \\ \hline
+\textbf{Oído (voz a texto)} & Whisper base con transformers.js (WebAssembly) y un corrector de palabras del campus (kardex, bienestar, no deudor) & unos 80 MB \\ \hline
 \textbf{Voz de la guía} & La voz Paulina que ya trae el teléfono & \mbox{—} \\ \hline
 \end{longtable}
 
-Como el modelo del celular es pequeño, la búsqueda por trámites se reforzó con sinónimos (médico → salud, profesor → docente, inscribirme → admisión) y con un desempate por el nombre de la oficina. Prueba en modo avión: 17 preguntas reales respondidas correctamente, con el mapa, las fotos, el avatar y la ruta funcionando sin conexión.
+Como el modelo del celular es pequeño, la búsqueda por trámites se reforzó con sinónimos (médico → salud, profesor → docente, inscribirme → admisión) y con un desempate por el nombre de la oficina. Prueba en modo avión: 17 preguntas reales respondidas correctamente, con el mapa, las fotos, el avatar y la ruta funcionando sin conexión. El oído se probó con frases grabadas: «¿Dónde saco mi certificado de notas?» y «No sé qué carrera elegir» se transcriben exactas, en unos 4 segundos por frase.
 
 
 \begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/50.png}\caption*{\small\itshape Figura 28. Web publicada en modo avión: mapa, ficha con foto y guía funcionando sin conexión}\end{figure}
