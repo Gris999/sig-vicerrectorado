@@ -160,3 +160,6 @@ UPDATE oficina o SET edificio_id=e.id FROM edificio e WHERE e.id=33 AND o.codigo
 UPDATE oficina SET foto = 'static/img/fotos/orientacion-vocacional.jpg' WHERE nombre = 'Orientación Vocacional';
 UPDATE oficina SET foto = 'static/img/fotos/bienestar-social.jpg;static/img/fotos/bienestar-social-consultorio.jpg' WHERE nombre = 'Dirección Universitaria de Bienestar Social';
 UPDATE oficina SET foto = 'static/img/fotos/vicerrectorado.jpg' WHERE nombre = 'Vicerrectorado';
+
+-- Horario de atención confirmado por el grupo: todas las oficinas, lunes a viernes de 8:30 a 15:30
+UPDATE oficina SET horario='Lunes a viernes, 8:30 a 15:30 (continuo)';

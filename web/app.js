@@ -763,8 +763,9 @@ function ubicacionRuta() {
 function quitarRuta() { if ($('mapa').classList.contains('con-ruta') && MOVIL() && typeof altoHoja === 'function') altoHoja(PARADAS()[1]); $('mapa').classList.remove('con-ruta'); if (capaRuta) { capaRuta.remove(); capaRuta = null; } document.querySelector('.tarjeta-ruta')?.remove(); }
 async function trazarRuta(destino, nombre, gmaps) {
   const btn = $('btn-ruta'); btn?.classList.add('buscando');
-  let origen;
-  try { origen = await ubicacionRuta(); } catch (_) { btn?.classList.remove('buscando'); toast('Activa la ubicación para ver la ruta'); return false; }
+  let origen, sinUbic = false;
+  // Sin permiso de ubicación (o en interiores): la ruta sale de la entrada de la Av. Busch, así «Cómo llegar» siempre funciona
+  try { origen = await ubicacionRuta(); } catch (_) { origen = L.latLng(-17.77312, -63.19713); sinUbic = true; toast('Sin tu ubicación: te muestro la ruta desde la entrada de la Av. Busch'); }
   btn?.classList.remove('buscando');
   GRAFO ||= armarGrafo();
   const eo = engancharEn(GRAFO, origen), ed = engancharEn(GRAFO, L.latLng(destino));
@@ -791,7 +792,7 @@ async function trazarRuta(destino, nombre, gmaps) {
   $('mapa').classList.add('con-ruta');
   const min = Math.max(1, Math.round(metros / 75));
   const t = document.createElement('div'); t.className = 'tarjeta-ruta'; t.setAttribute('role', 'status');
-  t.innerHTML = `<div><b>${min} min</b> a pie · ${metros < 1000 ? Math.round(metros) + ' m' : (metros / 1000).toFixed(1).replace('.', ',') + ' km'}<small>${lejos && !calles ? 'Sin internet: fuera del campus va en línea recta' : 'Hasta ' + esc(nombre)}</small></div>
+  t.innerHTML = `<div><b>${min} min</b> a pie · ${metros < 1000 ? Math.round(metros) + ' m' : (metros / 1000).toFixed(1).replace('.', ',') + ' km'}<small>${sinUbic ? 'Desde la entrada de la Av. Busch hasta ' + esc(nombre) : lejos && !calles ? 'Sin internet: fuera del campus va en línea recta' : 'Hasta ' + esc(nombre)}</small></div>
     <a href="${gmaps}" target="_blank" rel="noopener">Google Maps</a><button type="button" aria-label="Quitar la ruta">✕</button>`;
   t.querySelector('button').onclick = quitarRuta;
   $('mapa').appendChild(t); L.DomEvent.disableClickPropagation(t);
