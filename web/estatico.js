@@ -7,7 +7,10 @@
   // misma versión que app.js: cada publicación trae los datos nuevos (sin quedarse con los del caché)
   const VER = '?v=' + ((document.currentScript?.src.match(/v=([\d.]+)/) || [])[1] || Date.now());
   const cache = {};
-  const cargar = n => cache[n] || (cache[n] = window.__fetchOriginal(BASE + n + '.json' + VER).then(r => r.json()));
+  // si falla la descarga no se guarda la promesa rechazada: la próxima consulta vuelve a pedir el archivo
+  const cargar = n => cache[n] || (cache[n] = window.__fetchOriginal(BASE + n + '.json' + VER)
+    .then(r => { if (!r.ok) throw { status: 503, detail: 'No se pudieron cargar los datos (' + n + ')' }; return r.json(); })
+    .catch(e => { delete cache[n]; throw e; }));
 
   const R = 6371008.8, rad = d => d * Math.PI / 180;
   const dist = ([lon1, lat1], [lon2, lat2]) => {
@@ -23,6 +26,21 @@
     }
     return c;
   };
+  // distancia en metros de un punto al borde de un polígono (proyección local, suficiente para pocos metros)
+  const alBorde = ([x, y], anillos) => {
+    const kx = 111320 * Math.cos(rad(y)), ky = 110540; let m = Infinity;
+    for (const ring of anillos) for (let i = 1; i < ring.length; i++) {
+      const ax = (ring[i - 1][0] - x) * kx, ay = (ring[i - 1][1] - y) * ky, bx = (ring[i][0] - x) * kx, by = (ring[i][1] - y) * ky;
+      const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / ((dx * dx + dy * dy) || 1)));
+      m = Math.min(m, Math.hypot(ax + t * dx, ay + t * dy));
+    }
+    return m;
+  };
+  const TOL = 3;   // misma tolerancia que PostGIS: un punto a menos de 3 m del borde pertenece al edificio
+  const enEdificio = (pt, an) => dentro(pt, an) || alBorde(pt, an) <= TOL;
+  const enZona = (pt, an) => dentro(pt, an) || alBorde(pt, an) <= 0.5;   // los portones están sobre el límite
+  // dos polígonos se tocan (como ST_Intersects): algún vértice de uno cae dentro del otro
+  const tocan = (a, b) => a[0].some(p => dentro(p, b)) || b[0].some(p => dentro(p, a));
   const centroide = anillos => { const r = anillos[0]; let x = 0, y = 0; r.forEach(p => { x += p[0]; y += p[1]; }); return [x / r.length, y / r.length]; };
   const sinTilde = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const fc = feats => ({ type: 'FeatureCollection', features: feats });
@@ -73,12 +91,12 @@
     if ((m = p.match(/^contenido\/(edificio|zona)\/(\d+)$/))) {
       const capa = await cargar(m[1] === 'edificio' ? 'edificios' : 'zonas'), pts = await cargar('puntos');
       const pol = capa.features.find(f => f.properties.id === +m[2]), an = pol.geometry.coordinates;
-      const edis = m[1] === 'zona' ? (await cargar('edificios')).features.filter(e => dentro(centroide(e.geometry.coordinates), an))
+      const edis = m[1] === 'zona' ? (await cargar('edificios')).features.filter(e => tocan(e.geometry.coordinates, an))
         .map(e => ({ id: e.properties.id, nombre: e.properties.nombre, area_m2: e.properties.area_m2 })) : [];
       return {
         poligono: { id: pol.properties.id, nombre: pol.properties.nombre, area_m2: pol.properties.area_m2, clase: pol.properties.uso || pol.properties.tipo },
-        oficinas: fc(of.features.filter(f => dentro(f.geometry.coordinates, an))),
-        puntos: fc(pts.features.filter(f => dentro(f.geometry.coordinates, an))),
+        oficinas: fc(of.features.filter(f => m[1] === 'edificio' ? enEdificio(f.geometry.coordinates, an) : enZona(f.geometry.coordinates, an))),
+        puntos: fc(pts.features.filter(f => m[1] === 'edificio' ? enEdificio(f.geometry.coordinates, an) : enZona(f.geometry.coordinates, an))),
         edificios: edis,
       };
     }

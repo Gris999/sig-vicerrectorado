@@ -13,7 +13,7 @@
 \begin{titlepage}\centering
 {\fontspec{Times New Roman}\bfseries\large “UNIVERSIDAD AUTÓNOMA GABRIEL RENÉ MORENO”\\[2pt]
 FACULTAD DE INGENIERÍA DE CIENCIAS DE LA COMPUTACIÓN Y\\ TELECOMUNICACIONES\par}
-\vspace{0.8cm}\includegraphics[width=6.2cm]{img/49.png}\par\vspace{0.7cm}
+\vspace{0.8cm}\includegraphics[width=6.2cm]{img/50.png}\par\vspace{0.7cm}
 {\bfseries\Large GRUPO 4\par}\vspace{0.5cm}
 {\bfseries\Large “Sistema de Información Geográfica web para\\ localizar y consultar las Oficinas Administrativas\\ del Vicerrectorado de la UAGRM”\par}
 \vspace{1.3cm}\raggedright
@@ -227,7 +227,7 @@ A continuación se describen las funciones esenciales que el sistema debe cumpli
 \begin{itemize}
   \item \textbf{RF-04: }El sistema debe encontrar la oficina más cercana a la posición GPS del usuario (vecino más cercano).
   \item \textbf{RF-05: }El sistema debe listar las oficinas y puntos de interés dentro de un radio dado (ST\_DWithin).
-  \item \textbf{RF-06: }El sistema debe mostrar qué contiene un edificio, cancha o jardín seleccionado y su superficie (ST\_Contains, ST\_Area).
+  \item \textbf{RF-06: }El sistema debe mostrar qué contiene un edificio, cancha o jardín seleccionado y su superficie (ST\_DWithin con tolerancia de borde, ST\_Area).
   \item \textbf{RF-07: }El sistema debe calcular la distancia entre dos oficinas (ST\_Distance) y dibujar el tramo.
 \end{itemize}
 
@@ -274,7 +274,7 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 
 
 \begin{itemize}
-  \item \textbf{RNF-01 Precisión: }todas las geometrías en WGS 84 (EPSG:4326); error de posición menor o igual a 5 m, suficiente para identificar el edificio correcto.
+  \item \textbf{RNF-01 Precisión: }todas las geometrías en WGS 84 (EPSG:4326); error de posición de hasta 5 m en los puntos levantados con GPS en campo y de hasta 15 m en los digitalizados sobre OpenStreetMap e imagen satelital; en ambos casos suficiente para identificar el edificio correcto (cada punto guarda su error en precision\_m).
   \item \textbf{RNF-02 Rendimiento: }carga inicial menor a 3 segundos (la versión pública pesa menos de 1 MB; la guía 3D se descarga solo cuando se abre) y respuesta de las consultas espaciales menor a 1 segundo.
   \item \textbf{RNF-03 Compatibilidad: }la aplicación debe funcionar en navegadores modernos de computadora y en celulares Android e iOS, con diseño adaptable (responsive).
   \item \textbf{RNF-04 Disponibilidad: }la versión pública se sirve desde la red de distribución de GitHub Pages, sin servidor propio.
@@ -473,13 +473,13 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 \multicolumn{2}{|c|}{\includegraphics[width=0.75\linewidth,height=0.35\textheight,keepaspectratio]{img/05.png}} \\ \hline
 \textbf{Nombre} & CU05: Consultar elementos en un radio o edificio \\ \hline
 \textbf{Propósito} & Responder preguntas espaciales como "¿qué hay a menos de 200 m?" o "¿qué oficinas hay dentro de este edificio?". \\ \hline
-\textbf{Descripción} & Consultas de proximidad (ST\_DWithin) y de contenido (ST\_Contains / ST\_Intersects) con cálculo de superficie (ST\_Area). \\ \hline
+\textbf{Descripción} & Consultas de proximidad (ST\_DWithin) y de contenido (ST\_DWithin con tolerancia de borde / ST\_Intersects) con cálculo de superficie (ST\_Area). \\ \hline
 \textbf{Actor} & Visitante \\ \hline
 \textbf{PreCondición} & El mapa está cargado con las capas de oficinas, edificios y zonas. \\ \hline
 \textbf{Flujo} & \begin{minipage}[t]{\linewidth}\raggedright\begin{enumerate}[nosep,leftmargin=*,topsep=0pt]
 \item El visitante elige un radio (100 m, 200 m, 500 m o 1 km) en "¿Qué hay a mi alrededor?", o toca un edificio, cancha o jardín en el mapa.
 \item Para el radio, el sistema ejecuta ST\_DWithin(geom::geography, punto::geography, radio) sobre oficinas y puntos de interés.
-\item Para un polígono, el sistema ejecuta ST\_Contains(poligono, geom) sobre oficinas y puntos, y ST\_Intersects para los edificios dentro de una zona.
+\item Para un polígono, el sistema busca las oficinas y los puntos que están dentro o a menos de 3 m del borde de un edificio (0,5 m en una zona) con ST\_DWithin, porque el GPS deja las oficinas en la puerta; para los edificios dentro de una zona usa ST\_Intersects.
 \item Se muestra la superficie del polígono en m² (ST\_Area sobre geography) y la lista de lo que contiene o lo que está dentro del radio.
 \item El mapa dibuja el círculo del radio o resalta el contorno del polígono consultado.
 \end{enumerate}\end{minipage} \\ \hline
@@ -557,7 +557,7 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 \item El usuario abre la pestaña "Datos".
 \item El sistema muestra la tabla de infraestructura: puntos (oficinas, entradas, servicios, extintores), líneas (senderos, vías internas, escaleras con su longitud) y polígonos (edificios, canchas, jardines, parqueos y campus con su superficie).
 \item Se lista la tabla de oficinas con código, nombre, área, edificio y coordenadas.
-\item El usuario descarga cada capa en CSV, GeoJSON (RFC 7946) o Shapefile (.shp, .dbf, .prj en WGS 84) para ArcMap o QGIS.
+\item El usuario descarga cada capa en CSV, GeoJSON (RFC 7946) o Shapefile (.shp, .dbf, .prj en WGS 84) para ArcMap o QGIS, o pulsa «Exportar todo para ArcMap (ZIP)» y obtiene las 5 capas juntas en los tres formatos.
 \item Opcionalmente pulsa "Imprimir plano digital (PDF)" y obtiene el plano con leyenda, escala, norte y cajetín del grupo.
 \end{enumerate}\end{minipage} \\ \hline
 \textbf{PostCondición} & El usuario dispone de la tabla de infraestructura y de las capas en formatos interoperables. \\ \hline
@@ -732,17 +732,19 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 
 \begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/41.png}\caption*{\small\itshape Figura 24. Ficha de la Dirección Universitaria de Bienestar Social con su fotografía}\end{figure}
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/42.png}\caption*{\small\itshape Figura 25. Guía que habla (CU09): responde «¿dónde saco mi certificado de no deudor?» con ventanilla y costo, y abre la ficha}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/42.png}\caption*{\small\itshape Figura 25. Pestaña Datos: descargas por capa y botón «Exportar todo para ArcMap (ZIP)»}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/43.png}\caption*{\small\itshape Figura 26. Guía que habla (CU09): responde «¿dónde saco mi certificado de no deudor?» con ventanilla y costo, y abre la ficha}\end{figure}
 
 \begin{figure}[H]\centering
-\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/43.png}\\[2pt]{\small\itshape iPhone · portada}\end{minipage}\hfill
-\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/44.png}\\[2pt]{\small\itshape iPhone · resultados}\end{minipage}\hfill
-\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/45.png}\\[2pt]{\small\itshape iPhone · ficha}\end{minipage}
+\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/44.png}\\[2pt]{\small\itshape iPhone · portada}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/45.png}\\[2pt]{\small\itshape iPhone · resultados}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/46.png}\\[2pt]{\small\itshape iPhone · ficha}\end{minipage}
 \end{figure}
 
 \begin{figure}[H]\centering
-\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/46.png}\\[2pt]{\small\itshape iPhone · ficha con foto}\end{minipage}\hfill
-\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/47.png}\\[2pt]{\small\itshape iPhone · guía que habla}\end{minipage}
+\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/47.png}\\[2pt]{\small\itshape iPhone · ficha con foto}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/48.png}\\[2pt]{\small\itshape iPhone · guía que habla}\end{minipage}
 \end{figure}
 
 \medskip
@@ -1132,7 +1134,7 @@ Permite responder qué oficinas y puntos de interés hay dentro de un edificio o
 \begin{Verbatim}[fontsize=\scriptsize,frame=single,breaklines=true,breakanywhere=true]
 SELECT o.codigo, o.nombre
 FROM oficina o
-JOIN edificio b ON ST_Contains(b.geom, o.geom)
+JOIN edificio b ON ST_DWithin(b.geom::geography, o.geom::geography, 3)
 WHERE b.id = :edificio_id;
 \end{Verbatim}
 
@@ -1295,7 +1297,7 @@ Sparx Systems — Enterprise Architect (diagramas UML). \textcolor[HTML]{1155CC}
 \section*{Anexo B. Prueba en Android}
 \addcontentsline{toc}{section}{Anexo B. Prueba en Android}
 
-\begin{figure}[H]\centering\includegraphics[width=0.43\linewidth,height=0.8\textheight,keepaspectratio]{img/48.jpg}\caption*{\small\itshape Figura 26. Ficha de Registro y Trámites en Chrome para Android}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.43\linewidth,height=0.8\textheight,keepaspectratio]{img/49.jpg}\caption*{\small\itshape Figura 27. Ficha de Registro y Trámites en Chrome para Android}\end{figure}
 
 \clearpage
 

@@ -123,7 +123,7 @@ docker-compose.yml
 |---|---|---|
 | RNF-01 | Funciona en el celular | Usable a 360 px de ancho |
 | RNF-02 | Rápido | Consultas < 1 s · carga inicial < 3 s |
-| RNF-03 | Exactitud posicional | ≤ 5 m (meta 2 m) |
+| RNF-03 | Exactitud posicional | ≤ 5 m en puntos levantados con GPS en campo; ≤ 15 m en puntos digitalizados (OSM e imagen), suficiente para identificar el edificio |
 | RNF-04 | Interoperable | GeoJSON EPSG:4326 válido; SHP abre en ArcMap |
 | RNF-05 | Reproducible | `docker compose up` levanta todo |
 | RNF-06 | Usable | SUS ≥ 70 con 5 usuarios |
@@ -160,7 +160,7 @@ Reglas: índices GiST, `ST_IsValid` en todas las geometrías, oficina dentro de 
 | Elemento | Métrica | Meta |
 |---|---|---|
 | Completitud | unidades ubicadas / unidades del inventario | 100 % de las seguras |
-| Exactitud posicional | error estimado por punto (campo `precision_m`) | ≤ 5 m |
+| Exactitud posicional | error estimado por punto (campo `precision_m`) | ≤ 5 m (GPS en campo) · ≤ 15 m (digitalizado) |
 | Consistencia lógica | geometrías válidas y oficina dentro de su edificio | 100 % |
 | Exactitud temática | atributos con fuente verificable | ≥ 90 % |
 | Temporal | fecha de captura registrada | 100 % |

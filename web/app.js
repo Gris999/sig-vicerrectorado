@@ -479,13 +479,13 @@ async function editarOficina(id) {
   const f = $('edit-form');
   f.hidden = false;
   f.innerHTML = `<b>${esc(p.codigo)} · ${esc(p.nombre)}</b>
-    ${campo('nombre', 'Nombre')}${campo('sigla', 'Sigla')}
+    ${campo('nombre', 'Nombre').replace('<input', '<input required')}${campo('sigla', 'Sigla')}
     <label>Clasificación<select name="clasificacion" style="width:100%">${opciones(CLAS, 'codigo', x => x.nombre, p.clasificacion)}</select></label>
     <label>Dependencia<select name="dependencia_id" style="width:100%">${opciones(DEPS, 'id', x => x.nombre, p.dependencia_id)}</select></label>
     ${campo('funcion', 'Función', 'area')}${campo('tramites', 'Trámites (separados por ;)', 'area')}
     ${campo('responsable', 'Responsable')}${campo('cargo_responsable', 'Cargo')}${campo('piso', 'Piso')}
     ${campo('horario', 'Horario')}${campo('telefono', 'Teléfono')}${campo('email', 'Correo', 'email')}
-    <label class="check"><input type="checkbox" name="verificado" ${p.verificado ? 'checked' : ''}> Ubicación verificada en campo</label>
+    <label class="check"><input type="checkbox" name="verificado" ${p.verificado ? 'checked' : ''}> Ubicación verificada${p.verificacion === 'campo' ? ' en campo (GPS)' : p.verificacion === 'grupo' ? ' por el grupo' : ''}</label>
     <div class="fila"><button class="primario">Guardar</button><button type="button" id="btn-mover" class="secundario">Mover en el mapa</button></div>`;
   f.onsubmit = async e => {
     e.preventDefault();

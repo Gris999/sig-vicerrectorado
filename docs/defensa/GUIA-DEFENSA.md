@@ -39,7 +39,7 @@ Todo está en **WGS 84 (EPSG:4326)**. Los datos son **vectoriales**; el mapa de 
 |---|---|---|---|
 | **Punto** | Oficinas (13) y puntos de interés: entradas, extintores, servicios (62) | `db/01_esquema.sql:85` y `:98` → `geometry(Point, 4326)` | Oficina más cercana (`<->`), qué hay en un radio (`ST_DWithin`), edificio automático (trigger) |
 | **Línea** | Senderos y vías internas (325 tramos, 22,2 km) | `db/01_esquema.sql:55` → `geometry(LineString, 4326)` | Longitud con `ST_Length` (`:114`) y **ruta a pie** (Dijkstra, `web/app.js:675` y `:725`) |
-| **Polígono** | Edificios (76) y zonas: campus, canchas, jardines, parqueos (52) | `db/01_esquema.sql:34` y `:44` → `geometry(Polygon, 4326)` | Superficie con `ST_Area` (`:109`) y "¿qué hay dentro?" con `ST_Contains` (`api/main.py:169`) |
+| **Polígono** | Edificios (76) y zonas: campus, canchas, jardines, parqueos (52) | `db/01_esquema.sql:34` y `:44` → `geometry(Polygon, 4326)` | Superficie con `ST_Area` (`:109`) y "¿qué hay dentro?" con `ST_DWithin` y tolerancia de borde: 3 m en edificios, 0,5 m en zonas (`api/main.py:170-172`) |
 
 En el mapa cada capa se dibuja con `L.geoJSON` (`web/app.js:105-126`).
 
@@ -59,7 +59,7 @@ En el mapa cada capa se dibuja con `L.geoJSON` (`web/app.js:105-126`).
 |---|---|---|
 | **Entrada** | GPS en campo y digitalización sobre el mapa con token | `api/main.py:279` (POST /api/puntos) |
 | **Almacenamiento** | Tablas espaciales con índice **GIST** | `db/01_esquema.sql:101-105` |
-| **Análisis** | Más cercano (`<->`), radio (`ST_DWithin`), contención (`ST_Contains`), distancia (`ST_Distance`), área, longitud y **ruta más corta** | `api/main.py:121-171`; `web/app.js:675-760` |
+| **Análisis** | Más cercano (`<->`), radio (`ST_DWithin`), contención (`ST_DWithin` con tolerancia de borde, `ST_Intersects`), distancia (`ST_Distance`), área, longitud y **ruta más corta** | `api/main.py:121-171`; `web/app.js:675-760` |
 | **Salida** | Mapa web, fichas, ruta dibujada, guía que habla, tabla y exportación **CSV / GeoJSON / Shapefile** | `api/main.py:239-252`; `api/shapefile_export.py` |
 
 ---
@@ -72,7 +72,7 @@ En el mapa cada capa se dibuja con `L.geoJSON` (`web/app.js:105-126`).
 - **Consultas espaciales:**
   - *Vecino más cercano (KNN):* `ORDER BY geom <-> punto` (`api/main.py:125`).
   - *Proximidad / buffer:* `ST_DWithin(..., metros)` (`api/main.py:132`).
-  - *Contención (punto en polígono):* `ST_Contains` (`api/main.py:169`).
+  - *Contención (punto en polígono):* dentro o a menos de 3 m del borde del edificio con `ST_DWithin` (`api/main.py:170-172`). Se usa tolerancia porque el GPS deja las oficinas en la puerta, apenas fuera del polígono; con `ST_Contains` puro Registro y Trámites quedaba fuera de su propio edificio.
   - *Medición:* `ST_Distance`, `ST_Area`, `ST_Length`.
 - **Topología y triggers:** al guardar una oficina, un trigger le asigna el edificio que la contiene o el más cercano a menos de 5 m (`db/01_esquema.sql:118-128`).
 - **Análisis de redes (ruta más corta):** la capa de senderos se convierte en un **grafo** (cada vértice es un nodo, cada tramo una arista con su largo en metros) y se busca el camino más corto con **Dijkstra** (`web/app.js:675` arma el grafo, `:725` lo recorre). Fuera del campus, el tramo por calles lo da OSRM (rutas de OpenStreetMap).
@@ -90,8 +90,10 @@ En el mapa cada capa se dibuja con `L.geoJSON` (`web/app.js:105-126`).
 | ¿De dónde sacaron los datos? | OpenStreetMap, el árbol oficial de la UAGRM, imagen satelital y levantamiento GPS en Registro y Trámites (ventanillas, costos, caseta de informaciones). |
 | ¿Qué es un Shapefile? | El formato vectorial de ArcMap: .shp, .dbf, .shx y .prj. |
 | ¿Qué hace la guía que habla? | Busca primero el trámite exacto en la base (por ejemplo, no deudor → ventanilla 2, 30 Bs); si la pregunta es libre, una IA local (Ollama) solo elige la oficina, y los datos siempre salen de la base. |
+| ¿Por qué usan ST_DWithin y no ST_Contains para «qué hay dentro»? | Los puntos GPS quedan en la puerta, a centímetros fuera del polígono. Con 3 m de tolerancia (0,5 m en zonas) la oficina sí aparece en su edificio, y la versión pública da el mismo resultado (128 polígonos comparados, 0 diferencias). |
+| ¿Cómo exporto todo para ArcMap? | Pestaña Datos → «Exportar todo para ArcMap (ZIP)»: las 5 capas en Shapefile, GeoJSON y CSV (`api/main.py`, `/api/export/todo.zip`). |
 | ¿Por qué hay dos versiones? | Con servidor (Docker + PostGIS, permite editar) y pública en GitHub Pages (solo lectura; el navegador repite las consultas espaciales). |
-| ¿Cuál es la precisión? | Unos 5 m, suficiente para identificar el edificio. |
+| ¿Cuál es la precisión? | Hasta 5 m con GPS en campo (Registro y Trámites) y hasta 15 m en lo digitalizado; cada punto guarda su error en `precision_m`. Basta para identificar el edificio. |
 
 ## 6. Reparto para estudiar (pero todos deben saber todo)
 

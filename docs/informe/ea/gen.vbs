@@ -775,7 +775,7 @@ Msg "s5b", "s5c", "WHERE ST_DWithin(geom::geography, punto, metros)", False
 Msg "s5c", "s5b", "oficinas y puntos", True
 Msg "V", "s5a", "clic en edificio o zona", False
 Msg "s5a", "s5b", "GET /api/contenido/{capa}/{id}", False
-Msg "s5b", "s5c", "ST_Contains(poligono, geom), ST_Area(geography)", False
+Msg "s5b", "s5c", "ST_DWithin(poligono, geom, 3 m), ST_Area(geography)", False
 Msg "s5c", "s5b", "contenido + superficie", True
 Msg "s5b", "s5a", "resultado", True
 Msg "s5a", "V", "lista y resaltado en el mapa", True

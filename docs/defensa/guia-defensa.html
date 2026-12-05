@@ -98,11 +98,13 @@ td{border-bottom:1px solid #e3dcda;padding:1.6mm 2mm;vertical-align:top}
 <tr><td>¿Qué es el índice GIST?</td><td>Un índice espacial: agrupa geometrías por su rectángulo para no revisar todas las filas.</td><td><code>db/01_esquema.sql</code> 101–105</td></tr>
 <tr><td>¿Cómo hallan la oficina más cercana?</td><td>Con el operador <code>&lt;-&gt;</code> de PostGIS (vecino más cercano).</td><td><code>api/main.py</code> 121–125</td></tr>
 <tr><td>¿Cómo buscan lo que hay en un radio?</td><td>Con <code>ST_DWithin</code> en metros.</td><td><code>api/main.py</code> 128–135</td></tr>
-<tr><td>¿Qué hay dentro de un edificio?</td><td>Con <code>ST_Contains</code> (punto dentro del polígono) y su área con <code>ST_Area</code>.</td><td><code>api/main.py</code> 169</td></tr>
+<tr><td>¿Qué hay dentro de un edificio?</td><td>Lo que está dentro o a menos de 3 m del borde, con <code>ST_DWithin</code> (el GPS deja las oficinas en la puerta); su área con <code>ST_Area</code>.</td><td><code>api/main.py</code> 170–172</td></tr>
 <tr><td>¿Cómo calcula la ruta a pie?</td><td>Convierte los senderos en un grafo y busca el camino más corto con Dijkstra. Fuera del campus usa las calles de OpenStreetMap (OSRM).</td><td><code>web/app.js</code> 675 y 725</td></tr>
 <tr><td>¿Cómo sabe en qué edificio está una oficina?</td><td>Un trigger busca el polígono que la contiene al guardar el punto.</td><td><code>db/01_esquema.sql</code> 118–128</td></tr>
 <tr><td>¿Qué es un Shapefile?</td><td>El formato de ArcMap: .shp (forma), .dbf (atributos), .shx (índice), .prj (referencia).</td><td><code>api/shapefile_export.py</code></td></tr>
 <tr><td>¿De dónde sacaron los datos?</td><td>OpenStreetMap, el sitio de la UAGRM, imagen satelital y levantamiento de campo con GPS en Registro y Trámites.</td><td>Informe cap. 1 y Anexo A</td></tr>
+<tr><td>¿Cuál es la precisión?</td><td>Hasta 5 m con GPS en campo y hasta 15 m en lo digitalizado; cada punto guarda su error en <code>precision_m</code>.</td><td><code>db/04_oficinas.sql</code></td></tr>
+<tr><td>¿Cómo exporto todo para ArcMap?</td><td>Pestaña Datos → «Exportar todo para ArcMap (ZIP)»: 5 capas en Shapefile, GeoJSON y CSV.</td><td><code>api/main.py</code> /api/export/todo.zip</td></tr>
 <tr><td>¿Cómo funciona la guía que habla?</td><td>Busca el trámite exacto en la base (no deudor → ventanilla 2, 30 Bs). Si la pregunta es libre, una IA local solo elige la oficina; los datos salen de la base.</td><td><code>web/guia.js</code> 155 y 179</td></tr>
 </table>
 

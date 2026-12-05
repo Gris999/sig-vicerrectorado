@@ -160,15 +160,19 @@ def zonas(tipo: Literal["campus", "cancha", "jardin", "parqueo"] | None = None):
 
 
 @app.get("/api/contenido/{capa}/{pid}", tags=["Consultas espaciales"],
-         summary="¿Qué hay dentro de este polígono? Oficinas, puntos y edificios contenidos (ST_Contains / ST_Intersects)")
+         summary="¿Qué hay dentro de este polígono? Oficinas, puntos y edificios contenidos (ST_DWithin con tolerancia de borde / ST_Intersects)")
 def contenido(capa: Literal["edificio", "zona"], pid: int):
     pol = q(f"""SELECT id, nombre, area_m2::float, {'uso' if capa == 'edificio' else 'tipo'} AS clase
         FROM {capa} WHERE id=%s""", (pid,))
     if not pol:
         raise HTTPException(404, "Polígono no encontrado")
-    ofi = q(f"SELECT {OF_COLS} {OF_FROM} JOIN {capa} b ON ST_Contains(b.geom, o.geom) WHERE b.id=%s", (pid,))
+    # Edificio: dentro o a menos de 3 m del borde (el GPS deja puntos en la puerta, apenas fuera del polígono)
+    # Zona: dentro o sobre el borde (medio metro de tolerancia: los portones están en el límite)
+    tol = 3 if capa == "edificio" else 0.5
+    cond = lambda g: f"ST_DWithin(b.geom::geography, {g}::geography, {tol})"
+    ofi = q(f"SELECT {OF_COLS} {OF_FROM} JOIN {capa} b ON {cond('o.geom')} WHERE b.id=%s", (pid,))
     pts = q(f"""SELECT p.id, p.tipo, p.subtipo, p.nombre, ST_AsGeoJSON(p.geom)::json AS geometry
-        FROM punto p JOIN {capa} b ON ST_Contains(b.geom, p.geom) WHERE b.id=%s""", (pid,))
+        FROM punto p JOIN {capa} b ON {cond('p.geom')} WHERE b.id=%s""", (pid,))
     edi = [] if capa == "edificio" else q("""SELECT e.id, e.nombre, e.area_m2::float FROM edificio e JOIN zona b
         ON ST_Intersects(b.geom, e.geom) WHERE b.id=%s ORDER BY e.nombre""", (pid,))
     return {"poligono": pol[0], "oficinas": fc(ofi), "puntos": fc(pts), "edificios": edi}
@@ -244,6 +248,30 @@ def exportar(tabla: Literal["oficinas", "edificios", "zonas", "vias", "puntos"])
 CAPAS_SHP = {"oficinas": "VR1_oficinas", "edificios": "VR1_edificios", "zonas": "VR1_zonas", "vias": "VR1_vias", "puntos": "VR1_puntos"}
 
 
+@app.get("/api/export/todo.zip", tags=["Intercambio"], summary="Todas las capas en un ZIP para ArcMap/QGIS: Shapefile + GeoJSON + CSV")
+def exportar_todo():
+    import zipfile
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for tabla, nombre in CAPAS_SHP.items():
+            gj = exportar(tabla)
+            with zipfile.ZipFile(io.BytesIO(a_zip(nombre, gj))) as capa:   # .shp .shx .dbf .prj .cpg de cada capa
+                for n in capa.namelist():
+                    z.writestr(f"shapefile/{n}", capa.read(n))
+            z.writestr(f"geojson/{nombre}.geojson", json.dumps(gj, ensure_ascii=False, default=str))
+            filas, t = q(TABLAS[tabla]), io.StringIO()
+            w = csv.DictWriter(t, fieldnames=list(filas[0].keys()) if filas else ["sin_datos"]); w.writeheader(); w.writerows(filas)
+            z.writestr(f"csv/{nombre}.csv", "\ufeff" + t.getvalue())
+        z.writestr("LEEME.txt", "SIG Oficinas del Vicerrectorado (1) - UAGRM - Grupo 4\r\n"
+                   "Sistema de referencia: WGS 84 (EPSG:4326).\r\n"
+                   "ArcMap: Agregar datos > carpeta shapefile > elegir las 5 capas VR1_*.shp.\r\n"
+                   "QGIS: arrastrar los .shp o los .geojson.\r\n"
+                   "csv: tablas alfanumericas para Excel.\r\n"
+                   "Datos base (c) OpenStreetMap contributors.\r\n")
+    return Response(buf.getvalue(), media_type="application/zip",
+                    headers={"Content-Disposition": "attachment; filename=SIG_Vicerrectorado_todas_las_capas.zip"})
+
+
 @app.get("/api/export/{tabla}.zip", tags=["Intercambio"], summary="Exportar una capa en Shapefile (.shp/.dbf/.prj) para ArcMap")
 def exportar_shp(tabla: Literal["oficinas", "edificios", "zonas", "vias", "puntos"]):
     nombre = CAPAS_SHP[tabla]
@@ -304,6 +332,9 @@ def crear_oficina(o: NuevaOficina):
 @app.patch("/api/oficinas/{oid}", tags=["Edición"], dependencies=[Depends(admin)], summary="Editar atributos de una oficina")
 def editar_oficina(oid: int, cambios: dict):
     campos = {k: v for k, v in cambios.items() if k in EDITABLES}
+    for k in ("nombre", "clasificacion", "verificado"):   # columnas NOT NULL: no se pueden vaciar
+        if k in campos and (campos[k] is None or (isinstance(campos[k], str) and not campos[k].strip())):
+            raise HTTPException(422, f"El campo «{k}» no puede quedar vacío")
     if not campos:
         raise HTTPException(422, f"Campos editables: {sorted(EDITABLES)}")
     sets = ", ".join(f"{k}=%s" for k in campos)  # nombres de columna validados contra EDITABLES
@@ -314,7 +345,8 @@ def editar_oficina(oid: int, cambios: dict):
 @app.patch("/api/oficinas/{oid}/ubicacion", tags=["Edición"], dependencies=[Depends(admin)], summary="Mover una oficina (nueva coordenada)")
 def mover_oficina(oid: int, lat: float, lon: float, precision_m: float | None = None):
     x, y = pt(lat, lon)
-    q(f"""UPDATE oficina SET geom={MK}, edificio_id=NULL, precision_m=coalesce(%s, precision_m),
+    # Nueva posición: la verificación y la precisión anteriores ya no valen
+    q(f"""UPDATE oficina SET geom={MK}, edificio_id=NULL, precision_m=%s, verificado=false, verificacion=NULL,
         metodo_captura='Digitalización', fecha_captura=CURRENT_DATE WHERE id=%s""", (x, y, precision_m, oid), commit=True)
     return oficina(oid)
 

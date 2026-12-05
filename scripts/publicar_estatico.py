@@ -7,7 +7,7 @@ API = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8042").rstrip("/"
 RAIZ = Path(__file__).resolve().parent.parent
 SITE = RAIZ / "site"
 CAPAS = ["oficinas", "edificios", "zonas", "vias", "puntos"]
-SHP = {"oficinas": "VR1_oficinas", "edificios": "VR1_edificios", "zonas": "VR1_zonas", "vias": "VR1_vias", "puntos": "VR1_puntos"}
+SHP = {"todo": "SIG_Vicerrectorado_todas_las_capas", "oficinas": "VR1_oficinas", "edificios": "VR1_edificios", "zonas": "VR1_zonas", "vias": "VR1_vias", "puntos": "VR1_puntos"}
 
 
 def bajar(ruta):
@@ -26,6 +26,8 @@ for n in CAPAS:
     (SITE / "descargas" / f"infraestructura_{n}.csv").write_bytes(bajar(f"/api/infraestructura.csv?tabla={n}"))
     (SITE / "descargas" / f"{n}.geojson").write_bytes(bajar(f"/api/export/{n}.geojson"))
     (SITE / "descargas" / f"{SHP[n]}.zip").write_bytes(bajar(f"/api/export/{n}.zip"))
+
+(SITE / "descargas" / f"{SHP['todo']}.zip").write_bytes(bajar("/api/export/todo.zip"))
 
 html = (RAIZ / "web" / "index.html").read_text(encoding="utf-8")
 html = html.replace('"/static/', '"static/')
