@@ -1,61 +1,106 @@
 # Guía para la defensa · Grupo 4
 
-## Cómo es la defensa (según compañeros de otros semestres)
+## Lo que dijo el compañero de otro semestre (audios del 4/12)
 
-- Se proyecta la página mientras el ingeniero revisa la documentación. En cualquier momento elige a un integrante ("fulano") y le pregunta algo. **Los cinco tienen que saber todo**, no solo su parte.
-- No se fija tanto en el código, pero sí pide **mostrar en el código** dónde está lo que pregunta.
-- Lo que más pregunta: **¿qué elementos geográficos tiene el sistema?** y **¿qué componentes de un SIG tiene?** Hay que explicarlo un poco y mostrarlo en el código.
-- Hay que estudiar la teoría **solo de lo que tiene nuestro sistema**.
+1. **Pregunta a cualquiera.** Mientras proyectamos la página, el ingeniero revisa la documentación y de pronto dice "fulano" y le hace una pregunta. **Los cinco tienen que saber todo.**
+2. **No se enfoca en el código**, pero sí pide **mostrar en el código** dónde está lo que pregunta.
+3. **Pregunta seguro:**
+   - **¿Qué elementos geográficos tiene su sistema?** Explicarlo y mostrarlo en el código.
+   - **¿Qué componentes de un SIG tiene su sistema?** Explicarlo un poco y mostrarlo.
+4. **Estudiar teoría, pero solo la que tiene nuestro sistema.** Pregunta sobre eso nomás.
+
+> Regla de oro: responder corto, con nuestras palabras, y abrir el archivo en la línea indicada.
 
 ---
 
-## 1. Elementos geográficos (geometrías)
+## Antes de empezar (checklist)
 
-Todo está en WGS 84 (EPSG:4326). Las geometrías se definen en `db/01_esquema.sql`.
+- [ ] Docker encendido: `docker compose up -d` → http://localhost:8042
+- [ ] Ollama encendido (para la guía con IA): `OLLAMA_ORIGINS=https://gris999.github.io ollama serve`
+- [ ] Web pública abierta como respaldo: https://gris999.github.io/sig-vicerrectorado/
+- [ ] VS Code abierto con `db/01_esquema.sql`, `api/main.py`, `web/app.js` y `web/guia.js`
+- [ ] Ubicación permitida en el navegador (para "Cómo llegar" y "Cerca de mí")
 
-| Elemento | Capa en el sistema | Dónde se define | Qué hace el sistema con él |
+## Demostración en 2 minutos (en este orden)
+
+1. **Portada** → buscar "kardex" → abrir Registro y Trámites (ficha con secciones desplegables).
+2. **Cómo llegar** → se dibuja la ruta a pie por los senderos.
+3. **Guía que habla** → preguntar "¿dónde saco mi certificado de no deudor?" → responde ventanilla 2 y 30 bolivianos.
+4. **Clic en un edificio** → qué contiene y su superficie.
+5. **Pestaña Datos** → tabla de infraestructura y descarga en Shapefile.
+
+---
+
+## 1. Elementos geográficos (la pregunta segura nº 1)
+
+Todo está en **WGS 84 (EPSG:4326)**. Los datos son **vectoriales**; el mapa de fondo es **ráster**.
+
+| Elemento | Qué es en nuestro sistema | Mostrar en el código | Qué hacemos con él |
 |---|---|---|---|
-| **Punto** | Oficinas (13) y puntos de servicio (entradas, extintores, servicios) | `db/01_esquema.sql:85` y `:97` (`geometry(Point, 4326)`) | Busca la oficina más cercana a ti, encuentra lo que hay en un radio y le asigna su edificio automáticamente. |
-| **Línea** | Vías y senderos internos | `db/01_esquema.sql:55` (`geometry(LineString, 4326)`) | Calcula la longitud en metros con `ST_Length` (`db/01_esquema.sql:113`). |
-| **Polígono** | Edificios y zonas (campus, canchas, jardines, parqueos) | `db/01_esquema.sql:34` y `:44` (`geometry(Polygon, 4326)`) | Calcula el área en m² con `ST_Area` (`:108`) y responde "¿qué hay dentro de este edificio?" con `ST_Contains` (`api/main.py:167`). |
+| **Punto** | Oficinas (13) y puntos de interés: entradas, extintores, servicios (62) | `db/01_esquema.sql:85` y `:98` → `geometry(Point, 4326)` | Oficina más cercana (`<->`), qué hay en un radio (`ST_DWithin`), edificio automático (trigger) |
+| **Línea** | Senderos y vías internas (325 tramos, 22,2 km) | `db/01_esquema.sql:55` → `geometry(LineString, 4326)` | Longitud con `ST_Length` (`:114`) y **ruta a pie** (Dijkstra, `web/app.js:675` y `:725`) |
+| **Polígono** | Edificios (76) y zonas: campus, canchas, jardines, parqueos (52) | `db/01_esquema.sql:34` y `:44` → `geometry(Polygon, 4326)` | Superficie con `ST_Area` (`:109`) y "¿qué hay dentro?" con `ST_Contains` (`api/main.py:169`) |
 
-En el mapa, cada capa se dibuja con `L.geoJSON` (`web/app.js:90-111`).
+En el mapa cada capa se dibuja con `L.geoJSON` (`web/app.js:105-126`).
 
-## 2. Componentes de un SIG en nuestro sistema
+## 2. Componentes de un SIG (la pregunta segura nº 2)
 
-| Componente | Qué tenemos | Dónde mostrarlo |
+| Componente | En nuestro sistema | Dónde mostrarlo |
 |---|---|---|
-| **Hardware** | El equipo del grupo, donde corren Docker, la API y la base de datos. El celular o la computadora del visitante. El GPS del celular, usado en el levantamiento de campo y en "Cerca de mí". | Diagrama de despliegue (4.1.1). GPS: `web/app.js:286-287` |
-| **Software** | PostgreSQL 16 + PostGIS 3.4, Python/FastAPI, Leaflet y ArcMap (abre el Shapefile exportado). | `docker-compose.yml`, `api/requirements.txt`, `web/index.html` |
-| **Datos** | Datos espaciales (puntos, líneas y polígonos de OpenStreetMap y del levantamiento) y datos alfanuméricos (horario, responsable, trámites, teléfono). | `db/02…05_*.sql`. Ficha de cada oficina |
-| **Personas** | El visitante, que consulta. El administrador SIG (el grupo), que digitaliza y edita. | Casos de uso CU01–CU08 |
-| **Métodos / procedimientos** | Levantamiento en campo con GPS. Digitalización. Consultas espaciales. Exportación a Shapefile. | `data/campo/`. `api/main.py` |
+| **Hardware** | Computadora del grupo (Docker, base de datos, API). Celular o computadora del visitante. **GPS** del celular (levantamiento y "Cerca de mí") | GPS: `web/app.js:356` (`getCurrentPosition`) |
+| **Software** | PostgreSQL + **PostGIS**, Python/**FastAPI**, **Leaflet**, ArcMap/QGIS (abren el Shapefile) | `docker-compose.yml`, `api/requirements.txt`, `web/index.html` |
+| **Datos** | Espaciales (puntos, líneas, polígonos de OpenStreetMap, satélite y levantamiento GPS) + alfanuméricos (horario, responsable, trámites y costos, ventanillas) | `db/02…05_*.sql`; ficha de cada oficina |
+| **Personas** | Visitante (consulta), Administrador SIG (digitaliza y edita), Docente (descarga capas) | Casos de uso CU01–CU08 del informe |
+| **Métodos** | Levantamiento en campo, digitalización, consultas espaciales, ruta más corta, exportación | `data/campo/`, `api/main.py` |
 
 ## 3. Funciones del SIG (entrada → almacenamiento → análisis → salida)
 
 | Función | En nuestro sistema | Código |
 |---|---|---|
-| **Captura / entrada** | Levantamiento GPS y digitalización de puntos con el token del equipo | `api/main.py:277` (POST /api/puntos) |
-| **Almacenamiento** | Tablas espaciales con índice espacial **GIST** | `db/01_esquema.sql:100-104` |
-| **Análisis espacial** | Vecino más cercano (`<->`, KNN), radio (`ST_DWithin`), contención (`ST_Contains`), distancia (`ST_Distance`), área y longitud | `api/main.py:119`, `:126`, `:137`, `:160`; `db/01_esquema.sql:108-127` |
-| **Salida / presentación** | Mapa web, fichas, tabla de infraestructura y exportación a CSV, GeoJSON y **Shapefile** (.shp, .dbf, .prj) | `api/main.py:215-252`; `api/shapefile_export.py` |
+| **Entrada** | GPS en campo y digitalización sobre el mapa con token | `api/main.py:279` (POST /api/puntos) |
+| **Almacenamiento** | Tablas espaciales con índice **GIST** | `db/01_esquema.sql:101-105` |
+| **Análisis** | Más cercano (`<->`), radio (`ST_DWithin`), contención (`ST_Contains`), distancia (`ST_Distance`), área, longitud y **ruta más corta** | `api/main.py:121-171`; `web/app.js:675-760` |
+| **Salida** | Mapa web, fichas, ruta dibujada, guía que habla, tabla y exportación **CSV / GeoJSON / Shapefile** | `api/main.py:239-252`; `api/shapefile_export.py` |
 
-## 4. Preguntas probables y respuesta corta
+---
 
-- **¿Qué sistema de referencia usan?** WGS 84, EPSG:4326 (latitud y longitud). Para medir en metros se convierte a `geography`.
-- **¿Qué es un índice GIST y para qué sirve?** Es un índice espacial que agrupa las geometrías por su rectángulo envolvente. Así las búsquedas de "más cercano" o "dentro de" no tienen que revisar todas las filas.
-- **¿Cómo encuentran la oficina más cercana?** Con el operador `<->` de PostGIS, que ordena por distancia usando el índice (`api/main.py:119-123`).
-- **¿Cómo sabe en qué edificio está una oficina?** Hay un trigger que, al guardar el punto, busca el polígono de edificio más cercano a menos de 5 m (`db/01_esquema.sql:116-127`).
-- **¿Qué es un Shapefile?** El formato vectorial de ArcMap. Son varios archivos: .shp (la geometría), .dbf (los atributos), .shx (el índice) y .prj (el sistema de referencia). Lo generamos en `api/shapefile_export.py`.
-- **¿Vector o ráster?** Los datos son **vectoriales** (puntos, líneas y polígonos). El mapa base de fondo (las teselas de OpenStreetMap y la imagen satelital de Esri) es **ráster**.
-- **¿Qué consulta alfanumérica tienen?** La búsqueda por nombre, sigla, trámite o responsable, sin importar las tildes gracias a `unaccent` (`api/main.py:83`).
+## 4. Teoría que SÍ tenemos (estudiar solo esto)
 
-## 5. Reparto sugerido para estudiar (todos deben conocer todo)
+- **Sistema de referencia:** WGS 84, EPSG:4326, latitud y longitud en grados. Para medir en **metros** convertimos a `geography` (cálculo sobre el elipsoide).
+- **Vector vs. ráster:** nuestras capas son vector. Las teselas de OpenStreetMap y la imagen satelital del fondo son ráster.
+- **Índice espacial GIST:** agrupa las geometrías por su rectángulo envolvente; así "el más cercano" o "lo que está dentro" no revisa todas las filas.
+- **Consultas espaciales:**
+  - *Vecino más cercano (KNN):* `ORDER BY geom <-> punto` (`api/main.py:125`).
+  - *Proximidad / buffer:* `ST_DWithin(..., metros)` (`api/main.py:132`).
+  - *Contención (punto en polígono):* `ST_Contains` (`api/main.py:169`).
+  - *Medición:* `ST_Distance`, `ST_Area`, `ST_Length`.
+- **Topología y triggers:** al guardar una oficina, un trigger le asigna el edificio que la contiene o el más cercano a menos de 5 m (`db/01_esquema.sql:118-128`).
+- **Análisis de redes (ruta más corta):** la capa de senderos se convierte en un **grafo** (cada vértice es un nodo, cada tramo una arista con su largo en metros) y se busca el camino más corto con **Dijkstra** (`web/app.js:675` arma el grafo, `:725` lo recorre). Fuera del campus, el tramo por calles lo da OSRM (rutas de OpenStreetMap).
+- **Formatos de intercambio:** **GeoJSON** (texto, web) y **Shapefile** (ArcMap): `.shp` geometría, `.dbf` atributos, `.shx` índice, `.prj` sistema de referencia (`api/shapefile_export.py`).
+- **Datos alfanuméricos:** búsqueda sin importar tildes con `unaccent` (`api/main.py:90`).
 
-| Integrante | Tema principal |
+## 5. Preguntas probables y respuesta corta
+
+| Pregunta | Respuesta corta |
 |---|---|
-| Otsubo (líder) | Presentación general, casos de uso y demostración |
-| Alaca | Base de datos espacial, PostGIS, GIST y triggers |
-| Corrales | Consultas espaciales de la API |
-| Fernandez | Mapa web (Leaflet), capas y diseño de interfaz |
-| Quenta | Levantamiento de campo, datos y exportación a Shapefile y ArcMap |
+| ¿Qué sistema de referencia usan? | WGS 84, EPSG:4326. Para metros pasamos a `geography`. |
+| ¿Cómo encuentran la oficina más cercana? | Con el operador `<->` de PostGIS, que ordena por distancia usando el índice GIST. |
+| ¿Cómo calcula la ruta a pie? | Convierte los senderos en un grafo y aplica Dijkstra; fuera del campus usa OSRM. |
+| ¿Cómo sabe en qué edificio está una oficina? | Un trigger busca el polígono que la contiene al guardar el punto. |
+| ¿De dónde sacaron los datos? | OpenStreetMap, el árbol oficial de la UAGRM, imagen satelital y levantamiento GPS en Registro y Trámites (ventanillas, costos, caseta de informaciones). |
+| ¿Qué es un Shapefile? | El formato vectorial de ArcMap: .shp, .dbf, .shx y .prj. |
+| ¿Qué hace la guía que habla? | Busca primero el trámite exacto en la base (por ejemplo, no deudor → ventanilla 2, 30 Bs); si la pregunta es libre, una IA local (Ollama) solo elige la oficina, y los datos siempre salen de la base. |
+| ¿Por qué hay dos versiones? | Con servidor (Docker + PostGIS, permite editar) y pública en GitHub Pages (solo lectura; el navegador repite las consultas espaciales). |
+| ¿Cuál es la precisión? | Unos 5 m, suficiente para identificar el edificio. |
+
+## 6. Reparto para estudiar (pero todos deben saber todo)
+
+| Integrante | Tema principal | Además, practicar |
+|---|---|---|
+| Otsubo (líder) | Presentación general, casos de uso y demostración | Componentes de un SIG |
+| Alaca | Base de datos espacial, PostGIS, GIST y triggers | Guía que habla e IA local |
+| Corrales | Consultas espaciales de la API | Ruta más corta (Dijkstra) |
+| Fernandez | Mapa web (Leaflet), capas y diseño | Elementos geográficos en el código |
+| Quenta | Levantamiento de campo, datos y Shapefile/ArcMap | Sistema de referencia y formatos |
+
+**Ensayo:** uno hace de ingeniero y dice "fulano, ¿qué elementos geográficos tiene el sistema?". El elegido responde en menos de un minuto y abre el archivo en la línea.
