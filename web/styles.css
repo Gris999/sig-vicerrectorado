@@ -1613,3 +1613,10 @@ details.pleg.aviso>summary{color:#a16207}
 html.oscuro .guia-red{background:rgba(22,28,39,.9);color:#fca5a5}
 html.oscuro .guia-red.lista{background:#880000;color:#fff}
 @media (max-width:600px){.guia-red{right:auto;left:88px;top:80px}}
+/* Panel de capas compacto: casilla y texto en la misma fila */
+.leaflet-control-layers-expanded{min-width:220px;max-width:260px;padding:10px 12px!important}
+.leaflet-control-layers label{display:block;margin:0}
+.leaflet-control-layers label>span,.leaflet-control-layers label>div{display:flex!important;align-items:center;gap:10px;padding:7px 2px;font-size:13.5px;line-height:1.25;cursor:pointer}
+.leaflet-control-layers input{width:17px!important;height:17px!important;margin:0!important;flex:0 0 17px;accent-color:#880000}
+.leaflet-control-layers-separator{margin:6px 0!important;border-top:1px solid rgba(127,127,127,.25)!important}
+.capas-tit{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin:2px 2px 2px}

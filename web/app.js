@@ -192,10 +192,16 @@ function despejar() {
 mapa.on('zoomend moveend', () => { mapa.getContainer().classList.remove('moviendo'); requestAnimationFrame(despejar); });
 mapa.on('movestart zoomstart', () => mapa.getContainer().classList.add('moviendo'));
 Object.values(capas).forEach(c => c.addTo(mapa));
-L.control.layers({ 'Mapa suave': claro, 'Mapa a color': osm, 'Satélite': sat }, {
+const capasCtl = L.control.layers({ 'Mapa suave': claro, 'Mapa a color': osm, 'Satélite': sat }, {
   'Oficinas del Vicerrectorado': capas.oficinas, 'Entradas, extintores y servicios': capas.puntos,
   'Senderos y vías internas': capas.vias, 'Edificios': capas.edificios, 'Campus, canchas, jardines y parqueos': capas.zonas,
 }, { collapsed: true }).addTo(mapa);
+// Capas: se abre solo al tocar (no al pasar el cursor) y con títulos claros
+{ const ct = capasCtl.getContainer();
+  L.DomEvent.off(ct, { mouseenter: capasCtl._expandSafely || capasCtl.expand, mouseleave: capasCtl._collapse || capasCtl.collapse }, capasCtl);
+  ct.querySelector('.leaflet-control-layers-base')?.insertAdjacentHTML('beforebegin', '<div class="capas-tit">Mapa de fondo</div>');
+  ct.querySelector('.leaflet-control-layers-overlays')?.insertAdjacentHTML('beforebegin', '<div class="capas-tit">Capas del SIG</div>');
+  const t = ct.querySelector('.leaflet-control-layers-toggle'); t.title = 'Capas'; t.setAttribute('aria-label', 'Capas'); }
 
 const leyenda = L.control({ position: 'topright' });
 leyenda.onAdd = () => {
