@@ -42,6 +42,7 @@ async function vozMujer() {
 }
 
 async function hablar(t) {
+  t = t.replace(/\bBs\.? ?(\d+)/g, "$1 bolivianos");   // se lee «30 bolivianos», no «B grande s»
   caja.querySelector('.guia-sub').textContent = t;
   speechSynthesis.cancel(); head.stopSpeaking?.();
   const palabras = t.split(/\s+/).filter(Boolean), wtimes = [], wdur = []; let ms = 0;
@@ -206,7 +207,7 @@ async function responderTramite(m, quiereRuta) {
   const v = ventanillaDe(o, tram);
   const donde = v ? `en ${o.nombre}, ${v}` : `en ${o.nombre}`;
   const pre = v ? '' : consejo(o);   // con ventanilla exacta no hace falta la caseta
-  return hablar(`${tram.charAt(0).toUpperCase() + tram.slice(1)} se saca ${donde}${bs ? `. Cuesta Bs ${bs}` : ''}. ${pre}${pideCaseta(o) && !v ? '¿Te marco la ruta a la caseta?' : '¿Te marco la ruta?'}`);
+  return hablar(`${tram.charAt(0).toUpperCase() + tram.slice(1)} se saca ${donde}${bs ? `. Cuesta ${bs.replace(/^(\d+(?: o \d+)?)\s*/, '$1 bolivianos ').replace(/;/g, ',').trim()}` : ''}. ${pre}${pideCaseta(o) && !v ? '¿Te marco la ruta a la caseta?' : '¿Te marco la ruta?'}`);
 }
 
 async function preguntar(t) {
