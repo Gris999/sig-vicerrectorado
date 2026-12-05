@@ -796,10 +796,12 @@ async function trazarRuta(destino, nombre, gmaps) {
   t.querySelector('button').onclick = quitarRuta;
   $('mapa').appendChild(t); L.DomEvent.disableClickPropagation(t);
   // Encuadre con aire para la tarjeta de arriba y los botones de los costados
-  // Como Google Maps: en el celular la hoja baja al mínimo (la guía se esconde) y se ve la ruta COMPLETA, sin acercar de más
+  // Como Google Maps: en el celular la hoja baja al mínimo (la guía sigue a la vista) y se ve la ruta COMPLETA, sin acercar de más
   if (MOVIL() && typeof altoHoja === 'function') altoHoja(PARADAS()[0]);
   setTimeout(() => { const g = document.querySelector('.guia:not([hidden])'), gw = !MOVIL() && g ? g.offsetWidth : 0;
-    const m = MOVIL() ? { tl: [28, t.getBoundingClientRect().bottom - mapa.getContainer().getBoundingClientRect().top + 70], br: [28, PARADAS()[0] + 28] } : margenes();
+    // en el celular la ruta se encuadra entre la tarjeta (arriba) y la guía o la hoja (abajo), para que nada la tape
+    const abajo = MOVIL() ? Math.max(PARADAS()[0], g ? innerHeight - g.getBoundingClientRect().top : 0) : 0;
+    const m = MOVIL() ? { tl: [28, t.getBoundingClientRect().bottom - mapa.getContainer().getBoundingClientRect().top + 70], br: [28, abajo + 20] } : margenes();
     mapa.fitBounds(L.latLngBounds(linea), { paddingTopLeft: [m.tl[0] + 24, m.tl[1]], paddingBottomRight: [m.br[0] + 24 + gw, m.br[1]], maxZoom: 17 }); }, MOVIL() ? 380 : 0);
   return true;
 }
