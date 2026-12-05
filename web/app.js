@@ -201,6 +201,12 @@ const capasCtl = L.control.layers({ 'Mapa suave': claro, 'Mapa a color': osm, 'S
   L.DomEvent.off(ct, { mouseenter: capasCtl._expandSafely || capasCtl.expand, mouseleave: capasCtl._collapse || capasCtl.collapse }, capasCtl);
   ct.querySelector('.leaflet-control-layers-base')?.insertAdjacentHTML('beforebegin', '<div class="capas-tit">Mapa de fondo</div>');
   ct.querySelector('.leaflet-control-layers-overlays')?.insertAdjacentHTML('beforebegin', '<div class="capas-tit">Capas del SIG</div>');
+  // que el panel termine antes de la hoja de abajo (en el celular la tapaba)
+  const ajustar = () => { const h = document.querySelector('.hoja'), r = ct.getBoundingClientRect();
+    const fin = h && h.getBoundingClientRect().top > r.top ? h.getBoundingClientRect().top : innerHeight;
+    ct.style.maxHeight = Math.max(160, fin - r.top - 10) + 'px'; };
+  mapa.on('overlayadd baselayerchange', ajustar);
+  ct.addEventListener('click', () => requestAnimationFrame(ajustar)); addEventListener('resize', ajustar);
   const t = ct.querySelector('.leaflet-control-layers-toggle'); t.title = 'Capas'; t.setAttribute('aria-label', 'Capas'); }
 
 const leyenda = L.control({ position: 'topright' });
