@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Cómo defender el proyecto · Grupo 4</title>
+<style>
+@page{size:A4;margin:16mm 16mm 18mm}
+*{box-sizing:border-box}
+body{font:10.5pt/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif;color:#1f2328;margin:0}
+h1{font-size:22pt;margin:0 0 2mm;color:#880000;letter-spacing:-.3px}
+.sub{color:#555;margin:0 0 6mm}
+h2{font-size:13.5pt;color:#880000;border-bottom:2px solid #880000;padding-bottom:1.5mm;margin:8mm 0 3mm;break-after:avoid}
+h3{font-size:11pt;margin:4mm 0 1.5mm;break-after:avoid}
+p{margin:0 0 2mm}
+ol,ul{margin:0 0 2mm;padding-left:6mm} li{margin:.6mm 0}
+code{font:9pt Menlo,monospace;background:#f3f0ef;padding:.3mm 1.2mm;border-radius:3px;color:#5a0000}
+table{width:100%;border-collapse:collapse;margin:1.5mm 0 3mm;font-size:9.6pt;break-inside:auto}
+tr{break-inside:avoid}
+th{background:#880000;color:#fff;text-align:left;padding:1.6mm 2mm;font-weight:600}
+td{border-bottom:1px solid #e3dcda;padding:1.6mm 2mm;vertical-align:top}
+.caja{border:1.5px solid #880000;border-radius:3mm;padding:3mm 4mm;margin:3mm 0;background:#fbf6f5;break-inside:avoid}
+.caja b{color:#880000}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:3mm 0}
+.paso{border:1px solid #e3dcda;border-radius:3mm;padding:3mm}
+.paso .n{display:inline-block;width:7mm;height:7mm;border-radius:50%;background:#880000;color:#fff;text-align:center;line-height:7mm;font-weight:700;margin-bottom:1mm}
+.chk li{list-style:none;margin-left:-5mm} .chk li:before{content:"☐  ";color:#880000}
+.salto{break-before:page}
+.pie{color:#777;font-size:8.5pt;margin-top:6mm}
+</style></head><body>
+
+<h1>Cómo defender el proyecto</h1>
+<p class="sub">SIG · Oficinas Administrativas del Vicerrectorado (1) · Grupo 4 · INF442-SA · UAGRM</p>
+
+<div class="caja">
+<b>Lo que pasa en la defensa</b> (según un compañero de otro semestre):
+<ol>
+<li>Proyectamos la página. El ingeniero revisa el documento y, en cualquier momento, dice un nombre y le pregunta algo. <b>Cualquiera puede ser elegido: los cinco deben saber todo.</b></li>
+<li>No se fija tanto en el código, pero <b>pide mostrar en el código</b> dónde está lo que pregunta.</li>
+<li>Casi seguro pregunta: <b>¿qué elementos geográficos tiene el sistema?</b> y <b>¿qué componentes de un SIG tiene?</b></li>
+<li>Solo pregunta teoría <b>de lo que tiene nuestro sistema</b>. No hace falta estudiar más.</li>
+</ol>
+</div>
+
+<h2>1. Cómo responder cuando te nombran (3 pasos)</h2>
+<div class="pasos">
+<div class="paso"><span class="n">1</span><br><b>Di qué es</b><br>Una frase corta con tus palabras.<br><i>"Tenemos puntos, líneas y polígonos."</i></div>
+<div class="paso"><span class="n">2</span><br><b>Muéstralo funcionando</b><br>En la página: tocar una oficina, un edificio, trazar una ruta.</div>
+<div class="paso"><span class="n">3</span><br><b>Muéstralo en el código</b><br>Abre el archivo en la línea de esta guía (Cmd + P en VS Code y escribe el nombre).</div>
+</div>
+<p><b>Si no sabes algo:</b> no inventes. Di <i>"eso lo implementó mi compañero, pero sé que está en…"</i> y abre el archivo, o pide permiso para que un compañero complete.</p>
+
+<h2>2. Antes de entrar</h2>
+<ul class="chk">
+<li>Docker encendido y la página abierta en <code>http://localhost:8042</code></li>
+<li>La web pública abierta como respaldo: <code>gris999.github.io/sig-vicerrectorado</code></li>
+<li>Ollama encendido si se mostrará la guía con IA</li>
+<li>VS Code abierto con: <code>db/01_esquema.sql</code>, <code>api/main.py</code>, <code>web/app.js</code>, <code>web/guia.js</code></li>
+<li>Ubicación permitida en el navegador (para "Cómo llegar" y "Cerca de mí")</li>
+<li>El PDF del informe abierto (el ingeniero lo revisa mientras presentamos)</li>
+</ul>
+
+<h2>3. Demostración (2 minutos, en este orden)</h2>
+<table>
+<tr><th style="width:6%">#</th><th style="width:44%">Qué hacer</th><th>Qué decir</th></tr>
+<tr><td>1</td><td>Portada → buscar <b>kardex</b> → abrir Registro y Trámites</td><td>"Buscamos por trámite y el sistema dice qué oficina lo atiende."</td></tr>
+<tr><td>2</td><td>Abrir las secciones de la ficha (trámites, ventanillas)</td><td>"Esto son los datos alfanuméricos: horario, responsable, costos."</td></tr>
+<tr><td>3</td><td>Pulsar <b>Cómo llegar</b></td><td>"La ruta a pie se calcula sobre la capa de senderos con Dijkstra."</td></tr>
+<tr><td>4</td><td>Abrir la guía y preguntar <b>certificado de no deudor</b></td><td>"Responde la ventanilla y el costo sacándolos de la base de datos."</td></tr>
+<tr><td>5</td><td>Tocar un edificio</td><td>"Consulta espacial: qué hay dentro del polígono y su superficie."</td></tr>
+<tr><td>6</td><td>Pestaña <b>Datos</b> → descargar Shapefile</td><td>"Se exporta para abrir en ArcMap o QGIS."</td></tr>
+</table>
+
+<h2 class="salto">4. Las dos preguntas seguras</h2>
+
+<h3>¿Qué elementos geográficos tiene el sistema?</h3>
+<p><b>Respuesta corta:</b> "Tres tipos de geometría vectorial, en WGS 84: puntos, líneas y polígonos."</p>
+<table>
+<tr><th>Elemento</th><th>Qué es en el sistema</th><th>Mostrar en el código</th></tr>
+<tr><td><b>Punto</b></td><td>Oficinas (13) y puntos de interés: entradas, extintores, servicios (62)</td><td><code>db/01_esquema.sql</code> líneas 85 y 98</td></tr>
+<tr><td><b>Línea</b></td><td>Senderos y vías internas (325 tramos, 22,2 km). Con ellas se calcula la ruta</td><td><code>db/01_esquema.sql</code> línea 55</td></tr>
+<tr><td><b>Polígono</b></td><td>Edificios (76) y zonas: campus, canchas, jardines, parqueos (52)</td><td><code>db/01_esquema.sql</code> líneas 34 y 44</td></tr>
+</table>
+<p>En el mapa se dibujan con <code>L.geoJSON</code> en <code>web/app.js</code> líneas 105 a 126.</p>
+
+<h3>¿Qué componentes de un SIG tiene?</h3>
+<p><b>Respuesta corta:</b> "Los cinco: hardware, software, datos, personas y métodos."</p>
+<table>
+<tr><th style="width:17%">Componente</th><th>En nuestro sistema</th><th style="width:30%">Dónde mostrarlo</th></tr>
+<tr><td><b>Hardware</b></td><td>La computadora que corre la base de datos y la API; el celular del visitante y su GPS</td><td>GPS: <code>web/app.js</code> línea 356</td></tr>
+<tr><td><b>Software</b></td><td>PostgreSQL + PostGIS, Python con FastAPI, Leaflet; ArcMap o QGIS para el Shapefile</td><td><code>docker-compose.yml</code>, <code>api/requirements.txt</code></td></tr>
+<tr><td><b>Datos</b></td><td>Espaciales (puntos, líneas, polígonos) y alfanuméricos (horario, responsable, trámites, costos)</td><td>Carpeta <code>db/</code> y la ficha de cada oficina</td></tr>
+<tr><td><b>Personas</b></td><td>Visitante, Administrador SIG (el grupo) y Docente</td><td>Casos de uso, informe pág. 10</td></tr>
+<tr><td><b>Métodos</b></td><td>Levantamiento con GPS, digitalización, consultas espaciales, ruta más corta, exportación</td><td><code>data/campo/</code>, <code>api/main.py</code></td></tr>
+</table>
+
+<h2>5. Otras preguntas probables</h2>
+<table>
+<tr><th style="width:32%">Pregunta</th><th>Respuesta corta</th><th style="width:24%">Mostrar</th></tr>
+<tr><td>¿Qué sistema de referencia usan?</td><td>WGS 84, EPSG:4326 (latitud y longitud). Para medir en metros se convierte a <i>geography</i>.</td><td><code>db/01_esquema.sql</code></td></tr>
+<tr><td>¿Vector o ráster?</td><td>Nuestras capas son vector. El mapa de fondo y la imagen satelital son ráster.</td><td>Botón de capas del mapa</td></tr>
+<tr><td>¿Qué es el índice GIST?</td><td>Un índice espacial: agrupa geometrías por su rectángulo para no revisar todas las filas.</td><td><code>db/01_esquema.sql</code> 101–105</td></tr>
+<tr><td>¿Cómo hallan la oficina más cercana?</td><td>Con el operador <code>&lt;-&gt;</code> de PostGIS (vecino más cercano).</td><td><code>api/main.py</code> 121–125</td></tr>
+<tr><td>¿Cómo buscan lo que hay en un radio?</td><td>Con <code>ST_DWithin</code> en metros.</td><td><code>api/main.py</code> 128–135</td></tr>
+<tr><td>¿Qué hay dentro de un edificio?</td><td>Con <code>ST_Contains</code> (punto dentro del polígono) y su área con <code>ST_Area</code>.</td><td><code>api/main.py</code> 169</td></tr>
+<tr><td>¿Cómo calcula la ruta a pie?</td><td>Convierte los senderos en un grafo y busca el camino más corto con Dijkstra. Fuera del campus usa las calles de OpenStreetMap (OSRM).</td><td><code>web/app.js</code> 675 y 725</td></tr>
+<tr><td>¿Cómo sabe en qué edificio está una oficina?</td><td>Un trigger busca el polígono que la contiene al guardar el punto.</td><td><code>db/01_esquema.sql</code> 118–128</td></tr>
+<tr><td>¿Qué es un Shapefile?</td><td>El formato de ArcMap: .shp (forma), .dbf (atributos), .shx (índice), .prj (referencia).</td><td><code>api/shapefile_export.py</code></td></tr>
+<tr><td>¿De dónde sacaron los datos?</td><td>OpenStreetMap, el sitio de la UAGRM, imagen satelital y levantamiento de campo con GPS en Registro y Trámites.</td><td>Informe cap. 1 y Anexo A</td></tr>
+<tr><td>¿Cómo funciona la guía que habla?</td><td>Busca el trámite exacto en la base (no deudor → ventanilla 2, 30 Bs). Si la pregunta es libre, una IA local solo elige la oficina; los datos salen de la base.</td><td><code>web/guia.js</code> 155 y 179</td></tr>
+</table>
+
+<h2>6. Quién estudia qué (pero todos deben saber todo)</h2>
+<table>
+<tr><th>Integrante</th><th>Tema principal</th><th>Además, practicar</th></tr>
+<tr><td>Otsubo (líder)</td><td>Presentación, casos de uso y demostración</td><td>Componentes de un SIG</td></tr>
+<tr><td>Alaca</td><td>Base de datos espacial, PostGIS, GIST y triggers</td><td>Guía que habla</td></tr>
+<tr><td>Corrales</td><td>Consultas espaciales de la API</td><td>Ruta más corta (Dijkstra)</td></tr>
+<tr><td>Fernandez</td><td>Mapa web (Leaflet), capas y diseño</td><td>Elementos geográficos en el código</td></tr>
+<tr><td>Quenta</td><td>Levantamiento de campo, datos y Shapefile</td><td>Sistema de referencia y formatos</td></tr>
+</table>
+
+<div class="caja">
+<b>Ensayo antes de la defensa:</b> uno hace de ingeniero y elige a alguien al azar: <i>"Fulano, ¿qué elementos geográficos tiene el sistema? Muéstramelo en el código."</i> El elegido responde en menos de un minuto con los 3 pasos. Repetir hasta que los cinco respondan las dos preguntas seguras sin leer.
+</div>
+
+<div class="caja">
+<b>Evitar:</b> leer de la hoja · respuestas largas · decir "no sé" sin mostrar dónde está · discutir con el ingeniero · tocar cosas que no probamos antes.
+</div>
+
+<p class="pie">Las líneas de código corresponden a la versión 2.8.49 del repositorio.</p>
+</body></html>
