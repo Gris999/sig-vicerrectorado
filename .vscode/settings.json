@@ -1,7 +1,12 @@
 {
   // Los .sql de este proyecto son PostgreSQL/PostGIS. La extensión de SQL Server (MSSQL) los revisa
   // como si fueran de SQL Server y marca en rojo cosas válidas (geometry, CREATE EXTENSION, plpgsql…).
+  "mssql.intelliSense.enableIntelliSense": false,
   "mssql.intelliSense.enableErrorChecking": false,
   "mssql.intelliSense.enableSuggestions": false,
-  "mssql.intelliSense.enableQuickInfo": false
+  "mssql.intelliSense.enableQuickInfo": false,
+  "mssql.sqlLanguage.diagnostics.enabled": false,
+  "mssql.sqlLanguage.completions.snippets": false,
+  // Si un .sql aún se marca en rojo: clic en «MSSQL» (barra de abajo) → None, o abrirlo con la extensión PostgreSQL
+  "mssql.autoDisableNonTSqlLanguageService": true
 }
