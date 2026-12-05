@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Preparación para la defensa · Grupo 4</title>
+<style>
+@page{size:A4;margin:16mm 16mm 18mm}
+*{box-sizing:border-box}
+body{font:10.5pt/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif;color:#1f2328;margin:0}
+h1{font-size:22pt;margin:0 0 2mm;color:#880000;letter-spacing:-.3px}
+.sub{color:#555;margin:0 0 6mm}
+h2{font-size:13.5pt;color:#880000;border-bottom:2px solid #880000;padding-bottom:1.5mm;margin:8mm 0 3mm;break-after:avoid}
+h3{font-size:11pt;margin:4mm 0 1.5mm;break-after:avoid}
+p{margin:0 0 2mm}
+ol,ul{margin:0 0 2mm;padding-left:6mm} li{margin:.6mm 0}
+code{font:9pt Menlo,monospace;background:#f3f0ef;padding:.3mm 1.2mm;border-radius:3px;color:#5a0000}
+table{width:100%;border-collapse:collapse;margin:1.5mm 0 3mm;font-size:9.6pt;break-inside:auto}
+tr{break-inside:avoid}
+th{background:#880000;color:#fff;text-align:left;padding:1.6mm 2mm;font-weight:600}
+td{border-bottom:1px solid #e3dcda;padding:1.6mm 2mm;vertical-align:top}
+.caja{border:1.5px solid #880000;border-radius:3mm;padding:3mm 4mm;margin:3mm 0;background:#fbf6f5;break-inside:avoid}
+.caja b{color:#880000}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:3mm 0}
+.paso{border:1px solid #e3dcda;border-radius:3mm;padding:3mm}
+.paso .n{display:inline-block;width:7mm;height:7mm;border-radius:50%;background:#880000;color:#fff;text-align:center;line-height:7mm;font-weight:700;margin-bottom:1mm}
+.chk li{list-style:none;margin-left:-5mm} .chk li:before{content:"☐  ";color:#880000}
+.salto{break-before:page}
+.pie{color:#777;font-size:8.5pt;margin-top:6mm}
+</style></head><body>
+<h1>Tu preparación: defender todo tú solo</h1>
+<p class="sub">SIG · Oficinas Administrativas del Vicerrectorado (1) · Grupo 4 · INF442-SA · UAGRM · web versión 2.8.65</p>
+
+<div class="caja"><b>La idea:</b> el ingeniero puede preguntar de cualquier parte, así que tú cubres todo. Siempre igual: <b>1)</b> una frase corta, <b>2)</b> lo muestras en la página, <b>3)</b> abres el archivo en la línea (Cmd + P en VS Code, escribes el nombre, luego Ctrl + G y el número de línea).</div>
+
+<h2>1. Lo que dices al empezar (1 minuto)</h2>
+<div class="caja">"Nuestro proyecto es un <b>Sistema de Información Geográfica</b> de las oficinas administrativas del Vicerrectorado de la UAGRM. Resuelve un problema real: el estudiante no sabe <b>dónde</b> hacer un trámite. Guardamos en <b>PostgreSQL con PostGIS</b> las oficinas como puntos, los senderos como líneas y los edificios y zonas como polígonos, en <b>WGS 84</b>. Una <b>API en FastAPI</b> hace las consultas espaciales y un <b>mapa web en Leaflet</b> las muestra. Además se puede preguntar a una <b>guía que habla</b>, calcular la <b>ruta a pie</b>, <b>exportar todo a ArcMap</b> y usarlo <b>sin internet</b> en el celular. Les muestro."</div>
+
+<h2>2. Números que debes saber de memoria</h2>
+<table>
+<tr><th>Dato</th><th>Valor</th></tr>
+<tr><td>Sistema de referencia</td><td>WGS 84 · EPSG:4326 (grados); para metros, <code>geography</code></td></tr>
+<tr><td>Oficinas (puntos)</td><td>13</td></tr>
+<tr><td>Puntos de interés</td><td>66: 31 entradas y 35 servicios. Extintores: capa creada, sin registros todavía</td></tr>
+<tr><td>Senderos y vías (líneas)</td><td>325 tramos, 22,2 km</td></tr>
+<tr><td>Edificios / zonas (polígonos)</td><td>76 edificios · 52 zonas (campus, canchas, jardines, parqueos)</td></tr>
+<tr><td>Capas</td><td>5: oficinas, puntos, vías, edificios, zonas</td></tr>
+<tr><td>Casos de uso</td><td>9 (CU09 = guía que habla) · 3 actores: Visitante, Administrador SIG, Docente</td></tr>
+<tr><td>Precisión</td><td>Hasta 5 m con GPS en campo · hasta 15 m digitalizado · se guarda en <code>precision_m</code></td></tr>
+<tr><td>Tolerancia "qué hay dentro"</td><td>3 m en edificios · 0,5 m en zonas · 128 polígonos comparados, 0 diferencias</td></tr>
+<tr><td>Guía sin internet</td><td>IA Qwen 2.5 de 0,5 B (unos 300 MB) · oído Whisper base (unos 80 MB)</td></tr>
+</table>
+
+<h2>3. Mapa del código (dónde está cada cosa)</h2>
+<table>
+<tr><th>Archivo</th><th>Qué tiene</th><th>Líneas clave</th></tr>
+<tr><td><code>db/01_esquema.sql</code></td><td>Tablas espaciales, índices y triggers</td><td>34 y 44 polígonos · 55 línea · 85 y 98 puntos · 101-105 GIST · 108-115 área y longitud · 118-128 edificio automático</td></tr>
+<tr><td><code>api/main.py</code></td><td>API: búsqueda y consultas espaciales</td><td>90 unaccent · 121-125 más cercana (<code>&lt;-&gt;</code>) · 128-135 radio (<code>ST_DWithin</code>) · 163-176 qué hay dentro · 243-280 exportar · 307 digitalizar</td></tr>
+<tr><td><code>api/shapefile_export.py</code></td><td>Arma el Shapefile (.shp, .dbf, .shx, .prj)</td><td>todo el archivo</td></tr>
+<tr><td><code>web/app.js</code></td><td>Mapa Leaflet, capas, fichas, ruta</td><td>107-144 capas <code>L.geoJSON</code> · 195 control de capas · 371 GPS · 690 grafo · 740 Dijkstra</td></tr>
+<tr><td><code>web/guia.js</code></td><td>Guía que habla</td><td>168 IA (Ollama) · 237 búsqueda por trámite</td></tr>
+<tr><td><code>web/sinred.js</code> y <code>web/sw.js</code></td><td>Sin internet: IA y oído en el navegador; guardado de la web</td><td>todo el archivo (son cortos)</td></tr>
+</table>
+
+<h2>4. Demostración que haces tú (4 minutos)</h2>
+<table>
+<tr><th style="width:5%">#</th><th style="width:42%">Haces</th><th>Dices</th></tr>
+<tr><td>1</td><td>Portada → buscar <b>kardex</b> → Registro y Trámites</td><td>"Busco por trámite; el sistema me dice la oficina, la ventanilla y el costo."</td></tr>
+<tr><td>2</td><td>Ficha: fotos y secciones</td><td>"Datos alfanuméricos unidos al punto: horario, responsable, trámites."</td></tr>
+<tr><td>3</td><td><b>Cómo llegar</b></td><td>"Ruta a pie sobre la capa de senderos, con Dijkstra."</td></tr>
+<tr><td>4</td><td>Tocar un edificio · abrir <b>Capas</b> y <b>Leyenda</b></td><td>"Consulta espacial de contención y área. Aquí prendo y apago las capas."</td></tr>
+<tr><td>5</td><td><b>Cerca de mí</b></td><td>"Vecino más cercano con el GPS del celular."</td></tr>
+<tr><td>6</td><td>Guía: "¿dónde saco mi certificado de no deudor?"</td><td>"Ventanilla 2, 30 Bs: los datos salen de la base, la IA solo elige la oficina."</td></tr>
+<tr><td>7</td><td><b>Datos</b> → Exportar todo para ArcMap</td><td>"5 capas en Shapefile, GeoJSON y CSV."</td></tr>
+<tr><td>8</td><td>Celular en modo avión → preguntar a la guía</td><td>"Funciona sin internet: todo corre dentro del teléfono."</td></tr>
+</table>
+
+<h2 class="salto">5. Simulacro: 30 preguntas con respuesta corta</h2>
+<h3>Teoría SIG (de lo que tiene el sistema)</h3>
+<table>
+<tr><th style="width:38%">Pregunta</th><th>Respuesta</th></tr>
+<tr><td>¿Qué es un SIG?</td><td>Un sistema que guarda, analiza y muestra datos con ubicación. El nuestro responde "dónde hago este trámite".</td></tr>
+<tr><td>¿Qué elementos geográficos tiene?</td><td>Puntos (oficinas, entradas, servicios), líneas (senderos) y polígonos (edificios, zonas). Muestro <code>01_esquema.sql</code> 34, 44, 55, 85, 98.</td></tr>
+<tr><td>¿Qué componentes de un SIG tiene?</td><td>Hardware (computadora, celular, GPS), software (PostGIS, FastAPI, Leaflet, ArcMap), datos, personas (3 actores) y métodos (levantamiento, digitalización, consultas).</td></tr>
+<tr><td>¿Vector o ráster?</td><td>Nuestras capas son vector. El mapa de fondo y el satélite son ráster (teselas).</td></tr>
+<tr><td>¿Qué sistema de referencia y por qué?</td><td>WGS 84, EPSG:4326: es el del GPS y el de la web. Para medir en metros paso a <code>geography</code>, que calcula sobre el elipsoide.</td></tr>
+<tr><td>¿Qué es un índice espacial?</td><td>GIST agrupa geometrías por su rectángulo envolvente; así "el más cercano" no recorre todas las filas.</td></tr>
+<tr><td>¿Qué es la topología en su sistema?</td><td>Relaciones entre geometrías: un trigger asigna a cada oficina el edificio que la contiene o el más cercano a menos de 5 m.</td></tr>
+<tr><td>¿Qué funciones del SIG cumple?</td><td>Entrada (GPS y digitalización), almacenamiento (PostGIS), análisis (consultas y ruta) y salida (mapa, fichas, exportación).</td></tr>
+</table>
+<h3>Base de datos y consultas</h3>
+<table>
+<tr><th style="width:38%">Pregunta</th><th>Respuesta</th></tr>
+<tr><td>¿Cómo encuentran la oficina más cercana?</td><td><code>ORDER BY geom &lt;-&gt; punto</code>, usa el índice GIST (<code>main.py</code> 125).</td></tr>
+<tr><td>¿Cómo buscan lo que hay en un radio?</td><td><code>ST_DWithin</code> en metros con <code>geography</code> (<code>main.py</code> 132).</td></tr>
+<tr><td>¿Por qué ST_DWithin y no ST_Contains?</td><td>El GPS deja las oficinas en la puerta, apenas fuera del polígono. Con 3 m de tolerancia aparecen en su edificio.</td></tr>
+<tr><td>¿Cómo calculan áreas y longitudes?</td><td>Triggers con <code>ST_Area</code> y <code>ST_Length</code> sobre <code>geography</code>; se guardan al insertar (<code>01_esquema.sql</code> 108-115).</td></tr>
+<tr><td>¿Cómo buscan sin importar tildes?</td><td>Con la extensión <code>unaccent</code> (<code>main.py</code> 90).</td></tr>
+<tr><td>¿Cómo se agrega un punto nuevo?</td><td>El administrador lo digitaliza en el mapa con su clave; <code>POST /api/puntos</code> (<code>main.py</code> 307).</td></tr>
+</table>
+<h3>Datos y levantamiento</h3>
+<table>
+<tr><th style="width:38%">Pregunta</th><th>Respuesta</th></tr>
+<tr><td>¿De dónde sacaron los datos?</td><td>OpenStreetMap (edificios, senderos), web oficial de la UAGRM (oficinas y responsables), imagen satelital y levantamiento GPS en Registro y Trámites.</td></tr>
+<tr><td>¿Qué precisión tienen?</td><td>Hasta 5 m con GPS y hasta 15 m lo digitalizado. Alcanza para saber el edificio. Cada punto guarda su error.</td></tr>
+<tr><td>¿Cómo validaron los datos?</td><td>Fuimos a campo, con fotos y GPS; cada oficina indica si fue verificada en campo o por el grupo.</td></tr>
+<tr><td>¿Por qué no hay extintores?</td><td>La capa está creada y lista, pero aún no hicimos ese levantamiento. Es trabajo futuro.</td></tr>
+</table>
+<h3>Web, ruta y exportación</h3>
+<table>
+<tr><th style="width:38%">Pregunta</th><th>Respuesta</th></tr>
+<tr><td>¿Cómo calcula la ruta?</td><td>Los senderos se vuelven un grafo (nodos = vértices, aristas = tramos con su largo) y aplico Dijkstra (<code>app.js</code> 690 y 740). Fuera del campus, OSRM.</td></tr>
+<tr><td>¿Qué es GeoJSON?</td><td>Formato de texto para geometrías en la web; la API lo envía y Leaflet lo dibuja.</td></tr>
+<tr><td>¿Qué es un Shapefile?</td><td>El formato de ArcMap: .shp geometría, .dbf atributos, .shx índice, .prj sistema de referencia.</td></tr>
+<tr><td>¿Por qué hay dos versiones?</td><td>Con servidor (Docker + PostGIS, permite editar) y la pública en GitHub Pages (solo consulta; el navegador repite las consultas).</td></tr>
+<tr><td>¿Funciona en el celular?</td><td>Sí, es adaptable y se instala como app desde el navegador.</td></tr>
+</table>
+<h3>Guía que habla e IA</h3>
+<table>
+<tr><th style="width:38%">Pregunta</th><th>Respuesta</th></tr>
+<tr><td>¿Cómo funciona la guía?</td><td>Primero busca el trámite exacto en la base. Si la pregunta es libre, una IA local solo elige la oficina; los datos siempre salen de la base.</td></tr>
+<tr><td>¿La IA puede inventar datos?</td><td>No, porque no escribe la respuesta: solo devuelve el número de oficina, y el texto se arma con la base.</td></tr>
+<tr><td>¿Cómo funciona sin internet?</td><td>Con wifi se descarga una vez la web, la IA (Qwen, 300 MB) y el oído (Whisper, 80 MB). Después corre en el teléfono en modo avión.</td></tr>
+<tr><td>¿Y la privacidad de la voz?</td><td>El audio no sale del teléfono: Whisper lo pasa a texto dentro del navegador.</td></tr>
+<tr><td>¿Qué IA usan con servidor?</td><td>Ollama en la computadora; si no está, la del navegador; si no, la búsqueda normal.</td></tr>
+</table>
+<h3>Preguntas difíciles</h3>
+<table>
+<tr><th style="width:38%">Pregunta</th><th>Respuesta</th></tr>
+<tr><td>¿Qué limitaciones tiene?</td><td>Precisión de 5 a 15 m, no hay planos por piso, extintores sin levantar y la IA chica a veces no entiende frases raras (entonces usa la búsqueda normal).</td></tr>
+<tr><td>¿Qué harían después?</td><td>Levantar extintores, planos por piso, y ubicar al visitante con una foto de la fachada.</td></tr>
+<tr><td>¿Por qué no usaron ArcGIS Online?</td><td>Es de pago; con software libre (PostGIS, Leaflet) es gratis y se exporta igual a ArcMap.</td></tr>
+</table>
+
+<h2>6. Si algo falla en vivo</h2>
+<table>
+<tr><th>Falla</th><th>Qué haces</th></tr>
+<tr><td>Docker no arranca</td><td>Usas la web pública: https://gris999.github.io/sig-vicerrectorado/ (misma información, solo consulta).</td></tr>
+<tr><td>No hay internet en el aula</td><td>Abres la web desde el celular ya preparado; funciona en modo avión.</td></tr>
+<tr><td>Ollama apagado</td><td>La guía igual responde con la búsqueda por trámite.</td></tr>
+<tr><td>El micrófono no entiende</td><td>Escribes la pregunta en el chat de la guía.</td></tr>
+<tr><td>El GPS no da ubicación</td><td>"En interiores el GPS falla; uso el centro del campus" y sigues.</td></tr>
+</table>
+
+<h2>7. Plan de estudio</h2>
+<ul class="chk">
+<li>Día 1: leer este documento y la guía de defensa; repetir en voz alta el discurso de inicio.</li>
+<li>Día 1: abrir cada archivo en la línea del punto 3 y explicarlo en una frase.</li>
+<li>Día 2: hacer la demostración completa 3 veces con cronómetro (menos de 4 minutos).</li>
+<li>Día 2: alguien te lee el simulacro en desorden; respondes sin mirar.</li>
+<li>Noche antes: celular cargado, guía preparada sin internet (botón de la nube), Docker probado.</li>
+</ul>
+<div class="caja"><b>Recuerda:</b> frases cortas, mostrar en la página y luego en el código. Si no sabes algo, di dónde está y ábrelo; no inventes.</div>
+<p class="pie">Grupo 4 · INF442-SA · preparación personal para la defensa</p>
+</body></html>
