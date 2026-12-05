@@ -1297,4 +1297,93 @@ Sparx Systems — Enterprise Architect (diagramas UML). \textcolor[HTML]{1155CC}
 
 \begin{figure}[H]\centering\includegraphics[width=0.43\linewidth,height=0.8\textheight,keepaspectratio]{img/48.jpg}\caption*{\small\itshape Figura 26. Ficha de Registro y Trámites en Chrome para Android}\end{figure}
 
+\clearpage
+
+\Needspace{7\baselineskip}
+\section*{Anexo C. Entrenamiento de la IA local de la guía que habla}
+\addcontentsline{toc}{section}{Anexo C. Entrenamiento de la IA local de la guía que habla}
+
+La guía que habla (CU09) usa un modelo de lenguaje que corre en la misma computadora, sin internet y sin enviar datos a terceros. No se reentrenó el modelo (no hubo ajuste fino de pesos): se lo preparó con instrucciones, con los datos reales de la base y con reglas de validación, y se lo probó con un conjunto de preguntas reales de estudiantes.
+
+
+\Needspace{7\baselineskip}
+\subsection*{C.1. Modelo y herramientas}
+\addcontentsline{toc}{subsection}{C.1. Modelo y herramientas}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.288\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.712\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
+\rowcolor[HTML]{E8E8E8} \textbf{Elemento} & \textbf{Valor} \\ \hline\endhead
+\textbf{\mbox{Motor}} & Ollama (servidor local, puerto 11434) \\ \hline
+\textbf{\mbox{Modelo}} & Qwen3 4B Instruct 2507, cuantizado a 4 bits (q4\_\allowbreak{}K\_\allowbreak{}M), unos 2,\allowbreak{}5 GB \\ \hline
+\textbf{\mbox{Temperatura}} & 0 (siempre la misma respuesta para la misma pregunta) \\ \hline
+\textbf{Formato de salida} & JSON obligatorio: \{"id", "ruta", "frase"\} \\ \hline
+\textbf{Dónde se llama} & API: POST /\allowbreak{}api/\allowbreak{}preguntar (api/\allowbreak{}main.py); web pública: web/\allowbreak{}guia.js, función pedirIA \\ \hline
+\textbf{\mbox{Voz}} & Síntesis del navegador: Paulina mejorada en macOS y Paulina en los demás equipos \\ \hline
+\end{longtable}
+
+\Needspace{7\baselineskip}
+\subsection*{C.2. Cómo se le enseña (instrucciones y contexto)}
+\addcontentsline{toc}{subsection}{C.2. Cómo se le enseña (instrucciones y contexto)}
+
+En cada pregunta se arma un mensaje con: (1) su papel, «Eres la guía de las oficinas del Vicerrectorado de la UAGRM»; (2) la lista completa de oficinas leída de PostgreSQL, con su número, función y trámites con costo; (3) la pregunta del visitante; y (4) las reglas de respuesta.
+
+
+\begin{Verbatim}[fontsize=\scriptsize,frame=single,breaklines=true,breakanywhere=true]
+Eres la guía de las oficinas del Vicerrectorado de la UAGRM. Según la pregunta,
+elige la oficina correcta de esta lista.
+3: Registro y Trámites — Registro universitario ... Trámites: Certificado de no deudor (Bs 30); ...
+11: Orientación Vocacional — ... Trámites: Test vocacional ...
+...
+Pregunta: ¿dónde saco mi certificado de no deudor?
+Si no estás segura, usa id null. No adivines. Responde solo JSON:
+{"id": número o null, "ruta": true si pide cómo llegar, "frase": una frase muy corta}
+\end{Verbatim}
+
+Así el modelo «aprende» el dominio en cada consulta: cuando se agrega o corrige un trámite en la base de datos, la guía lo sabe al instante, sin volver a entrenar nada.
+
+
+\Needspace{7\baselineskip}
+\subsection*{C.3. Reglas para que no invente}
+\addcontentsline{toc}{subsection}{C.3. Reglas para que no invente}
+
+\begin{itemize}
+  \item \textbf{Primero la base de datos: }si la pregunta coincide con un trámite (búsqueda por palabras, donde las palabras raras pesan más), la respuesta sale directo de la base, con ventanilla y costo. La IA solo se usa para preguntas libres.
+  \item \textbf{La IA solo elige: }devuelve el número de la oficina; el nombre, la ubicación, la ventanilla y el costo siempre salen de la base.
+  \item \textbf{Validación: }si la oficina elegida no comparte ninguna palabra con la pregunta, se descarta y la guía dice «No estoy segura de dónde es».
+  \item \textbf{Caseta de Informaciones: }solo para trámites de Registro y Trámites; las demás oficinas van directo.
+  \item \textbf{Sin IA: }si Ollama está apagado, la guía sigue funcionando con la búsqueda normal.
+\end{itemize}
+
+\Needspace{7\baselineskip}
+\subsection*{C.4. Pruebas (conjunto de preguntas)}
+\addcontentsline{toc}{subsection}{C.4. Pruebas (conjunto de preguntas)}
+
+Se probaron preguntas reales, escritas como las dice un estudiante, en la computadora y en el celular. Resultado final: todas respondidas correctamente.
+
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.399\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.601\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
+\rowcolor[HTML]{E8E8E8} \textbf{Pregunta} & \textbf{Respuesta de la guía} \\ \hline\endhead
+\textbf{¿Dónde saco mi certificado de no deudor?} & Registro y Trámites, ventanilla 2. Cuesta 30 bolivianos. \\ \hline
+\textbf{Dónde saco mi kardex} & Histórico académico o kardex: Registro y Trámites, 40 bolivianos; primero la Caseta de Informaciones. \\ \hline
+\textbf{Certificado de notas} & Registro y Trámites, 17 bolivianos por período. \\ \hline
+\textbf{Dónde tramito mi título} & Títulos; primero la Caseta de Informaciones. \\ \hline
+\textbf{Quiero inscribirme a la universidad} & Admisión Estudiantil (proceso de admisión). \\ \hline
+\textbf{Beca comedor} & Dirección Universitaria de Bienestar Social. \\ \hline
+\textbf{Test vocacional} & Orientación Vocacional. \\ \hline
+\textbf{Oficinas del Vicerrectorado} & Aquí está Vicerrectorado. \\ \hline
+\textbf{Dónde pago mi matrícula} & No estoy segura de dónde es (no está en la base: no inventa). \\ \hline
+\textbf{Hola / gracias} & Saludo, sin buscar oficina. \\ \hline
+\textbf{Sí (a «¿Te marco la ruta?»)} & Dibuja la ruta a pie por los senderos hasta la caseta o la oficina. \\ \hline
+\end{longtable}
+
+\Needspace{7\baselineskip}
+\subsection*{C.5. Errores corregidos durante las pruebas}
+\addcontentsline{toc}{subsection}{C.5. Errores corregidos durante las pruebas}
+
+\begin{itemize}
+  \item \textbf{Oficina equivocada: }«certificado de no deudor» enviaba a Escalafón Docente; se corrigió buscando primero el trámite exacto en la base.
+  \item \textbf{Respuestas repetidas: }«Registro y Trámites queda en el Departamento de Registros y Trámites»; ahora dice «Aquí está…» cuando el lugar repite el nombre.
+  \item \textbf{Costos: }«Bs 30» se leía mal; ahora dice «30 bolivianos».
+  \item \textbf{Palabras vacías: }«pago», «saco» o «universidad» ya no deciden la oficina.
+\end{itemize}
+
 \end{document}

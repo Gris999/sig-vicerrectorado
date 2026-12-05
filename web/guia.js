@@ -21,10 +21,11 @@ function texto() {
   if (!abierta) return 'Hola. Pregúntame por un trámite y te digo dónde es.';
   // Si el lugar se llama casi igual que la oficina, no se repite: «Aquí está…» en vez de «X queda en X»
 
-  const n = palabras(p.nombre), ed = palabras(p.edificio), comunes = [...n].filter(w => ed.has(w)).length;
-  const igual = !p.edificio || comunes >= Math.max(1, Math.ceil(n.size * .6));
-  const piso = p.piso ? `, ${p.piso.toLowerCase()}` : '';
-  const lugar = igual ? `Aquí está ${p.nombre}${piso}.` : `${p.nombre} queda en ${p.edificio.replace(/ · /g, ', ')}${piso}.`;
+  const raiz = w => w.replace(/(es|s)$/, ''), n = [...palabras(p.nombre)].map(raiz), ed = new Set([...palabras(p.edificio)].map(raiz));
+  const igual = !p.edificio || n.some(w => ed.has(w));
+  const sitio = (p.edificio || '').split(' · ')[0];
+  const piso = p.piso ? `, ${p.piso.toLowerCase().replace(/ · /g, ', ')}` : '';
+  const lugar = igual ? `Aquí está ${p.nombre}${piso}.` : `Aquí está ${p.nombre}, en ${sitio}${piso}.`;
   return `${lugar} ${consejo(p)}${preguntaRuta(p)}`;
 }
 
@@ -173,8 +174,8 @@ async function pedirIA(t) {
 // ---------------------------------------------------------------- búsqueda por trámite (sin IA, exacta)
 // Compara las palabras de la pregunta con cada trámite de cada oficina. Las palabras raras pesan más
 // («deudor» está en un solo trámite; «certificado» en muchos), así «no deudor» no se confunde con escalafón.
-const VACIAS = new Set('donde queda esta quiero quisiera necesito puedo sacar hacer tramitar pedir obtener como llego llegar para tramite oficina favor hola tengo saber cual cuales quien hago sale cuesta precio esto este algo sobre'.split(' '));
-const fichas = s => [...palabras(s)].filter(w => !VACIAS.has(w)).map(w => w.replace(/(es|s)$/, ''));
+const VACIAS = new Set('donde queda esta quiero quisiera necesito puedo sacar hacer tramitar pedir obtener como llego llegar para tramite oficina favor hola tengo saber cual cuales quien hago sale cuesta precio esto este algo sobre pago pagar pagan saco tramito universidad universitario universitaria'.split(' '));
+const fichas = s => [...palabras(s)].filter(w => !VACIAS.has(w)).map(w => w.replace(/^inscrib\w*/, 'inscripcion').replace(/(es|s)$/, ''));
 async function oficinasIA() { return LISTA_IA ||= (await api('/api/oficinas')).features.map(f => f.properties); }
 async function porTramite(t) {
   const q = fichas(t); if (!q.length) return null;
@@ -184,7 +185,7 @@ async function porTramite(t) {
   let mejor = null, empate = false;
   for (const i of items) {
     const hit = q.filter(w => i.w.has(w)); if (!hit.length) continue;
-    const s = hit.reduce((a, w) => a + 1 / df(w), 0) + hit.length / (i.w.size + 1) * .2;   // palabra rara = más peso
+    const s = hit.reduce((a, w) => a + 1 / df(w), 0) + hit.length / (i.w.size + 1) * .2 + (/\(Bs/.test(i.x) ? .06 : 0);   // palabra rara = más peso; el trámite con costo es el principal
     if (!mejor || s > mejor.s + .01) { empate = mejor && mejor.o.id !== i.o.id && s - mejor.s < .15; mejor = { ...i, s, hit }; }
     else if (Math.abs(s - mejor.s) <= .01 && i.o.id !== mejor.o.id) empate = true;
   }
@@ -198,7 +199,7 @@ function ventanillaDe(o, tramite) {
   return f?.match(/ventanillas? \d+(?:\s*(?:y|a|,)\s*\d+)*/i)?.[0];
 }
 async function responderTramite(m, quiereRuta) {
-  const o = m.o, tram = m.x.replace(/\s*\(Bs [^)]*\)$/, ''), bs = m.x.match(/\(Bs ([^)]*)\)/)?.[1];
+  const o = m.o, tram = m.x.replace(/\s*\(Bs [^)]*\)$/, '').replace(/\s*\([^)]*\)/g, '').replace(/ \/ /g, ' o ').trim(), bs = m.x.match(/\(Bs ([^)]*)\)/)?.[1];
   if (!document.getElementById('landing').hidden) entrarAlMapa();
   await verOficina(o.id); globo('');
   if (quiereRuta) return rutaA(window.OFICINA_ACTUAL);
@@ -207,7 +208,7 @@ async function responderTramite(m, quiereRuta) {
   const v = ventanillaDe(o, tram);
   const donde = v ? `en ${o.nombre}, ${v}` : `en ${o.nombre}`;
   const pre = v ? '' : consejo(o);   // con ventanilla exacta no hace falta la caseta
-  return hablar(`${tram.charAt(0).toUpperCase() + tram.slice(1)} se saca ${donde}${bs ? `. Cuesta ${bs.replace(/^(\d+(?: o \d+)?)\s*/, '$1 bolivianos ').replace(/;/g, ',').trim()}` : ''}. ${pre}${pideCaseta(o) && !v ? '¿Te marco la ruta a la caseta?' : '¿Te marco la ruta?'}`);
+  return hablar(`${tram.charAt(0).toUpperCase() + tram.slice(1)}: ${donde.replace(/^en /, 've a ')}${bs ? `. Cuesta ${bs.replace(/^(\d+(?: o \d+)?)\s*/, '$1 bolivianos ').replace(/;/g, ',').trim()}` : ''}. ${pre}${pideCaseta(o) && !v ? '¿Te marco la ruta a la caseta?' : '¿Te marco la ruta?'}`);
 }
 
 async function preguntar(t) {
@@ -215,6 +216,9 @@ async function preguntar(t) {
   const p = window.OFICINA_ACTUAL;
   if (p && /^\s*(s[ií]|dale|ok|claro|por favor|m[aá]rcala|bueno)(?=[\s,.!]|$)/i.test(t)) {   // responde al «¿Te marco la ruta?»
     return rutaA(p);
+  }
+  if (/^\s*(hola|buen[oa]s?( d[ií]as| tardes| noches)?|qu[eé] tal|gracias)[\s!.,]*$/i.test(t)) {   // saludo o gracias: no es una consulta
+    globo(''); return hablar(/gracias/i.test(t) ? 'De nada. Si necesitas otro trámite, pregúntame.' : 'Hola. Pregúntame por un trámite, por ejemplo kardex, título o becas.');
   }
   const quiereRuta0 = /llego|llegar|ruta|c[oó]mo voy|ir a|llevar/i.test(t);
   // 1) Coincidencia clara con un trámite o una oficina: respuesta exacta, sin IA
@@ -237,7 +241,7 @@ async function preguntar(t) {
         if (ia.ruta) return rutaA(o);
         const nq = palabras(t), no = [...palabras(o.nombre)];
         if (no.filter(w => nq.has(w)).length >= Math.min(2, Math.max(1, Math.ceil(no.length * .6)))) return hablar(texto());   // ya nombró la oficina: no repetirla
-        return hablar(`Ve a ${o.nombre}. ${ia.frase ? ia.frase.replace(/\.?$/, '. ') : ''}${consejo(o)}${preguntaRuta(o)}`);
+        return hablar(`Ve a ${o.nombre}. ${ia.frase && !/^(yo|tramito|atiendo|soy)\b/i.test(ia.frase) ? ia.frase.replace(/\.?$/, '. ') : ''}${consejo(o)}${preguntaRuta(o)}`);
       }
     }
   } catch (_) {}
