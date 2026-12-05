@@ -1595,3 +1595,7 @@ details.pleg.aviso>summary{color:var(--oro)}
 .seccion-f>details.tec>summary{padding:14px 0;min-height:44px;display:flex;align-items:center}
 details.pleg.aviso>summary{color:#a16207}
 .oscuro details.pleg.aviso>summary{color:#fbbf24}
+/* globo de la guía: encima de la cabeza, ancho y sin tapar la cara */
+.guia-globo{top:auto!important;bottom:calc(100% - 6px);left:auto!important;right:0;transform:none!important;width:270px;max-width:calc(100vw - 24px)!important;
+  max-height:40vh;overflow:auto;text-align:left;line-height:1.4;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+@media (max-width:600px){.guia-globo{left:8px!important;right:auto;width:min(270px,calc(100vw - 24px));bottom:calc(100% - 4px);font-size:13.5px}}
