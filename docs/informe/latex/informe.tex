@@ -235,34 +235,35 @@ A continuación se describen las funciones esenciales que el sistema debe cumpli
 
 
 \begin{itemize}
-  \item \textbf{RF-08: }El sistema debe generar una ruta a pie hasta la oficina mediante la aplicación de mapas del dispositivo.
+  \item \textbf{RF-08: }El sistema debe calcular y dibujar la ruta a pie más corta hasta la oficina sobre la red de senderos del campus (Dijkstra) y por las calles cuando el visitante está fuera del campus.
   \item \textbf{RF-09: }El sistema debe permitir compartir el enlace directo a una oficina.
+  \item \textbf{RF-10: }El sistema debe ofrecer una guía que habla, a la que se le pregunta por voz o por escrito por un trámite, y que abre la oficina, indica la ventanilla y el costo cuando se conocen y traza la ruta.
 \end{itemize}
 
 \textbf{Capas vectoriales del enunciado}
 
 
 \begin{itemize}
-  \item \textbf{RF-10: }Puntos: oficinas, entradas, extintores y servicios.
-  \item \textbf{RF-11: }Líneas: senderos y vías internas, con su longitud.
-  \item \textbf{RF-12: }Polígonos: edificios, canchas y jardines, con su superficie.
-  \item \textbf{RF-13: }Leyenda, escala, norte y sistema de referencia visibles en el mapa.
+  \item \textbf{RF-11: }Puntos: oficinas, entradas, extintores y servicios.
+  \item \textbf{RF-12: }Líneas: senderos y vías internas, con su longitud.
+  \item \textbf{RF-13: }Polígonos: edificios, canchas y jardines, con su superficie.
+  \item \textbf{RF-14: }Leyenda, escala, norte y sistema de referencia visibles en el mapa.
 \end{itemize}
 
 \textbf{Gestión de datos espaciales}
 
 
 \begin{itemize}
-  \item \textbf{RF-14: }El equipo debe poder digitalizar oficinas, entradas, extintores y servicios sobre el mapa.
-  \item \textbf{RF-15: }El equipo debe poder editar los atributos y mover la ubicación de una oficina.
+  \item \textbf{RF-15: }El equipo debe poder digitalizar oficinas, entradas, extintores y servicios sobre el mapa.
+  \item \textbf{RF-16: }El equipo debe poder editar los atributos y mover la ubicación de una oficina.
 \end{itemize}
 
 \textbf{Reportes y exportación}
 
 
 \begin{itemize}
-  \item \textbf{RF-16: }El sistema debe mostrar la tabla de infraestructura con cantidades, superficies y longitudes por capa.
-  \item \textbf{RF-17: }El sistema debe exportar cada capa en CSV, GeoJSON y Shapefile, y permitir imprimir el plano digital con leyenda.
+  \item \textbf{RF-17: }El sistema debe mostrar la tabla de infraestructura con cantidades, superficies y longitudes por capa.
+  \item \textbf{RF-18: }El sistema debe exportar cada capa en CSV, GeoJSON y Shapefile, y permitir imprimir el plano digital con leyenda.
 \end{itemize}
 
 \Needspace{7\baselineskip}
@@ -274,7 +275,7 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 
 \begin{itemize}
   \item \textbf{RNF-01 Precisión: }todas las geometrías en WGS 84 (EPSG:4326); error de posición menor o igual a 5 m, suficiente para identificar el edificio correcto.
-  \item \textbf{RNF-02 Rendimiento: }carga inicial menor a 3 segundos (la versión pública pesa menos de 1 MB) y respuesta de las consultas espaciales menor a 1 segundo.
+  \item \textbf{RNF-02 Rendimiento: }carga inicial menor a 3 segundos (la versión pública pesa menos de 1 MB; la guía 3D se descarga solo cuando se abre) y respuesta de las consultas espaciales menor a 1 segundo.
   \item \textbf{RNF-03 Compatibilidad: }la aplicación debe funcionar en navegadores modernos de computadora y en celulares Android e iOS, con diseño adaptable (responsive).
   \item \textbf{RNF-04 Disponibilidad: }la versión pública se sirve desde la red de distribución de GitHub Pages, sin servidor propio.
   \item \textbf{RNF-05 Interoperabilidad: }intercambio en GeoJSON (RFC 7946) y Shapefile para integrarse con las demás capas del plano universitario y con ArcMap o QGIS.
@@ -315,7 +316,9 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 
 \begin{itemize}
   \item OpenStreetMap: provee las teselas del mapa base y la cartografía de los módulos del campus.
-  \item Google Maps: calcula la ruta peatonal hasta la oficina.
+  \item OSRM (servicio de rutas de OpenStreetMap): calcula el tramo a pie por las calles cuando el visitante está fuera del campus.
+  \item Google Maps: alternativa para abrir la ruta en la aplicación de mapas del dispositivo.
+  \item Ollama (opcional, local): modelo de lenguaje que interpreta preguntas libres para la guía; solo elige la oficina y los datos salen de la base.
 \end{itemize}
 
 \Needspace{7\baselineskip}
@@ -416,18 +419,21 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 \multicolumn{2}{|c|}{\includegraphics[width=0.75\linewidth,height=0.35\textheight,keepaspectratio]{img/03.png}} \\ \hline
 \textbf{Nombre} & CU03: Obtener ruta a pie (Cómo llegar) \\ \hline
 \textbf{Propósito} & Guiar al visitante caminando desde su posición actual hasta la oficina. \\ \hline
-\textbf{Descripción} & Genera un enlace de navegación peatonal con las coordenadas WGS 84 de la oficina y lo abre en la aplicación de mapas del dispositivo. \\ \hline
+\textbf{Descripción} & Calcula y dibuja en el propio mapa la ruta a pie más corta (algoritmo de Dijkstra sobre la red de senderos y vías internas) y muestra el tiempo y la distancia. \\ \hline
 \textbf{Actor} & Visitante \\ \hline
 \textbf{PreCondición} & La ficha de la oficina está abierta. \\ \hline
 \textbf{Flujo} & \begin{minipage}[t]{\linewidth}\raggedright\begin{enumerate}[nosep,leftmargin=*,topsep=0pt]
-\item El visitante pulsa el botón "Cómo llegar".
-\item El sistema construye la URL de navegación con la latitud y longitud de la oficina y el modo de viaje "a pie".
-\item El dispositivo abre Google Maps con la ruta trazada desde la ubicación actual del visitante.
+\item El visitante pulsa el botón "Cómo llegar" o se lo pide a la guía que habla.
+\item El sistema obtiene la ubicación GPS del visitante.
+\item El sistema arma un grafo con la capa de senderos y vías internas y busca el camino más corto hasta la oficina con el algoritmo de Dijkstra.
+\item Si el visitante está fuera del campus, el tramo por las calles de la ciudad se calcula con el servicio de rutas de OpenStreetMap (OSRM) hasta la entrada más cercana.
+\item El mapa dibuja la ruta y una tarjeta con los minutos y la distancia a pie; el botón "Google Maps" abre la misma ruta en esa aplicación como alternativa.
 \item Opcionalmente, el visitante pulsa "Compartir" para enviar el enlace directo a la oficina (?oficina=ID) por WhatsApp u otra aplicación.
 \end{enumerate}\end{minipage} \\ \hline
 \textbf{PostCondición} & El visitante cuenta con una ruta peatonal hasta la oficina. \\ \hline
 \textbf{Excepciones} & \begin{minipage}[t]{\linewidth}\raggedright\begin{itemize}[nosep,leftmargin=*,topsep=0pt]
-\item El dispositivo no concede permiso de ubicación → la aplicación de mapas pide indicar el punto de partida manualmente.
+\item El dispositivo no concede permiso de ubicación → se pide activar la ubicación para ver la ruta.
+\item Sin conexión al servicio de calles → la ruta fuera del campus se muestra aproximada y se indica en la tarjeta.
 \end{itemize}\end{minipage} \\ \hline
 \end{longtable}
 
@@ -917,6 +923,7 @@ CREATE TABLE punto (                         -- entradas, extintores y servicios
   descripcion TEXT,
   edificio_id INT REFERENCES edificio(id),
   fuente      TEXT NOT NULL,
+  foto        TEXT,                          -- ruta(s) de foto, separadas por ';'
   fecha       DATE NOT NULL DEFAULT CURRENT_DATE,
   geom        geometry(Point, 4326) NOT NULL
 );
@@ -1011,6 +1018,7 @@ services:
       DATABASE_URL: postgresql://sig:sig@db:5432/sig
       ADMIN_TOKEN: ${ADMIN_TOKEN:?Define ADMIN_TOKEN en .env (ver .env.example)}
     ports: ["8042:8000"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
     depends_on:
       db: { condition: service_healthy }
 volumes:
@@ -1159,7 +1167,7 @@ En cuanto a los objetivos específicos:
 \begin{itemize}
   \item Se creó una base de datos geoespacial en PostgreSQL + PostGIS con 13 oficinas (12 unidades del Vicerrectorado), 76 edificios (2 digitalizados por el grupo sobre imagen satelital), 52 zonas (campus, canchas, jardines y parqueos), 325 tramos de senderos y vías internas (22,2 km) y 62 puntos de interés, todo en WGS 84, cumpliendo el primer objetivo específico.
   \item Se recopiló y georreferenció la información de las doce unidades combinando el árbol oficial de la UAGRM, OpenStreetMap, fichas de mapas y un levantamiento de campo con GPS en el Departamento de Registro y Trámites, que aportó la ubicación real, su jefatura, el correo institucional, las doce ventanillas, la salida de emergencia y la lista de trámites y certificados con sus costos, cumpliendo el segundo objetivo específico.
-  \item Se desarrolló la aplicación web ¿Dónde queda?, con portada, búsqueda por trámite, fichas, ruta a pie e interfaz adaptable, probada en computadora, iPhone y Android y publicada en GitHub Pages, cumpliendo el tercer objetivo específico.
+  \item Se desarrolló la aplicación web ¿Dónde queda?, con portada, búsqueda por trámite, fichas, ruta a pie calculada sobre la red de senderos (Dijkstra), una guía 3D que habla e interfaz adaptable, probada en computadora, iPhone y Android y publicada en GitHub Pages, cumpliendo el tercer objetivo específico.
   \item Se implementaron las consultas espaciales de vecino más cercano, proximidad, contención y cálculo de superficies y longitudes, junto con la exportación en GeoJSON y Shapefile compatible con ArcMap y QGIS, cumpliendo el cuarto objetivo específico.
 \end{itemize}
 

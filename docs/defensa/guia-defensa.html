@@ -53,7 +53,7 @@ td{border-bottom:1px solid #e3dcda;padding:1.6mm 2mm;vertical-align:top}
 <li>Ollama encendido si se mostrará la guía con IA</li>
 <li>VS Code abierto con: <code>db/01_esquema.sql</code>, <code>api/main.py</code>, <code>web/app.js</code>, <code>web/guia.js</code></li>
 <li>Ubicación permitida en el navegador (para "Cómo llegar" y "Cerca de mí")</li>
-<li>El PDF del informe abierto (el ingeniero lo revisa mientras presentamos)</li>
+<li>El PDF del informe abierto (<code>docs/informe/latex/informe.pdf</code>) (el ingeniero lo revisa mientras presentamos)</li>
 </ul>
 
 <h2>3. Demostración (2 minutos, en este orden)</h2>
@@ -86,7 +86,7 @@ td{border-bottom:1px solid #e3dcda;padding:1.6mm 2mm;vertical-align:top}
 <tr><td><b>Hardware</b></td><td>La computadora que corre la base de datos y la API; el celular del visitante y su GPS</td><td>GPS: <code>web/app.js</code> línea 356</td></tr>
 <tr><td><b>Software</b></td><td>PostgreSQL + PostGIS, Python con FastAPI, Leaflet; ArcMap o QGIS para el Shapefile</td><td><code>docker-compose.yml</code>, <code>api/requirements.txt</code></td></tr>
 <tr><td><b>Datos</b></td><td>Espaciales (puntos, líneas, polígonos) y alfanuméricos (horario, responsable, trámites, costos)</td><td>Carpeta <code>db/</code> y la ficha de cada oficina</td></tr>
-<tr><td><b>Personas</b></td><td>Visitante, Administrador SIG (el grupo) y Docente</td><td>Casos de uso, informe pág. 10</td></tr>
+<tr><td><b>Personas</b></td><td>Visitante, Administrador SIG (el grupo) y Docente</td><td>Informe, sección 2.3 (Actores)</td></tr>
 <tr><td><b>Métodos</b></td><td>Levantamiento con GPS, digitalización, consultas espaciales, ruta más corta, exportación</td><td><code>data/campo/</code>, <code>api/main.py</code></td></tr>
 </table>
 
