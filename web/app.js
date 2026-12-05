@@ -464,8 +464,8 @@ async function cargarTabla() {
   $('resumen').innerHTML = `
     <table><tr><th>Tipo</th><th>Capa</th><th>Cant.</th><th>Total</th></tr>${inf.resumen.map(r =>
       `<tr${CAPA_DE[r.capa] && r.cantidad ? ` class="fila-clic" data-accion="capa:${CAPA_DE[r.capa]}" title="Ver en el mapa"` : ''}><td>${r.geometria}</td><td>${esc(r.capa)}</td><td class="num">${r.cantidad}</td><td class="num">${r.total == null ? '—' : Math.round(r.total).toLocaleString('es-BO') + ' ' + r.unidad}</td></tr>`).join('')}</table>`;
-  $('tabla-oficinas').innerHTML = `<table><tr><th>Oficina</th><th>Edificio</th><th>Depende de</th><th>Código</th><th>Lat, Lon</th></tr>${of.features.map(({ properties: p }) =>
-    `<tr data-oficina="${p.id}" class="fila-clic"><td>${esc(p.nombre)}</td><td>${esc(p.edificio || '—')}</td><td>${esc(p.dependencia)}</td><td>${p.codigo}</td><td class="num">${p.lat}, ${p.lon}</td></tr>`).join('')}</table>`;
+  $('tabla-oficinas').innerHTML = `<table><tr><th>Oficina</th><th>Edificio</th><th>Superficie del edificio</th><th>Depende de</th><th>Código</th><th>Lat, Lon</th></tr>${of.features.map(({ properties: p }) =>
+    `<tr data-oficina="${p.id}" class="fila-clic"><td>${esc(p.nombre)}</td><td>${esc(p.edificio || '—')}</td><td class="num">${p.edificio_area_m2 ? m2(p.edificio_area_m2) : '—'}</td><td>${esc(p.dependencia)}</td><td>${p.codigo}</td><td class="num">${p.lat}, ${p.lon}</td></tr>`).join('')}</table>`;
   $('tabla-oficinas').querySelectorAll('[data-oficina]').forEach(el => el.onclick = () => verOficina(+el.dataset.oficina));
 }
 $('btn-imprimir').onclick = () => {
