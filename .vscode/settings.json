@@ -1,0 +1,7 @@
+{
+  // Los .sql de este proyecto son PostgreSQL/PostGIS. La extensión de SQL Server (MSSQL) los revisa
+  // como si fueran de SQL Server y marca en rojo cosas válidas (geometry, CREATE EXTENSION, plpgsql…).
+  "mssql.intelliSense.enableErrorChecking": false,
+  "mssql.intelliSense.enableSuggestions": false,
+  "mssql.intelliSense.enableQuickInfo": false
+}
