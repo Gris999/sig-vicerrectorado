@@ -65,8 +65,20 @@ export async function transcribir(audio) {
 }
 
 // ---------------------------------------------------------------- descarga única (con wifi)
+// Mapa del campus para modo avión: las teselas de la Ciudad Universitaria (zoom 15 a 19, unas 200) quedan guardadas
+const CAMPUS = [-63.2000, -17.7805, -63.1890, -17.7720];
+const tx = (lon, z) => Math.floor((lon + 180) / 360 * 2 ** z);
+const ty = (lat, z) => { const r = lat * Math.PI / 180; return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 2 ** z); };
+async function guardarCampus() {
+  const urls = [];
+  for (let z = 15; z <= 19; z++) for (let x = tx(CAMPUS[0], z); x <= tx(CAMPUS[2], z); x++) for (let y = ty(CAMPUS[3], z); y <= ty(CAMPUS[1], z); y++)
+    urls.push(`https://tile.openstreetmap.org/${z}/${x}/${y}.png`);
+  const c = await caches.open('sig-teselas');
+  for (let i = 0; i < urls.length; i += 6) await Promise.all(urls.slice(i, i + 6).map(async u => {
+    if (await c.match(u)) return; try { const x = await fetch(u); if (x.ok) await c.put(u, x); } catch (_) {} }));
+}
 export async function descargarTodo(avance) {
-  const partes = [prepararOido(avance)];
+  const partes = [prepararOido(avance), guardarCampus()];
   if (hayWebGPU()) partes.push(prepararIA(avance));
   await Promise.all(partes);
   marcar();

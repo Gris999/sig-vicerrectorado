@@ -760,7 +760,7 @@ function ubicacionRuta() {
     ? navigator.geolocation.getCurrentPosition(p => ok(L.latLng(p.coords.latitude, p.coords.longitude)), mal, { enableHighAccuracy: true, timeout: 10000 })
     : mal());
 }
-function quitarRuta() { $('mapa').classList.remove('con-ruta'); if (capaRuta) { capaRuta.remove(); capaRuta = null; } document.querySelector('.tarjeta-ruta')?.remove(); }
+function quitarRuta() { if ($('mapa').classList.contains('con-ruta') && MOVIL() && typeof altoHoja === 'function') altoHoja(PARADAS()[1]); $('mapa').classList.remove('con-ruta'); if (capaRuta) { capaRuta.remove(); capaRuta = null; } document.querySelector('.tarjeta-ruta')?.remove(); }
 async function trazarRuta(destino, nombre, gmaps) {
   const btn = $('btn-ruta'); btn?.classList.add('buscando');
   let origen;
@@ -791,14 +791,15 @@ async function trazarRuta(destino, nombre, gmaps) {
   $('mapa').classList.add('con-ruta');
   const min = Math.max(1, Math.round(metros / 75));
   const t = document.createElement('div'); t.className = 'tarjeta-ruta'; t.setAttribute('role', 'status');
-  t.innerHTML = `<div><b>${min} min</b> a pie · ${metros < 1000 ? Math.round(metros) + ' m' : (metros / 1000).toFixed(1).replace('.', ',') + ' km'}<small>${lejos && !calles ? 'Sin conexión al mapa de calles: la ruta es aproximada' : 'Hasta ' + esc(nombre)}</small></div>
+  t.innerHTML = `<div><b>${min} min</b> a pie · ${metros < 1000 ? Math.round(metros) + ' m' : (metros / 1000).toFixed(1).replace('.', ',') + ' km'}<small>${lejos && !calles ? 'Sin internet: fuera del campus va en línea recta' : 'Hasta ' + esc(nombre)}</small></div>
     <a href="${gmaps}" target="_blank" rel="noopener">Google Maps</a><button type="button" aria-label="Quitar la ruta">✕</button>`;
   t.querySelector('button').onclick = quitarRuta;
   $('mapa').appendChild(t); L.DomEvent.disableClickPropagation(t);
   // Encuadre con aire para la tarjeta de arriba y los botones de los costados
-  if (MOVIL() && typeof altoHoja === 'function') altoHoja(PARADAS()[1]);
-  requestAnimationFrame(() => { const m = margenes(), g = document.querySelector('.guia:not([hidden])'), gw = g ? g.offsetWidth : 0;
-    const izq = MOVIL() ? gw : 0, der = MOVIL() ? 0 : gw;   // la guía, si está abierta, no tapa la ruta
-    mapa.fitBounds(L.latLngBounds(linea), { paddingTopLeft: [m.tl[0] + 24 + izq, m.tl[1]], paddingBottomRight: [m.br[0] + 24 + der, m.br[1]], maxZoom: 18 }); });
+  // Como Google Maps: en el celular la hoja baja al mínimo (la guía se esconde) y se ve la ruta COMPLETA, sin acercar de más
+  if (MOVIL() && typeof altoHoja === 'function') altoHoja(PARADAS()[0]);
+  setTimeout(() => { const g = document.querySelector('.guia:not([hidden])'), gw = !MOVIL() && g ? g.offsetWidth : 0;
+    const m = MOVIL() ? { tl: [28, t.getBoundingClientRect().bottom - mapa.getContainer().getBoundingClientRect().top + 70], br: [28, PARADAS()[0] + 28] } : margenes();
+    mapa.fitBounds(L.latLngBounds(linea), { paddingTopLeft: [m.tl[0] + 24, m.tl[1]], paddingBottomRight: [m.br[0] + 24 + gw, m.br[1]], maxZoom: 17 }); }, MOVIL() ? 380 : 0);
   return true;
 }

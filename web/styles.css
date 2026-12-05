@@ -1633,3 +1633,11 @@ html.oscuro .guia-red.lista{background:#880000;color:#fff}
   /* Guía abierta: la escala y los créditos no chocan con el avatar ni con el chat */
   html:has(.guia:not([hidden])) :is(.leaflet-control-scale,.leaflet-control-attribution){visibility:hidden}
 }
+/* Modo ruta en el celular: como Google Maps, solo la ruta (la guía se esconde; vuelve al quitar la ruta) */
+@media (max-width:640px){
+  body:has(#mapa.con-ruta) .guia{display:none!important}
+  .tarjeta-ruta{width:calc(100% - 24px);max-width:420px}
+  .tarjeta-ruta>div{flex:1;min-width:0}
+  .tarjeta-ruta small{white-space:normal;max-width:none}
+}
+@media (max-width:640px){body:has(#mapa.con-ruta) .leaflet-top{top:84px!important;transition:top .2s}}
