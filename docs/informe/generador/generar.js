@@ -179,6 +179,17 @@ const CU = [
       'Opcionalmente pulsa "Imprimir plano digital (PDF)" y obtiene el plano con leyenda, escala, norte y cajetín del grupo.'],
     post: 'El usuario dispone de la tabla de infraestructura y de las capas en formatos interoperables.',
     exc: ['Sin conexión → las descargas no están disponibles hasta recuperar la red.'] },
+  { id: 'CU09', nombre: 'Consultar a la guía que habla', actor: 'Visitante', prioridad: 'Media',
+    proposito: 'Que el visitante pregunte con su voz o por escrito dónde hacer un trámite y reciba una respuesta hablada, corta y con datos de la base.',
+    descripcion: 'Una guía animada (avatar) escucha la pregunta, busca el trámite exacto en la base de datos y, si la pregunta es libre, pide a una IA local (Ollama) que elija solo la oficina; responde con voz de mujer (Paulina), abre la ficha y ofrece la ruta.',
+    pre: 'La aplicación está cargada. Para hablar, el navegador permite el micrófono; la IA local es opcional.',
+    flujo: ['El visitante abre la guía que habla y pregunta por voz o por escrito (por ejemplo, "¿dónde saco mi certificado de no deudor?").',
+      'El sistema busca el trámite en la base de datos; si lo encuentra, obtiene la oficina, la ventanilla y el costo.',
+      'Si no hay un trámite exacto, envía la pregunta a la IA local, que solo elige la oficina; el sistema valida la respuesta con la base.',
+      'La guía responde en voz alta y en texto, corto y claro (por ejemplo, "Ventanilla 2, cuesta 30 bolivianos") y abre la ficha de la oficina.',
+      'La guía pregunta si quiere la ruta; si el visitante dice "sí", se dibuja la ruta a pie (para Registro y Trámites, primero a la caseta de informaciones).'],
+    post: 'El visitante sabe dónde y cómo hacer su trámite, con la ficha abierta y, si lo pidió, la ruta dibujada.',
+    exc: ['Sin micrófono o sin permiso → el visitante escribe la pregunta.', 'IA local apagada → se usa la búsqueda normal en la base.', 'Pregunta sin respuesta → la guía lo dice y sugiere buscar por nombre.'] },
 ];
 
 const OFICINAS = [

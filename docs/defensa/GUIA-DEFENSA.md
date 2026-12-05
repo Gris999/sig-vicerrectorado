@@ -50,7 +50,7 @@ En el mapa cada capa se dibuja con `L.geoJSON` (`web/app.js:105-126`).
 | **Hardware** | Computadora del grupo (Docker, base de datos, API). Celular o computadora del visitante. **GPS** del celular (levantamiento y "Cerca de mí") | GPS: `web/app.js:356` (`getCurrentPosition`) |
 | **Software** | PostgreSQL + **PostGIS**, Python/**FastAPI**, **Leaflet**, ArcMap/QGIS (abren el Shapefile) | `docker-compose.yml`, `api/requirements.txt`, `web/index.html` |
 | **Datos** | Espaciales (puntos, líneas, polígonos de OpenStreetMap, satélite y levantamiento GPS) + alfanuméricos (horario, responsable, trámites y costos, ventanillas) | `db/02…05_*.sql`; ficha de cada oficina |
-| **Personas** | Visitante (consulta), Administrador SIG (digitaliza y edita), Docente (descarga capas) | Casos de uso CU01–CU08 del informe |
+| **Personas** | Visitante (consulta), Administrador SIG (digitaliza y edita), Docente (descarga capas) | Casos de uso CU01–CU09 (CU09 es la guía que habla) del informe |
 | **Métodos** | Levantamiento en campo, digitalización, consultas espaciales, ruta más corta, exportación | `data/campo/`, `api/main.py` |
 
 ## 3. Funciones del SIG (entrada → almacenamiento → análisis → salida)

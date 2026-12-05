@@ -163,7 +163,7 @@ Sub Fin(d, idd)
 End Sub
 
 ' ---------------------------------------------------------------- datos
-Dim CU(8), ACT(8), i, d, k, y, n, lista
+Dim CU(9), ACT(9), i, d, k, y, n, lista
 CU(1) = "Buscar oficina por trámite"
 CU(2) = "Consultar ficha de la oficina"
 CU(3) = "Obtener ruta a pie (Cómo llegar)"
@@ -172,8 +172,9 @@ CU(5) = "Consultar elementos en un radio o edificio"
 CU(6) = "Digitalizar elementos geográficos"
 CU(7) = "Editar atributos de una oficina"
 CU(8) = "Consultar tabla de infraestructura y exportar capas"
+CU(9) = "Consultar a la guía que habla"
 ACT(1) = "V": ACT(2) = "V": ACT(3) = "V": ACT(4) = "V": ACT(5) = "V"
-ACT(6) = "A": ACT(7) = "A": ACT(8) = "A,D"
+ACT(6) = "A": ACT(7) = "A": ACT(8) = "A,D": ACT(9) = "V"
 
 Set r = CreateObject("EA.Repository")
 Chk "CreateObject"
@@ -189,12 +190,12 @@ Const RQ = "Requisitos|Casos de uso"
 Elem "V", "Requisitos|Actores", "Actor", "Visitante", "", "", "Estudiante, docente o persona externa"
 Elem "A", "Requisitos|Actores", "Actor", "Administrador SIG", "", "", "Integrante del equipo responsable de los datos"
 Elem "D", "Requisitos|Actores", "Actor", "Docente", "", "", ""
-For i = 1 To 8
+For i = 1 To 9
   Elem "CU0" & i, RQ, "UseCase", CU(i), "", "", ""
 Next
 
 ' Casos de uso individuales
-For i = 1 To 8
+For i = 1 To 9
   Set d = Dia(RQ, "CU0" & i & ": " & CU(i), "Use Case")
   lista = Split(ACT(i), ",")
   For k = 0 To UBound(lista)
@@ -208,12 +209,13 @@ Next
 ' Modelo general
 Elem "SB", RQ, "Boundary", "Sistema SIG · Oficinas del Vicerrectorado (1)", "", "", ""
 Set d = Dia(RQ, "Modelo general de casos de uso", "Use Case")
-Obj d, "SB", 230, 20, 420, 640
+Obj d, "SB", 230, 20, 420, 740
 Obj d, "V", 60, 260, 70, 100
 Obj d, "A", 760, 180, 70, 100
 Obj d, "D", 760, 450, 70, 100
-For i = 1 To 8
-  Obj d, "CU0" & i, 270, 70 + (i - 1) * 72, 340, 56
+For i = 1 To 9
+  n = i: If i = 9 Then n = 6 Else If i >= 6 Then n = i + 1
+  Obj d, "CU0" & i, 270, 60 + (n - 1) * 78, 340, 60
   lista = Split(ACT(i), ",")
   For k = 0 To UBound(lista)
     Con lista(k), "CU0" & i, "UseCase", "", "", ""
@@ -224,7 +226,7 @@ Fin d, "general"
 ' ---------------------------------------------------------------- paquetes
 Dim PK(4), NOTA(4), PCU(4), PACT(4)
 PK(0) = "Consultas geográficas": NOTA(0) = "Búsqueda por trámite, oficina más cercana, radio y contenido de polígonos con PostGIS": PCU(0) = "1,4,5": PACT(0) = "V"
-PK(1) = "Información de oficinas": NOTA(1) = "Fichas alfanuméricas, trámites, responsables y ruta a pie": PCU(1) = "2,3": PACT(1) = "V"
+PK(1) = "Información de oficinas": NOTA(1) = "Fichas alfanuméricas, trámites, responsables, ruta a pie y guía que habla": PCU(1) = "2,3,9": PACT(1) = "V"
 PK(2) = "Gestión de datos espaciales": NOTA(2) = "Digitalización de puntos y edición de atributos sobre la base espacial": PCU(2) = "6,7": PACT(2) = "A"
 PK(3) = "Reportes y exportación": NOTA(3) = "Tabla de infraestructura y descarga en CSV, GeoJSON y Shapefile": PCU(3) = "8": PACT(3) = "A,D"
 Const AN = "Análisis|Paquetes"
@@ -830,6 +832,29 @@ Msg "s8x", "s8b", ".shp .dbf .prj", True
 Msg "s8b", "s8a", "ZIP", True
 Fragmento "f8", R0 & "|CU08", 4, "por cada capa elegida", 6, 10, 0, 0, 3
 Fin gD, "sq8"
+
+' CU09
+SeqDia "CU09", "Secuencia CU09: Consultar a la guía que habla"
+Life "V", "", "", "Actor", 0, 0
+Life "s9a", R0 & "|CU09", ":IU_Guia", "", 1, 640
+Life "s9b", R0 & "|CU09", ":CtrlGuia", "", 2, 640
+Life "s9c", R0 & "|CU09", ":PostgreSQL", "", 3, 640
+Life "s9d", R0 & "|CU09", ":Ollama (IA local)", "", 4, 640
+Msg "V", "s9a", "preguntar (voz o texto)", False
+Msg "s9a", "s9b", "preguntar(texto)", False
+Msg "s9b", "s9c", "buscar trámite exacto", False
+Msg "s9c", "s9b", "oficina, ventanilla, costo", True
+Msg "s9b", "s9d", "POST /api/preguntar", False
+Msg "s9d", "s9b", "oficina elegida", True
+Msg "s9b", "s9c", "validar oficina", False
+Msg "s9b", "s9a", "respuesta corta", True
+Msg "s9a", "V", "habla (Paulina) y abre la ficha", True
+Msg "V", "s9a", "sí, quiero la ruta", False
+Msg "s9a", "s9b", "rutaA(oficina)", False
+Msg "s9b", "s9a", "ruta dibujada", True
+Fragmento "f9", R0 & "|CU09", 1, "pregunta libre (sin trámite exacto)", 5, 7, 0, 2, 4
+Fragmento "f9b", R0 & "|CU09", 1, "el visitante acepta la ruta", 10, 12, 0, 0, 2
+Fin gD, "sq9"
 
 ' ================================================================ L. MÁQUINAS DE ESTADOS
 P = "Diseño|Lógica|Estados"

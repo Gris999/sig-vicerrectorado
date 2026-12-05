@@ -13,7 +13,7 @@
 \begin{titlepage}\centering
 {\fontspec{Times New Roman}\bfseries\large “UNIVERSIDAD AUTÓNOMA GABRIEL RENÉ MORENO”\\[2pt]
 FACULTAD DE INGENIERÍA DE CIENCIAS DE LA COMPUTACIÓN Y\\ TELECOMUNICACIONES\par}
-\vspace{0.8cm}\includegraphics[width=6.2cm]{img/41.png}\par\vspace{0.7cm}
+\vspace{0.8cm}\includegraphics[width=6.2cm]{img/43.png}\par\vspace{0.7cm}
 {\bfseries\Large GRUPO 4\par}\vspace{0.5cm}
 {\bfseries\Large “Sistema de Información Geográfica web para\\ localizar y consultar las Oficinas Administrativas\\ del Vicerrectorado de la UAGRM”\par}
 \vspace{1.3cm}\raggedright
@@ -334,6 +334,7 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
   \item \textbf{CU06: }Digitalizar elementos geográficos
   \item \textbf{CU07: }Editar atributos de una oficina
   \item \textbf{CU08: }Consultar tabla de infraestructura y exportar capas
+  \item \textbf{CU09: }Consultar a la guía que habla
 \end{itemize}
 
 \Needspace{7\baselineskip}
@@ -350,6 +351,7 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 \centering\arraybackslash \textbf{\mbox{CU06}} & Digitalizar elementos geográficos & \centering\arraybackslash \mbox{Media} \\ \hline
 \centering\arraybackslash \textbf{\mbox{CU07}} & Editar atributos de una oficina & \centering\arraybackslash \mbox{Media} \\ \hline
 \centering\arraybackslash \textbf{\mbox{CU08}} & Consultar tabla de infraestructura y exportar capas & \centering\arraybackslash \mbox{Alta} \\ \hline
+\centering\arraybackslash \textbf{\mbox{CU09}} & Consultar a la guía que habla & \centering\arraybackslash \mbox{Media} \\ \hline
 \end{longtable}
 
 \clearpage
@@ -564,11 +566,38 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 \end{itemize}\end{minipage} \\ \hline
 \end{longtable}
 
+\Needspace{0.42\textheight}
+\Needspace{7\baselineskip}
+\subsection*{CU09: Consultar a la guía que habla}
+\addcontentsline{toc}{subsection}{CU09: Consultar a la guía que habla}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.255\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.745\linewidth-2\tabcolsep-0.6pt\relax}|}\hline
+\multicolumn{2}{|c|}{\includegraphics[width=0.75\linewidth,height=0.35\textheight,keepaspectratio]{img/09.png}} \\ \hline
+\textbf{Nombre} & CU09: Consultar a la guía que habla \\ \hline
+\textbf{Propósito} & Que el visitante pregunte con su voz o por escrito dónde hacer un trámite y reciba una respuesta hablada, corta y con datos de la base. \\ \hline
+\textbf{Descripción} & Una guía animada (avatar) escucha la pregunta, busca el trámite exacto en la base de datos y, si la pregunta es libre, pide a una IA local (Ollama) que elija solo la oficina; responde con voz de mujer (Paulina), abre la ficha y ofrece la ruta. \\ \hline
+\textbf{Actor} & Visitante \\ \hline
+\textbf{PreCondición} & La aplicación está cargada. Para hablar, el navegador permite el micrófono; la IA local es opcional. \\ \hline
+\textbf{Flujo} & \begin{minipage}[t]{\linewidth}\raggedright\begin{enumerate}[nosep,leftmargin=*,topsep=0pt]
+\item El visitante abre la guía que habla y pregunta por voz o por escrito (por ejemplo, "¿dónde saco mi certificado de no deudor?").
+\item El sistema busca el trámite en la base de datos; si lo encuentra, obtiene la oficina, la ventanilla y el costo.
+\item Si no hay un trámite exacto, envía la pregunta a la IA local, que solo elige la oficina; el sistema valida la respuesta con la base.
+\item La guía responde en voz alta y en texto, corto y claro (por ejemplo, "Ventanilla 2, cuesta 30 bolivianos") y abre la ficha de la oficina.
+\item La guía pregunta si quiere la ruta; si el visitante dice "sí", se dibuja la ruta a pie (para Registro y Trámites, primero a la caseta de informaciones).
+\end{enumerate}\end{minipage} \\ \hline
+\textbf{PostCondición} & El visitante sabe dónde y cómo hacer su trámite, con la ficha abierta y, si lo pidió, la ruta dibujada. \\ \hline
+\textbf{Excepciones} & \begin{minipage}[t]{\linewidth}\raggedright\begin{itemize}[nosep,leftmargin=*,topsep=0pt]
+\item Sin micrófono o sin permiso → el visitante escribe la pregunta.
+\item IA local apagada → se usa la búsqueda normal en la base.
+\item Pregunta sin respuesta → la guía lo dice y sugiere buscar por nombre.
+\end{itemize}\end{minipage} \\ \hline
+\end{longtable}
+
 \Needspace{7\baselineskip}
 \section*{2.7. Estructurar Modelos de Caso de Uso}
 \addcontentsline{toc}{section}{2.7. Estructurar Modelos de Caso de Uso}
 
-\begin{figure}[H]\centering\includegraphics[width=0.78\linewidth,height=0.8\textheight,keepaspectratio]{img/09.png}\caption*{\small\itshape Figura 1. Modelo general de casos de uso}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.78\linewidth,height=0.8\textheight,keepaspectratio]{img/10.png}\caption*{\small\itshape Figura 1. Modelo general de casos de uso}\end{figure}
 
 \clearpage
 
@@ -583,39 +612,39 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 \subsection*{3.1.1. Identificación de paquetes}
 \addcontentsline{toc}{subsection}{3.1.1. Identificación de paquetes}
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/10.png}\caption*{\small\itshape Figura 2. Identificación de paquetes}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/11.png}\caption*{\small\itshape Figura 2. Identificación de paquetes}\end{figure}
 
 \Needspace{7\baselineskip}
 \subsection*{3.1.2. Relación de paquetes con Casos de Uso}
 \addcontentsline{toc}{subsection}{3.1.2. Relación de paquetes con Casos de Uso}
 
 
-\begin{figure}[H]{\raggedright \textbf{Consultas geográficas}\par\smallskip}\centering\includegraphics[width=0.78\linewidth,height=0.8\textheight,keepaspectratio]{img/11.png}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{Consultas geográficas}\par\smallskip}\centering\includegraphics[width=0.78\linewidth,height=0.8\textheight,keepaspectratio]{img/12.png}\end{figure}
 
 
-\begin{figure}[H]{\raggedright \textbf{Información de oficinas}\par\smallskip}\centering\includegraphics[width=0.78\linewidth,height=0.8\textheight,keepaspectratio]{img/12.png}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{Información de oficinas}\par\smallskip}\centering\includegraphics[width=0.78\linewidth,height=0.8\textheight,keepaspectratio]{img/13.png}\end{figure}
 
 
-\begin{figure}[H]{\raggedright \textbf{Gestión de datos espaciales}\par\smallskip}\centering\includegraphics[width=0.78\linewidth,height=0.8\textheight,keepaspectratio]{img/13.png}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{Gestión de datos espaciales}\par\smallskip}\centering\includegraphics[width=0.78\linewidth,height=0.8\textheight,keepaspectratio]{img/14.png}\end{figure}
 
 
-\begin{figure}[H]{\raggedright \textbf{Reportes y exportación}\par\smallskip}\centering\includegraphics[width=0.78\linewidth,height=0.8\textheight,keepaspectratio]{img/14.png}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{Reportes y exportación}\par\smallskip}\centering\includegraphics[width=0.78\linewidth,height=0.8\textheight,keepaspectratio]{img/15.png}\end{figure}
 
 \Needspace{7\baselineskip}
 \subsection*{3.1.3. Vista de paquetes}
 \addcontentsline{toc}{subsection}{3.1.3. Vista de paquetes}
 
 
-\begin{figure}[H]{\raggedright \textbf{Consultas geográficas}\par\smallskip}\centering\includegraphics[width=0.55\linewidth,height=0.8\textheight,keepaspectratio]{img/15.png}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{Consultas geográficas}\par\smallskip}\centering\includegraphics[width=0.55\linewidth,height=0.8\textheight,keepaspectratio]{img/16.png}\end{figure}
 
 
-\begin{figure}[H]{\raggedright \textbf{Información de oficinas}\par\smallskip}\centering\includegraphics[width=0.55\linewidth,height=0.8\textheight,keepaspectratio]{img/16.png}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{Información de oficinas}\par\smallskip}\centering\includegraphics[width=0.55\linewidth,height=0.8\textheight,keepaspectratio]{img/17.png}\end{figure}
 
 
-\begin{figure}[H]{\raggedright \textbf{Gestión de datos espaciales}\par\smallskip}\centering\includegraphics[width=0.55\linewidth,height=0.8\textheight,keepaspectratio]{img/17.png}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{Gestión de datos espaciales}\par\smallskip}\centering\includegraphics[width=0.55\linewidth,height=0.8\textheight,keepaspectratio]{img/18.png}\end{figure}
 
 
-\begin{figure}[H]{\raggedright \textbf{Reportes y exportación}\par\smallskip}\centering\includegraphics[width=0.55\linewidth,height=0.8\textheight,keepaspectratio]{img/18.png}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{Reportes y exportación}\par\smallskip}\centering\includegraphics[width=0.55\linewidth,height=0.8\textheight,keepaspectratio]{img/19.png}\end{figure}
 
 \clearpage
 
@@ -630,74 +659,77 @@ Los siguientes parámetros definen el nivel de calidad y desempeño esperado del
 \subsection*{4.1.1. Diseño Físico}
 \addcontentsline{toc}{subsection}{4.1.1. Diseño Físico}
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/19.png}\caption*{\small\itshape Figura 3. Diagrama de despliegue (UML 2.5)}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/20.png}\caption*{\small\itshape Figura 3. Diagrama de despliegue (UML 2.5)}\end{figure}
 
 \Needspace{7\baselineskip}
 \subsection*{4.1.2. Diseño Lógico}
 \addcontentsline{toc}{subsection}{4.1.2. Diseño Lógico}
 
 
-\begin{figure}[H]{\raggedright \textbf{Paquetes en 4 capas}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/20.png}\caption*{\small\itshape Figura 4. Paquetes en 4 capas}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{Paquetes en 4 capas}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/21.png}\caption*{\small\itshape Figura 4. Paquetes en 4 capas}\end{figure}
 
 
-\begin{figure}[H]{\raggedright \textbf{Diagrama de clases de diseño}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/21.png}\caption*{\small\itshape Figura 5. Diagrama de clases de diseño}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{Diagrama de clases de diseño}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/22.png}\caption*{\small\itshape Figura 5. Diagrama de clases de diseño}\end{figure}
 
 \Needspace{8\baselineskip}
 \textbf{Diagramas de secuencia}
 
 
 
-\begin{figure}[H]{\raggedright \textbf{CU01: Buscar oficina por trámite}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/22.png}\caption*{\small\itshape Figura 6. Secuencia de CU01}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{CU01: Buscar oficina por trámite}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/23.png}\caption*{\small\itshape Figura 6. Secuencia de CU01}\end{figure}
 
 
-\begin{figure}[H]{\raggedright \textbf{CU02: Consultar ficha de la oficina}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/23.png}\caption*{\small\itshape Figura 7. Secuencia de CU02}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{CU02: Consultar ficha de la oficina}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/24.png}\caption*{\small\itshape Figura 7. Secuencia de CU02}\end{figure}
 
 
-\begin{figure}[H]{\raggedright \textbf{CU03: Obtener ruta a pie (Cómo llegar)}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/24.png}\caption*{\small\itshape Figura 8. Secuencia de CU03}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{CU03: Obtener ruta a pie (Cómo llegar)}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/25.png}\caption*{\small\itshape Figura 8. Secuencia de CU03}\end{figure}
 
 
-\begin{figure}[H]{\raggedright \textbf{CU04: Encontrar la oficina más cercana}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/25.png}\caption*{\small\itshape Figura 9. Secuencia de CU04}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{CU04: Encontrar la oficina más cercana}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/26.png}\caption*{\small\itshape Figura 9. Secuencia de CU04}\end{figure}
 
 
-\begin{figure}[H]{\raggedright \textbf{CU05: Consultar elementos en un radio o edificio}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/26.png}\caption*{\small\itshape Figura 10. Secuencia de CU05}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{CU05: Consultar elementos en un radio o edificio}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/27.png}\caption*{\small\itshape Figura 10. Secuencia de CU05}\end{figure}
 
 
-\begin{figure}[H]{\raggedright \textbf{CU06: Digitalizar elementos geográficos}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/27.png}\caption*{\small\itshape Figura 11. Secuencia de CU06}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{CU06: Digitalizar elementos geográficos}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/28.png}\caption*{\small\itshape Figura 11. Secuencia de CU06}\end{figure}
 
 
-\begin{figure}[H]{\raggedright \textbf{CU07: Editar atributos de una oficina}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/28.png}\caption*{\small\itshape Figura 12. Secuencia de CU07}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{CU07: Editar atributos de una oficina}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/29.png}\caption*{\small\itshape Figura 12. Secuencia de CU07}\end{figure}
 
 
-\begin{figure}[H]{\raggedright \textbf{CU08: Consultar tabla de infraestructura y exportar capas}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/29.png}\caption*{\small\itshape Figura 13. Secuencia de CU08}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{CU08: Consultar tabla de infraestructura y exportar capas}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/30.png}\caption*{\small\itshape Figura 13. Secuencia de CU08}\end{figure}
 
 
-\begin{figure}[H]{\raggedright \textbf{Máquinas de estados}\par\smallskip}\centering\includegraphics[width=0.93\linewidth,height=0.8\textheight,keepaspectratio]{img/30.png}\caption*{\small\itshape Figura 14. Máquina de estados de Oficina}\end{figure}
-
-\begin{figure}[H]\centering\includegraphics[width=0.77\linewidth,height=0.8\textheight,keepaspectratio]{img/31.png}\caption*{\small\itshape Figura 15. Máquina de estados de Punto}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{CU09: Consultar a la guía que habla}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/31.png}\caption*{\small\itshape Figura 14. Secuencia de CU09}\end{figure}
 
 
-\begin{figure}[H]{\raggedright \textbf{Diagrama de componentes}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/32.png}\caption*{\small\itshape Figura 16. Diagrama de componentes con interfaces ofrecidas y requeridas}\end{figure}
+\begin{figure}[H]{\raggedright \textbf{Máquinas de estados}\par\smallskip}\centering\includegraphics[width=0.93\linewidth,height=0.8\textheight,keepaspectratio]{img/32.png}\caption*{\small\itshape Figura 15. Máquina de estados de Oficina}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=0.77\linewidth,height=0.8\textheight,keepaspectratio]{img/33.png}\caption*{\small\itshape Figura 16. Máquina de estados de Punto}\end{figure}
+
+
+\begin{figure}[H]{\raggedright \textbf{Diagrama de componentes}\par\smallskip}\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/34.png}\caption*{\small\itshape Figura 17. Diagrama de componentes con interfaces ofrecidas y requeridas}\end{figure}
 
 \Needspace{7\baselineskip}
 \section*{4.2. Diseño de Base de Datos (Modelo E-R)}
 \addcontentsline{toc}{section}{4.2. Diseño de Base de Datos (Modelo E-R)}
 
-\begin{figure}[H]\centering\includegraphics[width=0.87\linewidth,height=0.8\textheight,keepaspectratio]{img/33.png}\caption*{\small\itshape Figura 17. Modelo entidad-relación de la base de datos espacial}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.87\linewidth,height=0.8\textheight,keepaspectratio]{img/35.png}\caption*{\small\itshape Figura 18. Modelo entidad-relación de la base de datos espacial}\end{figure}
 
 \Needspace{7\baselineskip}
 \section*{4.3. Diseño de Interfaz}
 \addcontentsline{toc}{section}{4.3. Diseño de Interfaz}
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/34.png}\caption*{\small\itshape Figura 18. Portada en computadora}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/36.png}\caption*{\small\itshape Figura 19. Portada en computadora}\end{figure}
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/35.png}\caption*{\small\itshape Figura 19. Mapa del campus con las oficinas, panel de exploración e indicadores}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/37.png}\caption*{\small\itshape Figura 20. Mapa del campus con las oficinas, panel de exploración e indicadores}\end{figure}
 
-\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/36.png}\caption*{\small\itshape Figura 20. Ficha de Registro y Trámites con foto del levantamiento de campo}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=1.00\linewidth,height=0.8\textheight,keepaspectratio]{img/38.png}\caption*{\small\itshape Figura 21. Ficha de Registro y Trámites con foto del levantamiento de campo}\end{figure}
 
 \begin{figure}[H]\centering
-\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/37.png}\\[2pt]{\small\itshape iPhone · portada}\end{minipage}\hfill
-\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/38.png}\\[2pt]{\small\itshape iPhone · resultados}\end{minipage}\hfill
-\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/39.png}\\[2pt]{\small\itshape iPhone · ficha}\end{minipage}
+\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/39.png}\\[2pt]{\small\itshape iPhone · portada}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/40.png}\\[2pt]{\small\itshape iPhone · resultados}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}\centering\includegraphics[width=\linewidth]{img/41.png}\\[2pt]{\small\itshape iPhone · ficha}\end{minipage}
 \end{figure}
 
 \medskip
@@ -1250,6 +1282,6 @@ Sparx Systems — Enterprise Architect (diagramas UML). \textcolor[HTML]{1155CC}
 \section*{Anexo B. Prueba en Android}
 \addcontentsline{toc}{section}{Anexo B. Prueba en Android}
 
-\begin{figure}[H]\centering\includegraphics[width=0.43\linewidth,height=0.8\textheight,keepaspectratio]{img/40.jpg}\caption*{\small\itshape Figura 21. Ficha de Registro y Trámites en Chrome para Android}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.43\linewidth,height=0.8\textheight,keepaspectratio]{img/42.jpg}\caption*{\small\itshape Figura 22. Ficha de Registro y Trámites en Chrome para Android}\end{figure}
 
 \end{document}

@@ -4,8 +4,10 @@
 'use strict';
 (() => {
   const BASE = './datos/';
+  // misma versión que app.js: cada publicación trae los datos nuevos (sin quedarse con los del caché)
+  const VER = '?v=' + ((document.currentScript?.src.match(/v=([\d.]+)/) || [])[1] || Date.now());
   const cache = {};
-  const cargar = n => cache[n] || (cache[n] = window.__fetchOriginal(BASE + n + '.json').then(r => r.json()));
+  const cargar = n => cache[n] || (cache[n] = window.__fetchOriginal(BASE + n + '.json' + VER).then(r => r.json()));
 
   const R = 6371008.8, rad = d => d * Math.PI / 180;
   const dist = ([lon1, lat1], [lon2, lat2]) => {

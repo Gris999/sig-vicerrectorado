@@ -32,7 +32,9 @@ html = html.replace('"/static/', '"static/')
 html = re.sub(r'/api/infraestructura\.csv\?tabla=(\w+)', r'descargas/infraestructura_\1.csv', html)
 html = re.sub(r'/api/export/(\w+)\.geojson', r'descargas/\1.geojson', html)
 html = re.sub(r'/api/export/(\w+)\.zip', lambda m: f'descargas/{SHP[m.group(1)]}.zip', html)
-html = html.replace('<script src="static/app.js', '<script src="static/estatico.js"></script>\n<script src="static/app.js', 1)
+import re as _re
+_v = (_re.search(r'static/app\.js\?v=([\d.]+)', html) or [None, '0'])[1]
+html = html.replace('<script src="static/app.js', f'<script src="static/estatico.js?v={_v}"></script>\n<script src="static/app.js', 1)
 (SITE / "index.html").write_text(html, encoding="utf-8")
 (SITE / ".nojekyll").write_text("")
 ofs = json.loads((SITE / "datos" / "oficinas.json").read_text())["features"]
