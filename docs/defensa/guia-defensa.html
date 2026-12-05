@@ -74,17 +74,17 @@ td{border-bottom:1px solid #e3dcda;padding:1.6mm 2mm;vertical-align:top}
 <p><b>Respuesta corta:</b> "Tres tipos de geometría vectorial, en WGS 84: puntos, líneas y polígonos."</p>
 <table>
 <tr><th>Elemento</th><th>Qué es en el sistema</th><th>Mostrar en el código</th></tr>
-<tr><td><b>Punto</b></td><td>Oficinas (13) y puntos de interés: entradas, extintores, servicios (62)</td><td><code>db/01_esquema.sql</code> líneas 85 y 98</td></tr>
+<tr><td><b>Punto</b></td><td>Oficinas (13) y puntos de interés: entradas (31) y servicios (35); la capa de extintores está creada, pero aún sin registros</td><td><code>db/01_esquema.sql</code> líneas 85 y 98</td></tr>
 <tr><td><b>Línea</b></td><td>Senderos y vías internas (325 tramos, 22,2 km). Con ellas se calcula la ruta</td><td><code>db/01_esquema.sql</code> línea 55</td></tr>
 <tr><td><b>Polígono</b></td><td>Edificios (76) y zonas: campus, canchas, jardines, parqueos (52)</td><td><code>db/01_esquema.sql</code> líneas 34 y 44</td></tr>
 </table>
-<p>En el mapa se dibujan con <code>L.geoJSON</code> en <code>web/app.js</code> líneas 105 a 126.</p>
+<p>En el mapa se dibujan con <code>L.geoJSON</code> en <code>web/app.js</code> líneas 107 a 144.</p>
 
 <h3>¿Qué componentes de un SIG tiene?</h3>
 <p><b>Respuesta corta:</b> "Los cinco: hardware, software, datos, personas y métodos."</p>
 <table>
 <tr><th style="width:17%">Componente</th><th>En nuestro sistema</th><th style="width:30%">Dónde mostrarlo</th></tr>
-<tr><td><b>Hardware</b></td><td>La computadora que corre la base de datos y la API; el celular del visitante y su GPS</td><td>GPS: <code>web/app.js</code> línea 356</td></tr>
+<tr><td><b>Hardware</b></td><td>La computadora que corre la base de datos y la API; el celular del visitante y su GPS</td><td>GPS: <code>web/app.js</code> línea 359</td></tr>
 <tr><td><b>Software</b></td><td>PostgreSQL + PostGIS, Python con FastAPI, Leaflet; ArcMap o QGIS para el Shapefile</td><td><code>docker-compose.yml</code>, <code>api/requirements.txt</code></td></tr>
 <tr><td><b>Datos</b></td><td>Espaciales (puntos, líneas, polígonos) y alfanuméricos (horario, responsable, trámites, costos)</td><td>Carpeta <code>db/</code> y la ficha de cada oficina</td></tr>
 <tr><td><b>Personas</b></td><td>Visitante, Administrador SIG (el grupo) y Docente</td><td>Informe, sección 2.3 (Actores)</td></tr>
@@ -100,14 +100,14 @@ td{border-bottom:1px solid #e3dcda;padding:1.6mm 2mm;vertical-align:top}
 <tr><td>¿Cómo hallan la oficina más cercana?</td><td>Con el operador <code>&lt;-&gt;</code> de PostGIS (vecino más cercano).</td><td><code>api/main.py</code> 121–125</td></tr>
 <tr><td>¿Cómo buscan lo que hay en un radio?</td><td>Con <code>ST_DWithin</code> en metros.</td><td><code>api/main.py</code> 128–135</td></tr>
 <tr><td>¿Qué hay dentro de un edificio?</td><td>Lo que está dentro o a menos de 3 m del borde, con <code>ST_DWithin</code> (el GPS deja las oficinas en la puerta); su área con <code>ST_Area</code>.</td><td><code>api/main.py</code> 170–172</td></tr>
-<tr><td>¿Cómo calcula la ruta a pie?</td><td>Convierte los senderos en un grafo y busca el camino más corto con Dijkstra. Fuera del campus usa las calles de OpenStreetMap (OSRM).</td><td><code>web/app.js</code> 675 y 725</td></tr>
+<tr><td>¿Cómo calcula la ruta a pie?</td><td>Convierte los senderos en un grafo y busca el camino más corto con Dijkstra. Fuera del campus usa las calles de OpenStreetMap (OSRM).</td><td><code>web/app.js</code> 675 y 734</td></tr>
 <tr><td>¿Cómo sabe en qué edificio está una oficina?</td><td>Un trigger busca el polígono que la contiene al guardar el punto.</td><td><code>db/01_esquema.sql</code> 118–128</td></tr>
 <tr><td>¿Qué es un Shapefile?</td><td>El formato de ArcMap: .shp (forma), .dbf (atributos), .shx (índice), .prj (referencia).</td><td><code>api/shapefile_export.py</code></td></tr>
 <tr><td>¿De dónde sacaron los datos?</td><td>OpenStreetMap, el sitio de la UAGRM, imagen satelital y levantamiento de campo con GPS en Registro y Trámites.</td><td>Informe cap. 1 y Anexo A</td></tr>
 <tr><td>¿Cuál es la precisión?</td><td>Hasta 5 m con GPS en campo y hasta 15 m en lo digitalizado; cada punto guarda su error en <code>precision_m</code>.</td><td><code>db/04_oficinas.sql</code></td></tr>
 <tr><td>¿Cómo exporto todo para ArcMap?</td><td>Pestaña Datos → «Exportar todo para ArcMap (ZIP)»: 5 capas en Shapefile, GeoJSON y CSV.</td><td><code>api/main.py</code> /api/export/todo.zip</td></tr>
 <tr><td>¿Funciona sin internet?</td><td>Sí. La web se instala en el celular. Con el botón de la nube de la guía se descarga una vez la IA (Qwen 0,5B, unos 300 MB) y el oído (Whisper base, unos 80 MB); luego todo corre en el teléfono en modo avión.</td><td><code>web/sw.js</code>, <code>web/sinred.js</code></td></tr>
-<tr><td>¿Cómo funciona la guía que habla?</td><td>Busca el trámite exacto en la base (no deudor → ventanilla 2, 30 Bs). Si la pregunta es libre, una IA local solo elige la oficina; los datos salen de la base.</td><td><code>web/guia.js</code> 155 y 179</td></tr>
+<tr><td>¿Cómo funciona la guía que habla?</td><td>Busca el trámite exacto en la base (no deudor → ventanilla 2, 30 Bs). Si la pregunta es libre, una IA local solo elige la oficina; los datos salen de la base.</td><td><code>web/guia.js</code> 168 (IA) y 237 (trámite exacto)</td></tr>
 </table>
 
 <h2>6. Quién estudia qué (pero todos deben saber todo)</h2>
