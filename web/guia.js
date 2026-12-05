@@ -159,26 +159,75 @@ async function pedirIA(t) {
       const r = await fetch('/api/preguntar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto: t }), signal: c.signal });
       return r.ok ? r.json() : null;
     }
-    LISTA_IA ||= (await api('/api/oficinas')).features.map(f => f.properties);
-    const lista = LISTA_IA.map(o => `${o.id}: ${o.nombre} — ${(o.funcion || '').slice(0, 120)} Trámites: ${(o.tramites || '').slice(0, 300)}`).join('\n');
+    await oficinasIA();
+    const lista = LISTA_IA.map(o => `${o.id}: ${o.nombre} — ${(o.funcion || '').slice(0, 120)} Trámites: ${o.tramites || ''}`).join('\n');
     const prompt = `Eres la guía de las oficinas del Vicerrectorado de la UAGRM. Según la pregunta, elige la oficina correcta de esta lista.\n${lista}\n\nPregunta: ${t}\n\n` +
-      'Responde solo JSON: {"id": número o null si ninguna sirve, "ruta": true si pide cómo llegar, "frase": una frase muy corta en español que diga qué hacer allí, sin repetir el nombre de la oficina}';
+      'Si no estás segura, usa id null. No adivines. Responde solo JSON: {"id": número o null si ninguna sirve, "ruta": true si pide cómo llegar, "frase": una frase muy corta en español que diga qué hacer allí, sin repetir el nombre de la oficina}';
     const r = await fetch('http://localhost:11434/api/generate', { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ model: MODELO_IA, prompt, stream: false, format: 'json', options: { temperature: 0 }, keep_alive: '30m' }) });
     const o = JSON.parse((await r.json()).response), ids = new Set(LISTA_IA.map(x => x.id));
     return { id: ids.has(o.id) ? o.id : null, ruta: !!o.ruta, frase: String(o.frase || '').slice(0, 160) };
   } catch (_) { sinIA = true; return null; }   // sin Ollama: no se vuelve a intentar, búsqueda normal
 }
+// ---------------------------------------------------------------- búsqueda por trámite (sin IA, exacta)
+// Compara las palabras de la pregunta con cada trámite de cada oficina. Las palabras raras pesan más
+// («deudor» está en un solo trámite; «certificado» en muchos), así «no deudor» no se confunde con escalafón.
+const VACIAS = new Set('donde queda esta quiero quisiera necesito puedo sacar hacer tramitar pedir obtener como llego llegar para tramite oficina favor hola tengo saber cual cuales quien hago sale cuesta precio esto este algo sobre'.split(' '));
+const fichas = s => [...palabras(s)].filter(w => !VACIAS.has(w)).map(w => w.replace(/(es|s)$/, ''));
+async function oficinasIA() { return LISTA_IA ||= (await api('/api/oficinas')).features.map(f => f.properties); }
+async function porTramite(t) {
+  const q = fichas(t); if (!q.length) return null;
+  const items = (await oficinasIA()).flatMap(o => [o.nombre, o.nombre_alterno, ...(o.tramites || '').split(/;(?![^(]*\))/)]
+    .filter(Boolean).map(x => ({ o, x: x.trim(), w: new Set(fichas(x)) })));
+  const df = w => new Set(items.filter(i => i.w.has(w)).map(i => i.o.id)).size;
+  let mejor = null, empate = false;
+  for (const i of items) {
+    const hit = q.filter(w => i.w.has(w)); if (!hit.length) continue;
+    const s = hit.reduce((a, w) => a + 1 / df(w), 0) + hit.length / (i.w.size + 1) * .2;   // palabra rara = más peso
+    if (!mejor || s > mejor.s + .01) { empate = mejor && mejor.o.id !== i.o.id && s - mejor.s < .15; mejor = { ...i, s, hit }; }
+    else if (Math.abs(s - mejor.s) <= .01 && i.o.id !== mejor.o.id) empate = true;
+  }
+  if (!mejor || mejor.s < .5 || empate) return null;   // sin una coincidencia clara no adivina
+  return mejor;
+}
+// Dónde se atiende ese trámite: busca la frase de «Ten en cuenta» que lo nombra (p. ej. «… en la ventanilla 2»)
+function ventanillaDe(o, tramite) {
+  const w = fichas(tramite);
+  const f = (o.indicaciones || '').split(/\.\s+/).find(s => /ventanilla \d+/i.test(s) && w.filter(x => fichas(s).includes(x)).length >= Math.min(2, w.length));
+  return f?.match(/ventanillas? \d+(?:\s*(?:y|a|,)\s*\d+)*/i)?.[0];
+}
+async function responderTramite(m, quiereRuta) {
+  const o = m.o, tram = m.x.replace(/\s*\(Bs [^)]*\)$/, ''), bs = m.x.match(/\(Bs ([^)]*)\)/)?.[1];
+  if (!document.getElementById('landing').hidden) entrarAlMapa();
+  await verOficina(o.id); globo('');
+  if (quiereRuta) return rutaA(window.OFICINA_ACTUAL);
+  const esNombre = tram === o.nombre || tram === o.nombre_alterno;
+  if (esNombre) return hablar(texto());
+  const v = ventanillaDe(o, tram);
+  const donde = v ? `en ${o.nombre}, ${v}` : `en ${o.nombre}`;
+  const pre = v ? '' : consejo(o);   // con ventanilla exacta no hace falta la caseta
+  return hablar(`${tram.charAt(0).toUpperCase() + tram.slice(1)} se saca ${donde}${bs ? `. Cuesta Bs ${bs}` : ''}. ${pre}${pideCaseta(o) && !v ? '¿Te marco la ruta a la caseta?' : '¿Te marco la ruta?'}`);
+}
+
 async function preguntar(t) {
   globo('“' + t + '”');
   const p = window.OFICINA_ACTUAL;
   if (p && /^\s*(s[ií]|dale|ok|claro|por favor|m[aá]rcala|bueno)(?=[\s,.!]|$)/i.test(t)) {   // responde al «¿Te marco la ruta?»
     return rutaA(p);
   }
-  // Primero la IA local (solo existe si la API corre en esta máquina con Ollama); si no responde, búsqueda normal
+  const quiereRuta0 = /llego|llegar|ruta|c[oó]mo voy|ir a|llevar/i.test(t);
+  // 1) Coincidencia clara con un trámite o una oficina: respuesta exacta, sin IA
+  try { const m = await porTramite(t); if (m) return responderTramite(m, quiereRuta0); } catch (_) {}
+  // 2) IA local, solo si la pregunta es libre (solo existe si la API corre en esta máquina con Ollama); si no responde, búsqueda normal
   try {
     globo('Pensando…');
     const ia = await pedirIA(t);
+    if (ia && ia.id) {   // la IA debe apoyarse en algo de la pregunta; si no, no se arriesga
+      const o = (await oficinasIA()).find(x => x.id === ia.id), q = fichas(t);
+      const base = new Set(fichas([o?.nombre, o?.nombre_alterno, o?.tramites, o?.funcion].join(' ')));
+      if (!o || !q.some(w => base.has(w))) ia.id = null;
+    }
+    if (ia && !ia.id) { globo(''); return hablar('No estoy segura de dónde es. Dime el nombre del trámite, por ejemplo certificado de notas, kardex o título.'); }
     if (ia) {
       if (ia.id) {
         if (!document.getElementById('landing').hidden) entrarAlMapa();

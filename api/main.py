@@ -349,11 +349,11 @@ class Pregunta(BaseModel):
 @app.post("/api/preguntar", tags=["Guía"], summary="Pregunta libre → oficina que corresponde (IA local con Ollama)")
 def preguntar(pr: Pregunta):
     filas = q("SELECT id, nombre, coalesce(tramites,'') AS tramites, coalesce(funcion,'') AS funcion FROM oficina ORDER BY id")
-    lista = "\n".join(f"{f['id']}: {f['nombre']} — {f['funcion'][:120]} Trámites: {f['tramites'][:300]}" for f in filas)
+    lista = "\n".join(f"{f['id']}: {f['nombre']} — {f['funcion'][:120]} Trámites: {f['tramites']}" for f in filas)
     prompt = (
         "Eres la guía de las oficinas del Vicerrectorado de la UAGRM. Según la pregunta, elige la oficina correcta de esta lista.\n"
         f"{lista}\n\nPregunta: {pr.texto}\n\n"
-        'Responde solo JSON: {"id": número o null si ninguna sirve, "ruta": true si pide cómo llegar, '
+        'Si no estás segura, usa id null. No adivines. Responde solo JSON: {"id": número o null si ninguna sirve, "ruta": true si pide cómo llegar, '
         '"frase": una frase muy corta en español que diga qué hacer allí, sin repetir el nombre de la oficina}')
     cuerpo = json.dumps({"model": MODELO, "prompt": prompt, "stream": False, "format": "json",
                          "options": {"temperature": 0}, "keep_alive": "30m"}).encode()
